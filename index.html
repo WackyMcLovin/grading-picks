@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grading Picks</title>
-<meta name="claude:search" content="A sortable list of English Pokémon cards from every set that may be worth sending for CGC, PSA or BGS grading. Switch between graders to see each one's cost and 2× bar. Each card shows its picture, raw price, the last three graded sales for Pristine 10, CGC 10, PSA 10, BGS 10, BGS 10 Black Label and BGS 9.5, real CGC grade odds, expected value and the multiple of its grading cost. Search and filter by set, card number and qualification, like a price guide or grading checklist.">
+<meta name="claude:search" content="A sortable list of English Pokémon cards from every set that may be worth sending for CGC, PSA or BGS grading. Switch between graders to see each one's cost, and slide a target multiple from 0× to 10× to move the bar for every card at once. Each card shows its picture, raw price, the last three graded sales for Pristine 10, CGC 10, PSA 10, BGS 10, BGS 10 Black Label and BGS 9.5, real CGC grade odds, expected value and the multiple of its grading cost. Search and filter by set, card number and qualification, like a price guide or grading checklist.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -74,9 +74,14 @@ details.more-g summary{cursor:pointer;padding:6px 8px;font-size:12px;color:var(-
 details.more-g table tr:first-child td{border-top:0}
 .lab.bl{background:#2b2d33}
 details.how ul{padding-left:20px}
+.mult{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px;font:600 15px Archivo,sans-serif}
+.mult b{font-size:20px;font-weight:800;min-width:3.2ch;display:inline-block}
+.mult input{flex:1 1 220px;max-width:420px;accent-color:var(--yelink);height:32px}
+.mult button{font:600 14px Archivo,sans-serif;min-height:36px;padding:0 14px;border-radius:18px;border:2px solid var(--yelink);background:transparent;color:var(--yelink);cursor:pointer}
+.mult #khelp{flex-basis:100%;font:500 13px 'Archivo Narrow',sans-serif;opacity:.85}
 details.how{margin-top:28px;max-width:80ch;font-size:14px;color:var(--mute)}
 details.how summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:32px}
-@media(max-width:600px){.top{grid-template-columns:84px 1fr}.top img,.ph{width:84px}.nm{font-size:16px}}
+@media(max-width:600px){.grader{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.grader button{padding:0 6px;line-height:1.1}.grader small{display:block;margin:0}.top{grid-template-columns:84px 1fr}.top img,.ph{width:84px}.nm{font-size:16px}}
 </style>
 </head>
 <body>
@@ -89,6 +94,10 @@ details.how summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:3
 <button data-g="bgs" aria-pressed="false">BGS<small>$17.95 Base</small></button>
 </div>
 <p class="note" id="note" hidden></p>
+<div class="mult"><label for="k">Target: sell for <b id="kv">2×</b> the all-in cost</label>
+<input id="k" type="range" min="0" max="10" step="0.1" value="2" aria-describedby="khelp">
+<button type="button" id="kreset">Reset to 2×</button>
+<span id="khelp">Slide to change the bar for every card; prices, verdicts and counts update live.</span></div>
 <div class="ctrl">
 <input id="q" type="search" placeholder="Search name or number, e.g. Gengar or 50" aria-label="Search cards" autocomplete="off">
 <select id="set" aria-label="Set"><option value="">All sets</option></select>
@@ -115,7 +124,7 @@ details.how summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:3
 <button class="more" id="more" hidden>Show more</button>
 <details class="how"><summary>How the numbers work</summary>
 <p><b>Price</b> is the median of the last 3 sales of that exact card and grade from the past 30 days, from PriceCharting's sold listings (Fanatics, eBay and TCGplayer). Fewer than 3 sales in that window means no price: the card is flagged and its most recent sales are shown in grey. Stamped, prerelease, promo, Asia, Prize Pack, tin and non-English sales are dropped by listing title. BGS 9.5 comes from PriceCharting's Grade 9.5 sales, keeping only listings that say BGS or Beckett.</p>
-<p><b>Cost</b> is the grading fee plus shipping plus the raw card's value. A card <b>qualifies</b> when its price is at least 2× cost. Selling is via Fanatics Weekly Auction, which has no seller fee and takes PSA, BGS and CGC slabs.</p>
+<p><b>Cost</b> is the grading fee plus shipping plus the raw card's value. A card <b>qualifies</b> when its price is at least the target multiple of cost: 2× by default, and the slider at the top changes it for every card (0× to 10×). Selling is via Fanatics Weekly Auction, which has no seller fee and takes PSA, BGS and CGC slabs.</p>
 <ul>
 <li><b>CGC:</b> $11 through Fanatics Collect plus about $1 to ship in. "Safe at a regular 10" if the CGC 10 price clears the bar, "Pristine only" if only the Pristine 10 price does.</li>
 <li><b>PSA:</b> $31.99 Bulk (needs a Collectors Club membership, 15-card minimum, 50 cards a month; Value is $39.99 without those limits) plus about $3 a card for shipping both ways and into the Fanatics vault. Qualifies if the PSA 10 price clears the bar.</li>
@@ -132,16 +141,18 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const usd=v=>v==null?'—':'$'+(v>=100?Math.round(v):v.toFixed(2));
 const md=d=>{const p=String(d).split('-');return +p[1]+'/'+ +p[2]};
 let D=null,cards=[],shown=60;
-const st={g:'cgc',f:'two',q:'',set:'',sort:'set',raw:''};
+const st={g:'cgc',f:'two',q:'',set:'',sort:'set',raw:'',k:2};
 try{Object.assign(st,JSON.parse(localStorage.getItem('gp-state')||'{}'))}catch(e){}
 if(!['cgc','psa','bgs'].includes(st.g))st.g='cgc';
+if(!(st.k>=0&&st.k<=10))st.k=2;
+const fk=()=>(Math.round(st.k*10)/10).toFixed(1).replace(/\.0$/,'')+'×';
 const GR={psa:{name:'PSA Bulk',fee:31.99,ship:3},bgs:{name:'BGS Base',fee:17.95,ship:3}};
 const GRADES={pr:'Pristine 10',c10:'CGC 10',p10:'PSA 10',b95:'BGS 9.5',bgs:'BGS 10',bk:'BGS 10 Black'};
 const ROWS={cgc:['pr','c10'],psa:['p10'],bgs:['b95','bgs','bk']};
 const CHIPS={
-  cgc:[['two','2× or better'],['safe','Safe at a regular 10'],['pris','Pristine only'],['evq','Averages 2× (EV)'],['thin','Thin data, watch'],['new','New this week'],['all','Everything scanned']],
-  psa:[['two','PSA 10 pays 2×'],['thin','Thin data, watch'],['new','New this week'],['all','Everything scanned']],
-  bgs:[['two','2× or better'],['safe','Safe at BGS 9.5'],['pris','Only if BGS 10'],['bl','Black Label lottery'],['thin','Thin data, watch'],['new','New this week'],['all','Everything scanned']]};
+  cgc:[['two','K or better'],['safe','Safe at a regular 10'],['pris','Pristine only'],['evq','Averages K (EV)'],['thin','Thin data, watch'],['new','New this week'],['all','Everything scanned']],
+  psa:[['two','PSA 10 pays K'],['thin','Thin data, watch'],['new','New this week'],['all','Everything scanned']],
+  bgs:[['two','K or better'],['safe','Safe at BGS 9.5'],['pris','Only if BGS 10'],['bl','Black Label lottery'],['thin','Thin data, watch'],['new','New this week'],['all','Everything scanned']]};
 const m=g=>g&&g.m!=null?g.m:null;
 function recentHi(D,g,bar){
   const c60=new Date(new Date(D.updated+'T12:00:00')-60*864e5).toISOString().slice(0,10);
@@ -149,7 +160,7 @@ function recentHi(D,g,bar){
 }
 function calc(c){
   // CGC (unchanged logic)
-  const cost=D.fee+D.ship+(c.raw||0),bar=2*cost;
+  const cost=D.fee+D.ship+(c.raw||0),bar=st.k*cost;
   const pr=m(c.pr),c10=m(c.c10);
   const safe=c10!=null&&c10>=bar,pris=!safe&&pr!=null&&pr>=bar;
   let ev=null,est=false,odds=null;
@@ -160,14 +171,14 @@ function calc(c){
   const best=safe?c10:(pr??c10??0);
   const evx=ev!=null?ev/cost:null;
   const thin=!safe&&!pris&&(recentHi(D,c.pr,bar)||recentHi(D,c.c10,bar));
-  const evq=evx!=null&&evx>=2&&!est;
+  const evq=evx!=null&&evx>=st.k&&!est;
   const cgc={cost,bar,safe,pris,ev,est,evx,odds,x:best?best/cost:0,thin,evq,q:safe||pris||evq,isNew:!!c.isNew};
   // PSA
-  const gp=(D.graders||GR).psa,pc=gp.fee+gp.ship+(c.raw||0),pb=2*pc,p10=m(c.p10);
+  const gp=(D.graders||GR).psa,pc=gp.fee+gp.ship+(c.raw||0),pb=st.k*pc,p10=m(c.p10);
   const pq=p10!=null&&p10>=pb;
   const psa={cost:pc,bar:pb,safe:pq,x:p10?p10/pc:0,thin:!pq&&recentHi(D,c.p10,pb),q:pq,isNew:!!c.newP};
   // BGS
-  const gb=(D.graders||GR).bgs,bc=gb.fee+gb.ship+(c.raw||0),bb=2*bc,b95=m(c.b95),b10=m(c.bgs),bk=m(c.bk);
+  const gb=(D.graders||GR).bgs,bc=gb.fee+gb.ship+(c.raw||0),bb=st.k*bc,b95=m(c.b95),b10=m(c.bgs),bk=m(c.bk);
   const bs=b95!=null&&b95>=bb,bp=!bs&&b10!=null&&b10>=bb,bl=!bs&&!bp&&bk!=null&&bk>=bb;
   const bbest=bs?b95:(b10??b95??0);
   const bgs={cost:bc,bar:bb,safe:bs,pris:bp,bl,x:bbest?bbest/bc:0,blx:bk?bk/bc:null,thin:!bs&&!bp&&(recentHi(D,c.b95,bb)||recentHi(D,c.bgs,bb)),q:bs||bp,isNew:!!c.newB};
@@ -185,11 +196,11 @@ function row(key,c,cur){
 function verdict(c){
   const k=c._k[st.g];
   if(st.g==='cgc'){
-    if(k.safe)return['safe','Safe at a regular CGC 10'];if(k.pris)return['pris','Pays 2× only if Pristine 10'];
-    if(k.evq)return['ev','Averages 2× on grade odds'];if(k.thin)return['thin','Thin data: watch'];return['','Below 2× cost'];}
-  if(st.g==='psa'){if(k.safe)return['safe','PSA 10 pays 2×'];if(k.thin)return['thin','Thin data: watch'];return['','Below 2× cost'];}
-  if(k.safe)return['safe','Safe at BGS 9.5'];if(k.pris)return['pris','Pays 2× only if BGS 10'];
-  if(k.bl)return['bl','Black Label only (lottery)'];if(k.thin)return['thin','Thin data: watch'];return['','Below 2× cost'];
+    if(k.safe)return['safe','Safe at a regular CGC 10'];if(k.pris)return['pris',`Pays ${fk()} only if Pristine 10`];
+    if(k.evq)return['ev',`Averages ${fk()} on grade odds`];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];}
+  if(st.g==='psa'){if(k.safe)return['safe',`PSA 10 pays ${fk()}`];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];}
+  if(k.safe)return['safe','Safe at BGS 9.5'];if(k.pris)return['pris',`Pays ${fk()} only if BGS 10`];
+  if(k.bl)return['bl','Black Label only (lottery)'];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];
 }
 function slab(c){
   const K=c._k,k=K[st.g];
@@ -212,7 +223,7 @@ function slab(c){
   return `<article class="slab"><div class="lab ${cls}"><span>${lab}</span><span class="x">${x}</span></div>
   <div class="top">${img}<div><p class="nm">${esc(c.name.replace(/\s*#.*$/,''))} <span style="white-space:nowrap">#${esc(num(c.name))}</span></p>
   <p class="st">${esc(c.set)}</p>
-  <dl class="kv"><dt>Raw</dt><dd>${usd(c.raw)}</dd><dt>All-in cost</dt><dd>${usd(k.cost)}</dd><dt>2× bar</dt><dd>${usd(k.bar)}</dd>${extra}</dl>
+  <dl class="kv"><dt>Raw</dt><dd>${usd(c.raw)}</dd><dt>All-in cost</dt><dd>${usd(k.cost)}</dd><dt>${fk()} bar</dt><dd>${usd(k.bar)}</dd>${extra}</dl>
   <div class="tags">${tags}</div></div><p class="also">Other graders: ${oth}</p></div>
   <table><thead><tr><th>Grade</th><th>Median of 3</th><th>Last 3 sales</th></tr></thead><tbody>
   ${cur.map(g=>row(g,c,true)).join('')}</tbody></table>
@@ -229,16 +240,17 @@ function header(){
   const costLine={cgc:`Cost per card is $${D.fee} CGC grading via Fanatics + $${D.ship} shipping + the raw card`,
     psa:`Cost per card is $${G.psa.fee} PSA Bulk grading + about $${G.psa.ship} shipping + the raw card`,
     bgs:`Cost per card is $${G.bgs.fee} BGS Base grading (with subgrades) + about $${G.bgs.ship} shipping + the raw card`}[st.g];
-  $('#sub').innerHTML=`Prices as of <b>${esc(D.updated)}</b>, from sales ${esc(md(D.window[0]))} to ${esc(md(D.window[1]))}. ${esc(costLine)}; a pick has to sell for 2× that. ${esc(D.scanned.toLocaleString())} cards scanned across ${D.sets.length} English sets. Refreshes every Monday.`;
+  $('#sub').innerHTML=`Prices as of <b>${esc(D.updated)}</b>, from sales ${esc(md(D.window[0]))} to ${esc(md(D.window[1]))}. ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned across ${D.sets.length} English sets. Refreshes every Monday.`;
   $('#note').textContent={cgc:'',psa:'PSA Bulk needs a Collectors Club membership, a 15-card minimum and caps you at 50 cards a month. PSA verdicts assume the card comes back a 10.',
     bgs:'Heads up: Beckett lists Base as sold out right now (Express at $79.95 is the only open tier). These verdicts are for when Base reopens, and assume the grade shown.'}[st.g];
   $('#note').hidden=!st.g||st.g==='cgc';
-  const S={cgc:[`${n(c=>K(c).safe)} safe at a regular 10`,`${n(c=>K(c).pris)} Pristine only`,`${n(c=>K(c).evq)} average 2× on odds`,`${n(c=>K(c).thin)} thin data`,`${n(c=>K(c).isNew)} new this week`],
-    psa:[`${n(c=>K(c).safe)} pay 2× at PSA 10`,`${n(c=>K(c).thin)} thin data`],
+  const S={cgc:[`${n(c=>K(c).safe)} safe at a regular 10`,`${n(c=>K(c).pris)} Pristine only`,`${n(c=>K(c).evq)} average ${fk()} on odds`,`${n(c=>K(c).thin)} thin data`,`${n(c=>K(c).isNew)} new this week`],
+    psa:[`${n(c=>K(c).safe)} pay ${fk()} at PSA 10`,`${n(c=>K(c).thin)} thin data`],
     bgs:[`${n(c=>K(c).safe)} safe at BGS 9.5`,`${n(c=>K(c).pris)} only if BGS 10`,`${n(c=>K(c).bl)} Black Label lottery`,`${n(c=>K(c).thin)} thin data`]}[st.g];
   $('#stats').innerHTML=S.map(s=>`<span>${esc(s)}</span>`).join('');
   if(!CHIPS[st.g].some(([f])=>f===st.f))st.f='two';
-  $('#chips').innerHTML=CHIPS[st.g].map(([f,l])=>`<button data-f="${f}" aria-pressed="${f===st.f}">${esc(l)}</button>`).join('');
+  $('#chips').innerHTML=CHIPS[st.g].map(([f,l])=>`<button data-f="${f}" aria-pressed="${f===st.f}">${esc(l.replace('K',fk()))}</button>`).join('');
+  $('#kv').textContent=fk();$('#k').value=st.k;
   document.querySelectorAll('.grader button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.g));
 }
 function render(){
@@ -265,6 +277,9 @@ $('#raw').addEventListener('change',e=>{st.raw=e.target.value;shown=60;render()}
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.f=b.dataset.f;shown=60;render()});
 document.querySelectorAll('.grader button').forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.g;shown=60;header();render()}));
 $('#more').addEventListener('click',()=>{shown+=60;render()});
+let kraf=0;const setK=v=>{st.k=Math.max(0,Math.min(10,+v||0));$('#kv').textContent=fk();cancelAnimationFrame(kraf);kraf=requestAnimationFrame(()=>{cards.forEach(c=>c._k=calc(c));header();render()})};
+$('#k').addEventListener('input',e=>setK(e.target.value));
+$('#kreset').addEventListener('click',()=>{$('#k').value=2;setK(2)});
 fetch('data.json').then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p).then(r=>r.json())));d.cards=P.flat()}D=d;cards=d.cards;cards.forEach(c=>c._k=calc(c));init()}).catch(e=>{$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
 }
 </script>
