@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grading Picks</title>
-<meta name="claude:search" content="A sortable list of bulk Pokémon cards from recent sets that may be worth sending for CGC, PSA or BGS grading. Switch between graders to see each one's cost and 2× bar. Each card shows its picture, raw price, the last three graded sales for Pristine 10, CGC 10, PSA 10, BGS 10, BGS 10 Black Label and BGS 9.5, real CGC grade odds, expected value and the multiple of its grading cost. Search and filter by set, card number and qualification, like a price guide or grading checklist.">
+<meta name="claude:search" content="A sortable list of English Pokémon cards from every set that may be worth sending for CGC, PSA or BGS grading. Switch between graders to see each one's cost and 2× bar. Each card shows its picture, raw price, the last three graded sales for Pristine 10, CGC 10, PSA 10, BGS 10, BGS 10 Black Label and BGS 9.5, real CGC grade odds, expected value and the multiple of its grading cost. Search and filter by set, card number and qualification, like a price guide or grading checklist.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -81,7 +81,7 @@ details.how summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:3
 </head>
 <body>
 <header>
-<h1>Bulk cards worth grading this week</h1>
+<h1>Pokémon cards worth grading this week</h1>
 <p class="sub" id="sub">Loading the latest prices…</p>
 <div class="grader" role="group" aria-label="Grading company">
 <button data-g="cgc" aria-pressed="true">CGC<small>$11 via Fanatics</small></button>
@@ -92,6 +92,13 @@ details.how summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:3
 <div class="ctrl">
 <input id="q" type="search" placeholder="Search name or number, e.g. Gengar or 50" aria-label="Search cards" autocomplete="off">
 <select id="set" aria-label="Set"><option value="">All sets</option></select>
+<select id="raw" aria-label="Raw price">
+<option value="">Any raw price</option>
+<option value="5">Bulk: $5 and under</option>
+<option value="20">Raw under $20</option>
+<option value="50">Raw under $50</option>
+<option value="100">Raw under $100</option>
+</select>
 <select id="sort" aria-label="Sort">
 <option value="set">Set, then card number</option>
 <option value="x">Best multiple of cost</option>
@@ -125,7 +132,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const usd=v=>v==null?'—':'$'+(v>=100?Math.round(v):v.toFixed(2));
 const md=d=>{const p=String(d).split('-');return +p[1]+'/'+ +p[2]};
 let D=null,cards=[],shown=60;
-const st={g:'cgc',f:'two',q:'',set:'',sort:'set'};
+const st={g:'cgc',f:'two',q:'',set:'',sort:'set',raw:''};
 try{Object.assign(st,JSON.parse(localStorage.getItem('gp-state')||'{}'))}catch(e){}
 if(!['cgc','psa','bgs'].includes(st.g))st.g='cgc';
 const GR={psa:{name:'PSA Bulk',fee:31.99,ship:3},bgs:{name:'BGS Base',fee:17.95,ship:3}};
@@ -222,7 +229,7 @@ function header(){
   const costLine={cgc:`Cost per card is $${D.fee} CGC grading via Fanatics + $${D.ship} shipping + the raw card`,
     psa:`Cost per card is $${G.psa.fee} PSA Bulk grading + about $${G.psa.ship} shipping + the raw card`,
     bgs:`Cost per card is $${G.bgs.fee} BGS Base grading (with subgrades) + about $${G.bgs.ship} shipping + the raw card`}[st.g];
-  $('#sub').innerHTML=`Prices as of <b>${esc(D.updated)}</b>, from sales ${esc(md(D.window[0]))} to ${esc(md(D.window[1]))}. ${esc(costLine)}; a pick has to sell for 2× that. ${esc(D.scanned.toLocaleString())} bulk cards scanned across ${D.sets.length} sets. Refreshes every Monday.`;
+  $('#sub').innerHTML=`Prices as of <b>${esc(D.updated)}</b>, from sales ${esc(md(D.window[0]))} to ${esc(md(D.window[1]))}. ${esc(costLine)}; a pick has to sell for 2× that. ${esc(D.scanned.toLocaleString())} cards scanned across ${D.sets.length} English sets. Refreshes every Monday.`;
   $('#note').textContent={cgc:'',psa:'PSA Bulk needs a Collectors Club membership, a 15-card minimum and caps you at 50 cards a month. PSA verdicts assume the card comes back a 10.',
     bgs:'Heads up: Beckett lists Base as sold out right now (Express at $79.95 is the only open tier). These verdicts are for when Base reopens, and assume the grade shown.'}[st.g];
   $('#note').hidden=!st.g||st.g==='cgc';
@@ -237,27 +244,28 @@ function header(){
 function render(){
   try{localStorage.setItem('gp-state',JSON.stringify(st))}catch(e){}
   const q=st.q.trim().toLowerCase().replace(/^#/,'');
-  let L=cards.filter(c=>(!st.set||c.set===st.set)&&pass(c)&&(!q||c.name.toLowerCase().includes(q)||num(c.name)===q||num(c.name).replace(/^0+/,'')===q.replace(/^0+/,'')));
+  let L=cards.filter(c=>(!st.set||c.set===st.set)&&(!st.raw||(c.raw??0)<=+st.raw)&&pass(c)&&(!q||c.name.toLowerCase().includes(q)||num(c.name)===q||num(c.name).replace(/^0+/,'')===q.replace(/^0+/,'')));
   const K=c=>c._k[st.g];
   const so={set:(a,b)=>D.sets.indexOf(a.set)-D.sets.indexOf(b.set)||numSort(a.name)-numSort(b.name)||a.name.localeCompare(b.name),x:(a,b)=>K(b).x-K(a).x,ev:(a,b)=>(b._k.cgc.evx??-1)-(a._k.cgc.evx??-1),raw:(a,b)=>(a.raw??99)-(b.raw??99)}[st.sort];
   L.sort(so);
-  $('#count').textContent=`${L.length} card${L.length===1?'':'s'}`+(st.set?` in ${st.set}`:'')+(q?` matching “${st.q}”`:'');
+  $('#count').textContent=`${L.length} card${L.length===1?'':'s'}`+(st.set?` in ${st.set}`:'')+(st.raw?`, raw $${st.raw} or less`:'')+(q?` matching “${st.q}”`:'');
   $('#grid').innerHTML=L.length?L.slice(0,shown).map(slab).join(''):'<p class="empty">No cards match. Try "Everything scanned" or clear the search.</p>';
   $('#more').hidden=L.length<=shown;$('#more').textContent=`Show more (${L.length-shown} left)`;
   document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.f));
 }
 function init(){
   $('#set').innerHTML='<option value="">All sets</option>'+D.sets.map(s=>`<option>${esc(s)}</option>`).join('');
-  $('#q').value=st.q;$('#set').value=st.set;$('#sort').value=st.sort;
+  $('#q').value=st.q;$('#set').value=st.set;$('#sort').value=st.sort;$('#raw').value=st.raw||'';
   header();render();
 }
 $('#q').addEventListener('input',e=>{st.q=e.target.value;shown=60;render()});
 $('#set').addEventListener('change',e=>{st.set=e.target.value;shown=60;render()});
 $('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
+$('#raw').addEventListener('change',e=>{st.raw=e.target.value;shown=60;render()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.f=b.dataset.f;shown=60;render()});
 document.querySelectorAll('.grader button').forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.g;shown=60;header();render()}));
 $('#more').addEventListener('click',()=>{shown+=60;render()});
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;cards=d.cards;cards.forEach(c=>c._k=calc(c));init()}).catch(e=>{$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
+fetch('data.json').then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p).then(r=>r.json())));d.cards=P.flat()}D=d;cards=d.cards;cards.forEach(c=>c._k=calc(c));init()}).catch(e=>{$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
 }
 </script>
 </body>
