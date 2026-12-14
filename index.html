@@ -79,6 +79,8 @@ details.how ul{padding-left:20px}
 .mult input{flex:1 1 220px;max-width:420px;accent-color:var(--yelink);height:32px}
 .mult button{font:600 14px Archivo,sans-serif;min-height:36px;padding:0 14px;border-radius:18px;border:2px solid var(--yelink);background:transparent;color:var(--yelink);cursor:pointer}
 .mult #khelp{flex-basis:100%;font:500 13px 'Archivo Narrow',sans-serif;opacity:.85}
+.tierrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;font:600 15px Archivo,sans-serif}.tierrow select{font:16px Archivo,sans-serif;height:44px;border:2px solid var(--yelink);border-radius:8px;padding:0 10px;background:#fff;color:#141414;max-width:100%}#tierinfo{font:500 13px 'Archivo Narrow',sans-serif;flex-basis:100%}
+table.tiers td.ok{color:var(--grn);font-weight:800}table.tiers td.no{color:var(--mute)}table.tiers tr.off td{opacity:.55}table.tiers tr.cur td{font-weight:800}
 details.how{margin-top:28px;max-width:80ch;font-size:14px;color:var(--mute)}
 details.how summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:32px}
 @media(max-width:600px){.grader{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.grader button{padding:0 6px;line-height:1.1}.grader small{display:block;margin:0}.top{grid-template-columns:84px 1fr}.top img,.ph{width:84px}.nm{font-size:16px}}
@@ -89,10 +91,11 @@ details.how summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:3
 <h1>Pokémon cards worth grading this week</h1>
 <p class="sub" id="sub">Loading the latest prices…</p>
 <div class="grader" role="group" aria-label="Grading company">
-<button data-g="cgc" aria-pressed="true">CGC<small>$11 via Fanatics</small></button>
-<button data-g="psa" aria-pressed="false">PSA<small>$31.99 Bulk</small></button>
-<button data-g="bgs" aria-pressed="false">BGS<small>$17.95 Base</small></button>
+<button data-g="cgc" aria-pressed="true">CGC<small>$11 via Fanatics · ~15–20 days</small></button>
+<button data-g="psa" aria-pressed="false">PSA<small>$39.99 Value · 75–85 days</small></button>
+<button data-g="bgs" aria-pressed="false">BGS<small>$79.95 Express · 15 days</small></button>
 </div>
+<div class="tierrow"><label for="tier">Service tier</label><select id="tier"></select><span id="tierinfo"></span></div>
 <p class="note" id="note" hidden></p>
 <div class="mult"><label for="k">Target: sell for <b id="kv">2×</b> the all-in cost</label>
 <input id="k" type="range" min="0" max="10" step="0.1" value="2" aria-describedby="khelp">
@@ -124,14 +127,14 @@ details.how summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:3
 <button class="more" id="more" hidden>Show more</button>
 <details class="how"><summary>How the numbers work</summary>
 <p><b>Price</b> is the median of the last 3 sales of that exact card and grade from the past 30 days, from PriceCharting's sold listings (Fanatics, eBay and TCGplayer). Fewer than 3 sales in that window means no price: the card is flagged and its most recent sales are shown in grey. Stamped, prerelease, promo, Asia, Prize Pack, tin and non-English sales are dropped by listing title. BGS 9.5 comes from PriceCharting's Grade 9.5 sales, keeping only listings that say BGS or Beckett.</p>
-<p><b>Cost</b> is the grading fee plus shipping plus the raw card's value. A card <b>qualifies</b> when its price is at least the target multiple of cost: 2× by default, and the slider at the top changes it for every card (0× to 10×). Selling is via Fanatics Weekly Auction, which has no seller fee and takes PSA, BGS and CGC slabs.</p>
+<p><b>Cost</b> is the grading fee plus shipping plus the raw card's value. Pick a <b>service tier</b> under the grader buttons; each card also has a list of every tier for that grader, with the multiple it pays if it grades clean, and names the fastest open tier that still pays your target. A tier only counts if the graded price is under that tier's value cap. A card <b>qualifies</b> when its price is at least the target multiple of cost: 2× by default, and the slider at the top changes it for every card (0× to 10×). Selling is via Fanatics Weekly Auction, which has no seller fee and takes PSA, BGS and CGC slabs.</p>
 <ul>
-<li><b>CGC:</b> $11 through Fanatics Collect plus about $1 to ship in. "Safe at a regular 10" if the CGC 10 price clears the bar, "Pristine only" if only the Pristine 10 price does.</li>
-<li><b>PSA:</b> $31.99 Bulk (needs a Collectors Club membership, 15-card minimum, 50 cards a month; Value is $39.99 without those limits) plus about $3 a card for shipping both ways and into the Fanatics vault. Qualifies if the PSA 10 price clears the bar.</li>
-<li><b>BGS:</b> $17.95 Base with subgrades (the same as $14.95 without subgrades plus Beckett's $3 charge on any 10; subgrades are what make a Black Label possible) plus about $3 shipping. "Safe at BGS 9.5" if the 9.5 price clears the bar, "Only if BGS 10" if only the BGS 10 price does. Black Label (all four subgrades 10) is shown as a lottery ticket, not a qualifier. As of early December 2026 Beckett lists Base as sold out; Express ($79.95) is the only open tier.</li>
+<li><b>CGC:</b> $11 through Fanatics Collect (about 15–20 business days, plus about $1 to ship in) by default. Direct with CGC: Bulk $17 (150 days, 25-card minimum, cards up to $500), Economy $20 (90 days, up to $1,000), Standard $55 (10 days, up to $3,000), Express $100 (5 days, up to $10,000), WalkThrough $300 (2 days), plus about $3 a card shipping. "Safe at a regular 10" if the CGC 10 price clears the bar, "Pristine only" if only the Pristine 10 price does.</li>
+<li><b>PSA:</b> Value $39.99 (75–85 business days, up to $500) by default. Bulk $31.99 (90–110 days) needs a $149/year Collectors Club membership, a 15-card minimum and caps you at 50 cards a month. Standard $59.99 (60–70 days), Priority $79.99 (40–50), Express $199 (20–30), Super Express $349 (10–15), Premier $599 (7–10). Plus about $3 a card for shipping both ways and into the Fanatics vault. Qualifies if the PSA 10 price clears the bar.</li>
+<li><b>BGS:</b> Express $79.95 with subgrades (about 15 business days) is the only open Beckett tier; Base ($17.95), Standard ($34.95) and Priority ($124.95) are sold out. Plus about $3 shipping. "Safe at BGS 9.5" if the 9.5 price clears the bar, "Only if BGS 10" if only the BGS 10 price does. Black Label (all four subgrades 10) is shown as a lottery ticket, not a qualifier.</li>
 </ul>
 <p><b>Grade odds</b> come from CGC's population report (copies graded Pristine 10, Gem Mint 10, and everything else), so odds and expected value are CGC only. <b>Expected value</b> = Pristine odds × Pristine price + Gem Mint odds × CGC 10 price + the rest × $5 (the Weekly Auction opening bid). It's an average over many submissions; any one card can come back lower. Odds are shown only when CGC has graded 20 or more copies. If a card has no recent Pristine price, its EV values Pristine hits at the CGC 10 price and is marked "est." PSA and BGS verdicts assume the card comes back at the grade shown.</p>
-<p>Grading fees were checked December 9, 2026 and change often. Card pictures are PriceCharting's catalog images. Research only: nothing here buys, lists or submits anything.</p>
+<p>Grading fees and turnaround times were checked December 14, 2026 against PSA's own December 1 announcement and current grading-price trackers, and change often. Sale prices are from the past 30 days; by the time a slab comes back, prices may have moved, more so for PSA's 4-month wait. Card pictures are PriceCharting's catalog images. Research only: nothing here buys, lists or submits anything.</p>
 </details>
 </main>
 <script>
@@ -141,12 +144,37 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const usd=v=>v==null?'—':'$'+(v>=100?Math.round(v):v.toFixed(2));
 const md=d=>{const p=String(d).split('-');return +p[1]+'/'+ +p[2]};
 let D=null,cards=[],shown=60;
-const st={g:'cgc',f:'two',q:'',set:'',sort:'set',raw:'',k:2};
+const st={g:'cgc',f:'two',q:'',set:'',sort:'set',raw:'',k:2,t:{cgc:'fan',psa:'value',bgs:'express'}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('gp-state')||'{}'))}catch(e){}
 if(!['cgc','psa','bgs'].includes(st.g))st.g='cgc';
 if(!(st.k>=0&&st.k<=10))st.k=2;
+// Service tiers, checked Dec 14, 2026 (PSA's Dec 1 announcement + grading-price trackers). open:false = sold out, not selectable.
+const TIERS={
+ cgc:[{id:'fan',name:'Fanatics Collect CGC',fee:11,ship:1,max:null,days:'about 15–20',open:true,info:'Ordered through Fanatics Collect; the slab goes to your Fanatics vault. Turnaround is an estimate.'},
+  {id:'bulk',name:'CGC Bulk',fee:17,ship:3,max:500,days:'150',open:true,info:'Direct with CGC. 25-card minimum per submission.'},
+  {id:'econ',name:'CGC Economy',fee:20,ship:3,max:1000,days:'90',open:true,info:'Direct with CGC. No minimum.'},
+  {id:'std',name:'CGC Standard',fee:55,ship:3,max:3000,days:'10',open:true,info:'Direct with CGC.'},
+  {id:'exp',name:'CGC Express',fee:100,ship:3,max:10000,days:'5',open:true,info:'Direct with CGC.'},
+  {id:'wt',name:'CGC WalkThrough',fee:300,ship:3,max:100000,days:'2',open:true,info:'Direct with CGC.'}],
+ psa:[{id:'bulk',name:'PSA Bulk',fee:31.99,ship:3,max:500,days:'90–110',open:true,info:'Collectors Club members only ($149 a year), 15-card minimum, 50 cards a month.'},
+  {id:'value',name:'PSA Value',fee:39.99,ship:3,max:500,days:'75–85',open:true,info:'Cheapest PSA tier with no membership or monthly cap.'},
+  {id:'std',name:'PSA Standard',fee:59.99,ship:3,max:1000,days:'60–70',open:true,info:''},
+  {id:'pri',name:'PSA Priority',fee:79.99,ship:3,max:1500,days:'40–50',open:true,info:''},
+  {id:'exp',name:'PSA Express',fee:199,ship:3,max:2500,days:'20–30',open:true,info:''},
+  {id:'sx',name:'PSA Super Express',fee:349,ship:3,max:5000,days:'10–15',open:true,info:''},
+  {id:'prem',name:'PSA Premier',fee:599,ship:3,max:10000,days:'7–10',open:true,info:''}],
+ bgs:[{id:'base',name:'BGS Base',fee:17.95,ship:3,max:250,days:'120+',open:false,info:'Sold out.'},
+  {id:'std',name:'BGS Standard',fee:34.95,ship:3,max:1000,days:'45',open:false,info:'Sold out.'},
+  {id:'express',name:'BGS Express',fee:79.95,ship:3,max:2500,days:'15',open:true,info:'The only Beckett tier open right now. Subgrades included.'},
+  {id:'pri',name:'BGS Priority',fee:124.95,ship:3,max:5000,days:'5',open:false,info:'Sold out.'}]};
+if(!st.t||typeof st.t!=='object')st.t={};
+for(const g in TIERS){const def={cgc:'fan',psa:'value',bgs:'express'}[g];if(!TIERS[g].some(t=>t.id===st.t[g]&&t.open))st.t[g]=def}
+const tier=g=>TIERS[g].find(t=>t.id===st.t[g]);
+const fit=(t,v)=>v!=null&&(t.max==null||v<=t.max);
+const money=v=>'$'+(Number.isInteger(v)?v:v.toFixed(2));
+const tdays=t=>parseInt((String(t.days).match(/\d+/)||['999'])[0]);
 const fk=()=>(Math.round(st.k*10)/10).toFixed(1).replace(/\.0$/,'')+'×';
-const GR={psa:{name:'PSA Bulk',fee:31.99,ship:3},bgs:{name:'BGS Base',fee:17.95,ship:3}};
+const GR={psa:{name:'PSA Value',fee:39.99,ship:3},bgs:{name:'BGS Express',fee:79.95,ship:3}};
 const GRADES={pr:'Pristine 10',c10:'CGC 10',p10:'PSA 10',b95:'BGS 9.5',bgs:'BGS 10',bk:'BGS 10 Black'};
 const ROWS={cgc:['pr','c10'],psa:['p10'],bgs:['b95','bgs','bk']};
 const CHIPS={
@@ -160,9 +188,9 @@ function recentHi(D,g,bar){
 }
 function calc(c){
   // CGC (unchanged logic)
-  const cost=D.fee+D.ship+(c.raw||0),bar=st.k*cost;
+  const TC=tier('cgc'),cost=TC.fee+TC.ship+(c.raw||0),bar=st.k*cost;
   const pr=m(c.pr),c10=m(c.c10);
-  const safe=c10!=null&&c10>=bar,pris=!safe&&pr!=null&&pr>=bar;
+  const safe=fit(TC,c10)&&c10>=bar,pris=!safe&&fit(TC,pr)&&pr>=bar;
   let ev=null,est=false,odds=null;
   if(c.pop&&c.pop.t>=20){
     odds={pr:c.pop.pr/c.pop.t,gm:c.pop.gm/c.pop.t,t:c.pop.t};
@@ -174,12 +202,12 @@ function calc(c){
   const evq=evx!=null&&evx>=st.k&&!est;
   const cgc={cost,bar,safe,pris,ev,est,evx,odds,x:best?best/cost:0,thin,evq,q:safe||pris||evq,isNew:!!c.isNew};
   // PSA
-  const gp=(D.graders||GR).psa,pc=gp.fee+gp.ship+(c.raw||0),pb=st.k*pc,p10=m(c.p10);
-  const pq=p10!=null&&p10>=pb;
+  const gp=tier('psa'),pc=gp.fee+gp.ship+(c.raw||0),pb=st.k*pc,p10=m(c.p10);
+  const pq=fit(gp,p10)&&p10>=pb;
   const psa={cost:pc,bar:pb,safe:pq,x:p10?p10/pc:0,thin:!pq&&recentHi(D,c.p10,pb),q:pq,isNew:!!c.newP};
   // BGS
-  const gb=(D.graders||GR).bgs,bc=gb.fee+gb.ship+(c.raw||0),bb=st.k*bc,b95=m(c.b95),b10=m(c.bgs),bk=m(c.bk);
-  const bs=b95!=null&&b95>=bb,bp=!bs&&b10!=null&&b10>=bb,bl=!bs&&!bp&&bk!=null&&bk>=bb;
+  const gb=tier('bgs'),bc=gb.fee+gb.ship+(c.raw||0),bb=st.k*bc,b95=m(c.b95),b10=m(c.bgs),bk=m(c.bk);
+  const bs=fit(gb,b95)&&b95>=bb,bp=!bs&&fit(gb,b10)&&b10>=bb,bl=!bs&&!bp&&bk!=null&&bk>=bb;
   const bbest=bs?b95:(b10??b95??0);
   const bgs={cost:bc,bar:bb,safe:bs,pris:bp,bl,x:bbest?bbest/bc:0,blx:bk?bk/bc:null,thin:!bs&&!bp&&(recentHi(D,c.b95,bb)||recentHi(D,c.bgs,bb)),q:bs||bp,isNew:!!c.newB};
   return {cgc,psa,bgs};
@@ -202,6 +230,18 @@ function verdict(c){
   if(k.safe)return['safe','Safe at BGS 9.5'];if(k.pris)return['pris',`Pays ${fk()} only if BGS 10`];
   if(k.bl)return['bl','Black Label only (lottery)'];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];
 }
+function tierMap(c){
+  const g=st.g,G={cgc:[['c10','CGC 10'],['pr','Pristine']],psa:[['p10','PSA 10']],bgs:[['b95','9.5'],['bgs','BGS 10']]}[g];
+  const pays=(t,k)=>{const v=m(c[k]);return v!=null&&fit(t,v)&&v/(t.fee+t.ship+(c.raw||0))>=st.k};
+  const rows=TIERS[g].map(t=>{
+    const cost=t.fee+t.ship+(c.raw||0);
+    const cells=G.map(([k])=>{const v=m(c[k]);if(v==null)return '<td class="no">—</td>';const ok=pays(t,k);
+      return `<td class="${ok?'ok':'no'}">${(v/cost).toFixed(1)}×${ok?' ✓':(fit(t,v)?'':' over cap')}</td>`}).join('');
+    return `<tr class="${t.open?'':'off'}${t.id===st.t[g]?' cur':''}"><td>${esc(t.name.replace('Fanatics Collect CGC','Fanatics CGC'))}${t.open?'':' (sold out)'}</td><td>${esc(t.days.replace('about ','~'))}</td><td>${usd(cost)}</td>${cells}</tr>`});
+  const ok=TIERS[g].filter(t=>t.open&&G.some(([k])=>pays(t,k))).sort((a,b)=>tdays(a)-tdays(b));
+  return {html:`<details class="more-g"><summary>Every ${g.toUpperCase()} tier for this card, if it grades clean</summary><table class="tiers"><thead><tr><th>Tier</th><th>Bus. days</th><th>All-in</th>${G.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></details>`,
+    n:ok.length,fast:ok[0]||null};
+}
 function slab(c){
   const K=c._k,k=K[st.g];
   const [cls,lab]=verdict(c);
@@ -219,16 +259,18 @@ function slab(c){
   const chk=sp>=3||gap?`<span class="tag" title="${gap?'PSA 10 sells for over 5× the CGC 10 price':'The last 3 sales are far apart'}">Check the sales</span>`:'';
   const tags=[isNew?'<span class="tag new">New</span>':'',chk,c.rev?'<span class="tag">Reverse holo</span>':'',st.g==='cgc'&&k.est?'<span class="tag">EV est.</span>':'',st.g==='cgc'&&k.odds?`<span class="tag">${k.odds.t.toLocaleString()} CGC graded</span>`:''].join('');
   const oth=['cgc','psa','bgs'].filter(g=>g!==st.g).map(g=>{const o=K[g];return `${g.toUpperCase()} <b>${o.x?o.x.toFixed(1)+'×':'—'}</b>${o.q?' ✓':''}`}).join(' · ');
+  const TM=tierMap(c);
   const cur=ROWS[st.g],rest=Object.keys(GRADES).filter(g=>!cur.includes(g));
   return `<article class="slab"><div class="lab ${cls}"><span>${lab}</span><span class="x">${x}</span></div>
   <div class="top">${img}<div><p class="nm">${esc(c.name.replace(/\s*#.*$/,''))} <span style="white-space:nowrap">#${esc(num(c.name))}</span></p>
   <p class="st">${esc(c.set)}</p>
   <dl class="kv"><dt>Raw</dt><dd>${usd(c.raw)}</dd><dt>All-in cost</dt><dd>${usd(k.cost)}</dd><dt>${fk()} bar</dt><dd>${usd(k.bar)}</dd>${extra}</dl>
-  <div class="tags">${tags}</div></div><p class="also">Other graders: ${oth}</p></div>
+  <div class="tags">${tags}</div></div><p class="also">${TM.fast?`Pays ${fk()} at ${TM.n} open ${st.g.toUpperCase()} tier${TM.n===1?'':'s'} if it grades clean; fastest is <b>${esc(TM.fast.name)}</b> (${esc(TM.fast.days)} business days).`:`No open ${st.g.toUpperCase()} tier pays ${fk()} at a clean grade.`} Other graders: ${oth}</p></div>
   <table><thead><tr><th>Grade</th><th>Median of 3</th><th>Last 3 sales</th></tr></thead><tbody>
   ${cur.map(g=>row(g,c,true)).join('')}</tbody></table>
   <details class="more-g"><summary>Other grades: ${rest.map(g=>GRADES[g]).join(' · ')}</summary><table><tbody>${rest.map(g=>row(g,c,false)).join('')}</tbody></table></details>
-  <div class="foot"><span>Prices as of ${esc(D.updated)}</span><a href="https://www.pricecharting.com${esc(c.href)}" target="_blank" rel="noopener">PriceCharting ↗</a></div></article>`;
+  ${TM.html}
+  <div class="foot"><span>Prices as of ${esc((s=>{const [y,mo,da]=String(s).split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+(+da)})(c.u||D.updated))}</span><a href="https://www.pricecharting.com${esc(c.href)}" target="_blank" rel="noopener">PriceCharting ↗</a></div></article>`;
 }
 function pass(c){
   const k=c._k[st.g];
@@ -236,14 +278,16 @@ function pass(c){
 }
 function header(){
   const n=f=>cards.filter(f).length,K=c=>c._k[st.g];
-  const G=D.graders||GR;
-  const costLine={cgc:`Cost per card is $${D.fee} CGC grading via Fanatics + $${D.ship} shipping + the raw card`,
-    psa:`Cost per card is $${G.psa.fee} PSA Bulk grading + about $${G.psa.ship} shipping + the raw card`,
-    bgs:`Cost per card is $${G.bgs.fee} BGS Base grading (with subgrades) + about $${G.bgs.ship} shipping + the raw card`}[st.g];
-  $('#sub').innerHTML=`Prices as of <b>${esc(D.updated)}</b>, from sales ${esc(md(D.window[0]))} to ${esc(md(D.window[1]))}. ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned across ${D.sets.length} English sets. Refreshes every Monday.`;
-  $('#note').textContent={cgc:'',psa:'PSA Bulk needs a Collectors Club membership, a 15-card minimum and caps you at 50 cards a month. PSA verdicts assume the card comes back a 10.',
-    bgs:'Heads up: Beckett lists Base as sold out right now (Express at $79.95 is the only open tier). These verdicts are for when Base reopens, and assume the grade shown.'}[st.g];
-  $('#note').hidden=!st.g||st.g==='cgc';
+  const T=tier(st.g);
+  const costLine=`Cost per card is ${money(T.fee)} ${T.name} + about ${money(T.ship)} shipping + the raw card`;
+  const nice=s=>{const [y,mo,da]=String(s).split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+(+da)+', '+y};
+  const older=[...new Set(cards.filter(c=>c.u&&c.u!==D.updated).map(c=>c.u))].sort().reverse();
+  $('#sub').innerHTML=`Prices updated <b>${esc(nice(D.updated))}</b> for the ${D.recent||24} newest sets (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))})${older.length?`; older sets still show ${esc(older.map(nice).join(', '))} prices, dated on each card`:''}. ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned across ${D.sets.length} English sets. Refreshes every Monday.`;
+  $('#tier').innerHTML=TIERS[st.g].map(t=>`<option value="${t.id}"${t.open?'':' disabled'}${t.id===T.id?' selected':''}>${esc(t.name)}: ${money(t.fee)}, ${esc(t.days)} business days${t.max?', cards up to $'+t.max.toLocaleString():''}${t.open?'':' (sold out)'}</option>`).join('');
+  $('#tierinfo').textContent=(T.info+(T.max?` A card that sells for more than $${T.max.toLocaleString()} graded has to go in a higher tier.`:'')).trim();
+  document.querySelectorAll('.grader button').forEach(b=>{const t=tier(b.dataset.g);b.querySelector('small').textContent=`${money(t.fee)} ${t.name.replace('Fanatics Collect CGC','via Fanatics').replace(/^(PSA|BGS|CGC) /,'')} · ${t.days.replace('about ','~')} days`});
+  $('#note').textContent={cgc:'Open each card\'s tier list to see which CGC tiers pay at a CGC 10 or Pristine 10.',psa:`This tier takes ${T.days} business days, so the price you get may differ from these recent sales. PSA verdicts assume the card comes back a 10.`,bgs:'Only Express is open at Beckett right now; the other tiers show as sold out. BGS verdicts assume the grade shown.'}[st.g];
+  $('#note').hidden=false;
   const S={cgc:[`${n(c=>K(c).safe)} safe at a regular 10`,`${n(c=>K(c).pris)} Pristine only`,`${n(c=>K(c).evq)} average ${fk()} on odds`,`${n(c=>K(c).thin)} thin data`,`${n(c=>K(c).isNew)} new this week`],
     psa:[`${n(c=>K(c).safe)} pay ${fk()} at PSA 10`,`${n(c=>K(c).thin)} thin data`],
     bgs:[`${n(c=>K(c).safe)} safe at BGS 9.5`,`${n(c=>K(c).pris)} only if BGS 10`,`${n(c=>K(c).bl)} Black Label lottery`,`${n(c=>K(c).thin)} thin data`]}[st.g];
@@ -275,6 +319,7 @@ $('#set').addEventListener('change',e=>{st.set=e.target.value;shown=60;render()}
 $('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
 $('#raw').addEventListener('change',e=>{st.raw=e.target.value;shown=60;render()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.f=b.dataset.f;shown=60;render()});
+$('#tier').addEventListener('change',e=>{st.t[st.g]=e.target.value;cards.forEach(c=>c._k=calc(c));header();render()});
 document.querySelectorAll('.grader button').forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.g;shown=60;header();render()}));
 $('#more').addEventListener('click',()=>{shown+=60;render()});
 let kraf=0;const setK=v=>{st.k=Math.max(0,Math.min(10,+v||0));$('#kv').textContent=fk();cancelAnimationFrame(kraf);kraf=requestAnimationFrame(()=>{cards.forEach(c=>c._k=calc(c));header();render()})};
