@@ -325,7 +325,7 @@ $('#more').addEventListener('click',()=>{shown+=60;render()});
 let kraf=0;const setK=v=>{st.k=Math.max(0,Math.min(10,+v||0));$('#kv').textContent=fk();cancelAnimationFrame(kraf);kraf=requestAnimationFrame(()=>{cards.forEach(c=>c._k=calc(c));header();render()})};
 $('#k').addEventListener('input',e=>setK(e.target.value));
 $('#kreset').addEventListener('click',()=>{$('#k').value=2;setK(2)});
-fetch('data.json').then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p).then(r=>r.json())));d.cards=P.flat()}D=d;cards=d.cards;cards.forEach(c=>c._k=calc(c));init()}).catch(e=>{$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p+'?v='+encodeURIComponent(d.updated),{cache:'no-cache'}).then(r=>r.json())));d.cards=P.flat()}D=d;cards=d.cards;cards.forEach(c=>c._k=calc(c));init()}).catch(e=>{$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
 }
 </script>
 </body>
