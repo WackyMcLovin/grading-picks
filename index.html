@@ -130,7 +130,7 @@ details.how summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:3
 <p><b>Cost</b> is the grading fee plus shipping plus the raw card's value. Pick a <b>service tier</b> under the grader buttons; each card also has a list of every tier for that grader, with the multiple it pays if it grades clean, and names the fastest open tier that still pays your target. A tier only counts if the graded price is under that tier's value cap. A card <b>qualifies</b> when its price is at least the target multiple of cost: 2× by default, and the slider at the top changes it for every card (0× to 10×). Selling is via Fanatics Weekly Auction, which has no seller fee and takes PSA, BGS and CGC slabs.</p>
 <ul>
 <li><b>CGC:</b> $11 through Fanatics Collect (about 15–20 business days, plus about $1 to ship in) by default. Direct with CGC: Bulk $17 (150 days, 25-card minimum, cards up to $500), Economy $20 (90 days, up to $1,000), Standard $55 (10 days, up to $3,000), Express $100 (5 days, up to $10,000), WalkThrough $300 (2 days), plus about $3 a card shipping. "Safe at a regular 10" if the CGC 10 price clears the bar, "Pristine only" if only the Pristine 10 price does.</li>
-<li><b>PSA:</b> Value $39.99 (75–85 business days, up to $500) by default. Bulk $31.99 (90–110 days) needs a $149/year Collectors Club membership, a 15-card minimum and caps you at 50 cards a month. Standard $59.99 (60–70 days), Priority $79.99 (40–50), Express $199 (20–30), Super Express $349 (10–15), Premier $599 (7–10). Plus about $3 a card for shipping both ways and into the Fanatics vault. Qualifies if the PSA 10 price clears the bar.</li>
+<li><b>PSA:</b> Value $39.99 (75–85 business days, up to $500) by default. Bulk $31.99 (90–110 days) needs a $149/year Collectors Club membership, a 15-card minimum and caps you at 50 cards a month. Standard $59.99 (60–70 days), Priority $79.99 (40–50), Express $199 (20–30), Super Express $349 (10–15), Premier $599 (7–10). Plus about $3 a card for shipping both ways and into the Fanatics vault. Qualifies if the PSA 10 price clears the bar. <b>PSA rules to know:</b> since Nov 25, 2026 PSA won't grade English Mega Hyper Rare gold cards (the 9 so far: Mega Gardevoir ex 187 and Mega Lucario ex 188 from Mega Evolution, Mega Charizard X ex 130 from Phantasmal Flames, Mega Charizard Y ex 294 and Mega Dragonite ex 295 from Ascended Heroes, Mega Zygarde ex 124 from Perfect Order, Mega Greninja ex 122 from Chaos Rising, Mega Darkrai ex 120 from Pitch Black and Mega Rayquaza ex 141 from Delta Reign) or any future ones; they come back ungraded with no grading fee, Japanese copies are still accepted, and existing slabs keep their grade. These cards are marked "PSA won't grade" and never count as PSA picks. If PSA values a card above the tier's cap, it moves it up a tier and bills the difference. Cards that are trimmed, restored, recolored, cleaned or altered come back with an "N" code and are reportedly still charged; cards PSA can't fit in a holder come back without a fee.</li>
 <li><b>BGS:</b> Express $79.95 with subgrades (about 15 business days) is the only open Beckett tier; Base ($17.95), Standard ($34.95) and Priority ($124.95) are sold out. Plus about $3 shipping. "Safe at BGS 9.5" if the 9.5 price clears the bar, "Only if BGS 10" if only the BGS 10 price does. Black Label (all four subgrades 10) is shown as a lottery ticket, not a qualifier.</li>
 </ul>
 <p><b>Grade odds</b> come from CGC's population report (copies graded Pristine 10, Gem Mint 10, and everything else), so odds and expected value are CGC only. <b>Expected value</b> = Pristine odds × Pristine price + Gem Mint odds × CGC 10 price + the rest × $5 (the Weekly Auction opening bid). It's an average over many submissions; any one card can come back lower. Odds are shown only when CGC has graded 20 or more copies. If a card has no recent Pristine price, its EV values Pristine hits at the CGC 10 price and is marked "est." PSA and BGS verdicts assume the card comes back at the grade shown.</p>
@@ -170,6 +170,9 @@ const TIERS={
 if(!st.t||typeof st.t!=='object')st.t={};
 for(const g in TIERS){const def={cgc:'fan',psa:'value',bgs:'express'}[g];if(!TIERS[g].some(t=>t.id===st.t[g]&&t.open))st.t[g]=def}
 const tier=g=>TIERS[g].find(t=>t.id===st.t[g]);
+// PSA stopped grading English (all non-Japanese) Mega Hyper Rare gold cards on Nov 25, 2026: gold foil can fade. Submitted copies come back ungraded.
+const PSA_NO={'pokemon-mega-evolution/mega-gardevoir-ex-187':1,'pokemon-mega-evolution/mega-lucario-ex-188':1,'pokemon-phantasmal-flames/mega-charizard-x-ex-130':1,'pokemon-ascended-heroes/mega-charizard-y-ex-294':1,'pokemon-ascended-heroes/mega-dragonite-ex-295':1,'pokemon-perfect-order/mega-zygarde-ex-124':1,'pokemon-chaos-rising/mega-greninja-ex-122':1,'pokemon-pitch-black/mega-darkrai-ex-120':1,'pokemon-delta-reign/mega-rayquaza-ex-141':1};
+const PSA_NO_WHY='PSA stopped grading English Mega Hyper Rare gold cards on Nov 25, 2026 because the gold foil can fade. PSA sends them back ungraded.';
 const fit=(t,v)=>v!=null&&(t.max==null||v<=t.max);
 const money=v=>'$'+(Number.isInteger(v)?v:v.toFixed(2));
 const tdays=t=>parseInt((String(t.days).match(/\d+/)||['999'])[0]);
@@ -179,7 +182,7 @@ const GRADES={pr:'Pristine 10',c10:'CGC 10',p10:'PSA 10',b95:'BGS 9.5',bgs:'BGS 
 const ROWS={cgc:['pr','c10'],psa:['p10'],bgs:['b95','bgs','bk']};
 const CHIPS={
   cgc:[['two','K or better'],['safe','Safe at a regular 10'],['pris','Pristine only'],['evq','Averages K (EV)'],['thin','Thin data, watch'],['new','New this week'],['all','Everything scanned']],
-  psa:[['two','PSA 10 pays K'],['thin','Thin data, watch'],['new','New this week'],['all','Everything scanned']],
+  psa:[['two','PSA 10 pays K'],['thin','Thin data, watch'],['no','PSA won\'t grade'],['new','New this week'],['all','Everything scanned']],
   bgs:[['two','K or better'],['safe','Safe at BGS 9.5'],['pris','Only if BGS 10'],['bl','Black Label lottery'],['thin','Thin data, watch'],['new','New this week'],['all','Everything scanned']]};
 const m=g=>g&&g.m!=null?g.m:null;
 function recentHi(D,g,bar){
@@ -203,8 +206,8 @@ function calc(c){
   const cgc={cost,bar,safe,pris,ev,est,evx,odds,x:best?best/cost:0,thin,evq,q:safe||pris||evq,isNew:!!c.isNew};
   // PSA
   const gp=tier('psa'),pc=gp.fee+gp.ship+(c.raw||0),pb=st.k*pc,p10=m(c.p10);
-  const pq=fit(gp,p10)&&p10>=pb;
-  const psa={cost:pc,bar:pb,safe:pq,x:p10?p10/pc:0,thin:!pq&&recentHi(D,c.p10,pb),q:pq,isNew:!!c.newP};
+  const pno=!!PSA_NO[c.id],pq=!pno&&fit(gp,p10)&&p10>=pb;
+  const psa={cost:pc,bar:pb,safe:pq,x:!pno&&p10?p10/pc:0,thin:!pno&&!pq&&recentHi(D,c.p10,pb),q:pq,no:pno,isNew:!!c.newP};
   // BGS
   const gb=tier('bgs'),bc=gb.fee+gb.ship+(c.raw||0),bb=st.k*bc,b95=m(c.b95),b10=m(c.bgs),bk=m(c.bk);
   const bs=fit(gb,b95)&&b95>=bb,bp=!bs&&fit(gb,b10)&&b10>=bb,bl=!bs&&!bp&&bk!=null&&bk>=bb;
@@ -226,12 +229,13 @@ function verdict(c){
   if(st.g==='cgc'){
     if(k.safe)return['safe','Safe at a regular CGC 10'];if(k.pris)return['pris',`Pays ${fk()} only if Pristine 10`];
     if(k.evq)return['ev',`Averages ${fk()} on grade odds`];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];}
-  if(st.g==='psa'){if(k.safe)return['safe',`PSA 10 pays ${fk()}`];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];}
+  if(st.g==='psa'){if(k.no)return['thin','PSA won\'t grade this card'];if(k.safe)return['safe',`PSA 10 pays ${fk()}`];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];}
   if(k.safe)return['safe','Safe at BGS 9.5'];if(k.pris)return['pris',`Pays ${fk()} only if BGS 10`];
   if(k.bl)return['bl','Black Label only (lottery)'];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];
 }
 function tierMap(c){
   const g=st.g,G={cgc:[['c10','CGC 10'],['pr','Pristine']],psa:[['p10','PSA 10']],bgs:[['b95','9.5'],['bgs','BGS 10']]}[g];
+  if(g==='psa'&&PSA_NO[c.id])return {html:`<p class="also" style="padding:0 12px"><b>PSA won't grade this card.</b> ${PSA_NO_WHY} Already-graded PSA slabs keep their grade.</p>`,n:0,fast:null};
   const pays=(t,k)=>{const v=m(c[k]);return v!=null&&fit(t,v)&&v/(t.fee+t.ship+(c.raw||0))>=st.k};
   const rows=TIERS[g].map(t=>{
     const cost=t.fee+t.ship+(c.raw||0);
@@ -257,7 +261,7 @@ function slab(c){
   const sp=mainG&&mainG.m!=null&&mainG.s&&mainG.s.length>=3?Math.max(...mainG.s.map(z=>z[1]))/Math.min(...mainG.s.map(z=>z[1])):1;
   const gap=st.g==='psa'&&c.p10&&c.p10.m!=null&&c.c10&&c.c10.m!=null&&c.p10.m>5*c.c10.m;
   const chk=sp>=3||gap?`<span class="tag" title="${gap?'PSA 10 sells for over 5× the CGC 10 price':'The last 3 sales are far apart'}">Check the sales</span>`:'';
-  const tags=[isNew?'<span class="tag new">New</span>':'',chk,c.rev?'<span class="tag">Reverse holo</span>':'',st.g==='cgc'&&k.est?'<span class="tag">EV est.</span>':'',st.g==='cgc'&&k.odds?`<span class="tag">${k.odds.t.toLocaleString()} CGC graded</span>`:''].join('');
+  const tags=[isNew?'<span class="tag new">New</span>':'',chk,c.rev?'<span class="tag">Reverse holo</span>':'',st.g==='cgc'&&k.est?'<span class="tag">EV est.</span>':'',PSA_NO[c.id]?'<span class="tag" title="'+PSA_NO_WHY+'">PSA won\'t grade</span>':'',st.g==='cgc'&&k.odds?`<span class="tag">${k.odds.t.toLocaleString()} CGC graded</span>`:''].join('');
   const oth=['cgc','psa','bgs'].filter(g=>g!==st.g).map(g=>{const o=K[g];return `${g.toUpperCase()} <b>${o.x?o.x.toFixed(1)+'×':'—'}</b>${o.q?' ✓':''}`}).join(' · ');
   const TM=tierMap(c);
   const cur=ROWS[st.g],rest=Object.keys(GRADES).filter(g=>!cur.includes(g));
@@ -265,7 +269,7 @@ function slab(c){
   <div class="top">${img}<div><p class="nm">${esc(c.name.replace(/\s*#.*$/,''))} <span style="white-space:nowrap">#${esc(num(c.name))}</span></p>
   <p class="st">${esc(c.set)}</p>
   <dl class="kv"><dt>Raw</dt><dd>${usd(c.raw)}</dd><dt>All-in cost</dt><dd>${usd(k.cost)}</dd><dt>${fk()} bar</dt><dd>${usd(k.bar)}</dd>${extra}</dl>
-  <div class="tags">${tags}</div></div><p class="also">${TM.fast?`Pays ${fk()} at ${TM.n} open ${st.g.toUpperCase()} tier${TM.n===1?'':'s'} if it grades clean; fastest is <b>${esc(TM.fast.name)}</b> (${esc(TM.fast.days)} business days).`:`No open ${st.g.toUpperCase()} tier pays ${fk()} at a clean grade.`} Other graders: ${oth}</p></div>
+  <div class="tags">${tags}</div></div><p class="also">${TM.fast?`Pays ${fk()} at ${TM.n} open ${st.g.toUpperCase()} tier${TM.n===1?'':'s'} if it grades clean; fastest is <b>${esc(TM.fast.name)}</b> (${esc(TM.fast.days)} business days).`:(st.g==='psa'&&PSA_NO[c.id]?'PSA won\'t grade this card.':`No open ${st.g.toUpperCase()} tier pays ${fk()} at a clean grade.`)} Other graders: ${oth}</p></div>
   <table><thead><tr><th>Grade</th><th>Median of 3</th><th>Last 3 sales</th></tr></thead><tbody>
   ${cur.map(g=>row(g,c,true)).join('')}</tbody></table>
   <details class="more-g"><summary>Other grades: ${rest.map(g=>GRADES[g]).join(' · ')}</summary><table><tbody>${rest.map(g=>row(g,c,false)).join('')}</tbody></table></details>
@@ -274,7 +278,7 @@ function slab(c){
 }
 function pass(c){
   const k=c._k[st.g];
-  switch(st.f){case 'two':return k.q;case 'safe':return k.safe;case 'pris':return k.pris;case 'evq':return k.evq;case 'bl':return k.bl;case 'thin':return k.thin;case 'new':return k.isNew;default:return true}
+  switch(st.f){case 'two':return k.q;case 'safe':return k.safe;case 'pris':return k.pris;case 'evq':return k.evq;case 'bl':return k.bl;case 'thin':return k.thin;case 'no':return !!k.no;case 'new':return k.isNew;default:return true}
 }
 function header(){
   const n=f=>cards.filter(f).length,K=c=>c._k[st.g];
@@ -289,7 +293,7 @@ function header(){
   $('#note').textContent={cgc:'Open each card\'s tier list to see which CGC tiers pay at a CGC 10 or Pristine 10.',psa:`This tier takes ${T.days} business days, so the price you get may differ from these recent sales. PSA verdicts assume the card comes back a 10.`,bgs:'Only Express is open at Beckett right now; the other tiers show as sold out. BGS verdicts assume the grade shown.'}[st.g];
   $('#note').hidden=false;
   const S={cgc:[`${n(c=>K(c).safe)} safe at a regular 10`,`${n(c=>K(c).pris)} Pristine only`,`${n(c=>K(c).evq)} average ${fk()} on odds`,`${n(c=>K(c).thin)} thin data`,`${n(c=>K(c).isNew)} new this week`],
-    psa:[`${n(c=>K(c).safe)} pay ${fk()} at PSA 10`,`${n(c=>K(c).thin)} thin data`],
+    psa:[`${n(c=>K(c).safe)} pay ${fk()} at PSA 10`,`${n(c=>K(c).thin)} thin data`,`${n(c=>K(c).no)} PSA won't grade`],
     bgs:[`${n(c=>K(c).safe)} safe at BGS 9.5`,`${n(c=>K(c).pris)} only if BGS 10`,`${n(c=>K(c).bl)} Black Label lottery`,`${n(c=>K(c).thin)} thin data`]}[st.g];
   $('#stats').innerHTML=S.map(s=>`<span>${esc(s)}</span>`).join('');
   if(!CHIPS[st.g].some(([f])=>f===st.f))st.f='two';
