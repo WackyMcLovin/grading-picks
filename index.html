@@ -190,6 +190,9 @@ const st={game:'pk',g:'cgc',f:'two',q:'',set:'',sort:'set',raw:'',k:2,t:{cgc:'fa
 try{Object.assign(st,JSON.parse(localStorage.getItem('gp-state')||'{}'))}catch(e){}
 if(!['cgc','psa','bgs','tag'].includes(st.g))st.g='cgc';
 if(!['pk','op'].includes(st.game))st.game='pk';
+// Each game remembers its own grader. One Piece opens on PSA: CGC One Piece slabs rarely sell, so CGC has few or no picks.
+if(!st.gg||typeof st.gg!=='object')st.gg={pk:st.game==='pk'?st.g:'cgc',op:'psa'};
+st.g=st.gg[st.game]||(st.game==='op'?'psa':'cgc');
 if(!(st.k>=0&&st.k<=10))st.k=2;
 // Service tiers, checked Dec 14, 2026 (PSA's Dec 1 announcement + grading-price trackers). open:false = sold out, not selectable.
 const TIERS={
@@ -393,7 +396,7 @@ $('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
 $('#raw').addEventListener('change',e=>{st.raw=e.target.value;shown=60;render()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.f=b.dataset.f;shown=60;render()});
 $('#tier').addEventListener('change',e=>{st.t[st.g]=e.target.value;cards.forEach(c=>c._k=calc(c));header();render()});
-document.querySelectorAll('.grader button').forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.g;shown=60;header();render()}));
+document.querySelectorAll('.grader button').forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.g;st.gg[st.game]=st.g;shown=60;header();render()}));
 $('#more').addEventListener('click',()=>{shown+=60;render()});
 const setOpen=o=>{$('#tools').classList.toggle('open',o);$('#ctlbtn').setAttribute('aria-expanded',o)};
 $('#ctlbtn').addEventListener('click',()=>setOpen(!$('#tools').classList.contains('open')));
@@ -410,7 +413,7 @@ function load(){
   $('#sub').textContent='Loading the latest prices…';$('#grid').innerHTML='';$('#count').textContent='';
   fetch(G.file,{cache:'no-cache'}).then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p+'?v='+encodeURIComponent(d.updated),{cache:'no-cache'}).then(r=>r.json())));d.cards=P.flat()}if(my!==lt)return;D=d;cards=d.cards;cards.forEach(c=>{const o=String(c.name).match(/\b([A-Z]{2,3}\d{2}-\d{3})\b/);if(o)c.code=o[1].toLowerCase();c._k=calc(c)});if(st.set&&!D.sets.includes(st.set))st.set='';init()}).catch(e=>{if(my===lt)$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
 }
-document.querySelectorAll('.game button').forEach(b=>b.addEventListener('click',()=>{if(st.game===b.dataset.game)return;st.game=b.dataset.game;st.set='';shown=60;load()}));
+document.querySelectorAll('.game button').forEach(b=>b.addEventListener('click',()=>{if(st.game===b.dataset.game)return;st.game=b.dataset.game;st.g=st.gg[st.game]||(st.game==='op'?'psa':'cgc');st.set='';shown=60;load()}));
 load();
 }
 </script>
