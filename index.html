@@ -147,6 +147,7 @@ h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px sol
 .active{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:600;order:7}.active[hidden]{display:none}
 .active button{font:600 13px var(--sans);min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--ink);background:var(--blue);color:var(--ink);cursor:pointer}.active button.all{background:transparent}
 @media(max-width:900px){.active{order:6;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:6px}.active::-webkit-scrollbar{display:none}.active>*{flex:0 0 auto}.active button{min-height:30px;font-size:12px}}
+.gsales{grid-column:1/-1;margin:6px 0 0;padding:8px 10px;border-radius:6px;background:var(--chip);font-size:13px;line-height:1.6}.gsales a{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -211,7 +212,7 @@ h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px sol
 <p><b>Price</b> is the median of the last 3 sales of that exact card and grade from the past 30 days, from PriceCharting's sold listings (Fanatics, eBay and TCGplayer). With fewer than 3 sales in that window, the card still gets a price: an <b>estimate</b> (shown as ≈, in amber) from the median of its latest graded sales of any date, with the sale count. Estimates never count as a pick; cards whose estimate clears the bar are listed under the “Estimate pays” chip. A card with no graded sales at all on PriceCharting shows “no sales”. Stamped, prerelease, promo, Asia, Prize Pack, tin and non-English sales are dropped by listing title. BGS 9.5 comes from PriceCharting's Grade 9.5 sales, keeping only listings that say BGS or Beckett.</p>
 <p><b>One Piece</b> uses the same rules. It covers English cards only: the main sets (OP01 to OP18), Extra Boosters, Premium Boosters, starter decks, Ultra Decks and other English products. Tournament, Top 8 and Top 64, Judge, Box Topper, Gift Collection, Treasure Cup, Pre-release, promo and Japanese cards and sales are left out. Alternate Art, Manga, Parallel, SP and reprint (PRB) versions each have their own prices. Every English card is listed at any price. Pop counts come from CGC's own population report; PSA does not publish One Piece counts anywhere public, and Beckett counts are left off. When the 3 sales behind a price differ by more than 4×, the price shows as “mixed sales” instead, because some of those sales are probably a different version of the card.</p>
 <p><b>Rarity</b> for Pokémon comes from the pokemontcg.io card database; for One Piece it comes from the official Bandai card list, matched by card code. <b>Version</b> (reverse holo, 1st Edition, alternate art, manga, SP and so on) comes from the sold-listing name. Pick “Group by rarity” in the sort menu to split the list into rarity sections. Cards from products those sources don't list show “Not listed yet”.</p>
-<p><b>💎 Gems</b> are cards that sell raw for under $20 (you can change this) and whose PSA 10 price is at least 5× (you can change this) the all-in PSA cost, using the PSA tier you picked. Confirmed prices and ≈ estimates both count, and the card says which. They're ranked by that multiple.</p>
+<p><b>💎 Gems</b> are cards that sell raw for under $20 and whose PSA 10 sells for at least 5× the all-in cost (both adjustable), using the cheapest open PSA tier (no membership) whose value cap covers the PSA 10 price. Gems use <b>real sales only</b>: every card needs 3 or more PSA 10 sales in the last 90 days that we re-check one by one on PriceCharting's sold listings. A sale counts only if its title matches the exact card number and version (a 1st Edition, reverse holo, alt art, manga or chase card never stands in for another), with no lots, proxies, stamps or event cards, and the latest 3 must be within 3× of each other. Each gem lists those 3 sales with links to the listings. Estimates never make a card a gem.</p>
 <p><b>Cost</b> is the grading fee plus shipping plus the raw card's value. Pick a <b>service tier</b> under the grader buttons; each card also has a list of every tier for that grader, with the multiple it pays if it grades clean, and names the fastest open tier that still pays your target. A tier only counts if the graded price is under that tier's value cap. A card <b>qualifies</b> when its price is at least the target multiple of cost: 2× by default, and the slider at the top changes it for every card (0× to 10×). Selling is via Fanatics Weekly Auction, which has no seller fee and takes PSA, BGS and CGC slabs.</p>
 <ul>
 <li><b>CGC:</b> $11 through Fanatics Collect (about 15–20 business days, plus about $1 to ship in) by default. Direct with CGC: Bulk $17 (150 days, 25-card minimum, cards up to $500), Economy $20 (90 days, up to $1,000), Standard $55 (10 days, up to $3,000), Express $100 (5 days, up to $10,000), WalkThrough $300 (2 days), plus about $3 a card shipping. "Safe at a regular 10" if the CGC 10 price clears the bar, "Pristine only" if only the Pristine 10 price does.</li>
@@ -295,6 +296,14 @@ function recentHi(D,g,bar){
   const c60=new Date(new Date(D.updated+'T12:00:00')-60*864e5).toISOString().slice(0,10);
   return !!(g&&g.n<3&&g.s&&g.s.some(z=>z[1]>=bar&&z[0]>=c60));
 }
+// Gems use only re-verified PSA 10 sales (gems.json): 3+ sales in 90 days matching the exact card and version.
+// Cost uses the cheapest open PSA tier (no membership) whose value cap covers that price.
+let GEMS=null;
+function gemOf(c,pno){
+  const v=GEMS&&GEMS.gems[c.id];if(!v||pno||!(c.raw>0))return {gem:false,gx:0};
+  const t=TIERS.psa.find(t=>t.open&&t.id!=='bulk'&&fit(t,v[0]));if(!t)return {gem:false,gx:0};
+  const gx=v[0]/(t.fee+t.ship+c.raw);return {gem:c.raw<=st.gr&&gx>=st.gm,gx,gt:t,gs:v[1],gm:v[0]};
+}
 function calc(c){
   // CGC (unchanged logic)
   const TC=tier('cgc'),cost=TC.fee+TC.ship+(c.raw||0),bar=st.k*cost;
@@ -316,7 +325,7 @@ function calc(c){
   const gp=tier('psa'),pc=gp.fee+gp.ship+(c.raw||0),pb=st.k*pc,p10=m(c.p10);
   const pno=!!PSA_NO[c.id],pq=!pno&&fit(gp,p10)&&p10>=pb;
   const p10e=me(c.p10);
-  const psa={cost:pc,bar:pb,safe:pq,xe:p10==null&&p10e!=null,x:!pno&&p10e?p10e/pc:0,thin:!pno&&!pq&&fit(gp,p10e)&&p10e>=pb,q:pq,no:pno,isNew:!!c.newP,gem:!pno&&c.raw>0&&c.raw<=st.gr&&p10e!=null&&fit(gp,p10e)&&p10e/pc>=st.gm};
+  const psa={cost:pc,bar:pb,safe:pq,xe:p10==null&&p10e!=null,x:!pno&&p10e?p10e/pc:0,thin:!pno&&!pq&&fit(gp,p10e)&&p10e>=pb,q:pq,no:pno,isNew:!!c.newP,...gemOf(c,pno)};
   // BGS
   const gb=tier('bgs'),bc=gb.fee+gb.ship+(c.raw||0),bb=st.k*bc,b95=m(c.b95),b10=m(c.bgs),bk=m(c.bk);
   const bs=fit(gb,b95)&&b95>=bb,bp=!bs&&fit(gb,b10)&&b10>=bb,bl=!bs&&!bp&&bk!=null&&bk>=bb;
@@ -404,6 +413,8 @@ function fillRV(){
   $('#vr').innerHTML='<option value="">All versions</option>'+Object.entries(vc).sort((a,b)=>a[0]==='Regular'?-1:b[0]==='Regular'?1:b[1]-a[1]).map(([v,n])=>`<option value="${esc(v)}">${esc(v)} (${n.toLocaleString()})</option>`).join('');
   if(st.ry&&!rc[st.ry])st.ry='';if(st.vr&&!vc[st.vr])st.vr='';$('#ry').value=st.ry;$('#vr').value=st.vr;
 }
+function gemSales(c){const k=c._k.psa,d=s=>{const [y,m,da]=s.split('-');return (+m)+'/'+(+da)};
+  return `<p class="gsales"><b>Verified PSA 10 sales:</b> ${k.gs.map(([dt,pr,u])=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${d(dt)} ${usd(pr)} ↗</a>`:`${d(dt)} ${usd(pr)}`).join(' · ')}. Median ${usd(k.gm)}, cost ${usd(k.gt.fee+k.gt.ship+c.raw)} with ${esc(k.gt.name)}.</p>`}
 function slab(c){
   const K=c._k,k=K[st.g];
   const [cls,lab]=verdict(c);
@@ -419,7 +430,7 @@ function slab(c){
   const sp=mainG&&mainG.m!=null&&mainG.s&&mainG.s.length>=3?Math.max(...mainG.s.map(z=>z[1]))/Math.min(...mainG.s.map(z=>z[1])):1;
   const gap=st.g==='psa'&&c.p10&&c.p10.m!=null&&c.c10&&c.c10.m!=null&&c.p10.m>5*c.c10.m;
   const chk=sp>=3||gap?`<span class="tag" title="${gap?'PSA 10 sells for over 5× the CGC 10 price':'The last 3 sales are far apart'}">Check the sales</span>`:'';
-  const tags=[c._k.psa.gem?`<span class="tag gem">💎 Gem: PSA 10 ${c._k.psa.xe?'≈':''}${c._k.psa.x.toFixed(1)}×</span>`:'',`<span class="tag ry" title="${esc(c.ry||'')}">${esc(c._r)}</span>`,c._v!=='Regular'&&!c.rev?`<span class="tag">${esc(c._v)}</span>`:'',isNew?'<span class="tag new">New</span>':'',chk,c.rev?'<span class="tag">Reverse holo</span>':'',st.g==='cgc'&&k.est?'<span class="tag">EV est.</span>':'',PSA_NO[c.id]?'<span class="tag" title="'+PSA_NO_WHY+'">PSA won\'t grade</span>':'',st.g==='cgc'&&k.odds?`<span class="tag">${k.odds.t.toLocaleString()} CGC graded</span>`:''].join('');
+  const tags=[c._k.psa.gem?`<span class="tag gem">💎 Gem: PSA 10 ${c._k.psa.gx.toFixed(1)}× at ${esc(c._k.psa.gt.name)}</span>`:'',`<span class="tag ry" title="${esc(c.ry||'')}">${esc(c._r)}</span>`,c._v!=='Regular'&&!c.rev?`<span class="tag">${esc(c._v)}</span>`:'',isNew?'<span class="tag new">New</span>':'',chk,c.rev?'<span class="tag">Reverse holo</span>':'',st.g==='cgc'&&k.est?'<span class="tag">EV est.</span>':'',PSA_NO[c.id]?'<span class="tag" title="'+PSA_NO_WHY+'">PSA won\'t grade</span>':'',st.g==='cgc'&&k.odds?`<span class="tag">${k.odds.t.toLocaleString()} CGC graded</span>`:''].join('');
   const oth=['cgc','psa','bgs','tag'].filter(g=>g!==st.g).map(g=>{const o=K[g];return `${g.toUpperCase()} <b>${o.x?o.x.toFixed(1)+'×':'—'}</b>${o.q?' ✓':''}`}).join(' · ');
   const TM=tierMap(c);
   const cur=ROWS[st.g],rest=Object.keys(GRADES).filter(g=>!cur.includes(g));
@@ -427,7 +438,7 @@ function slab(c){
   <div class="top">${img}<div><p class="nm">${esc(c.name.replace(/\s*#.*$/,''))} ${c.code?'':`<span style="white-space:nowrap">#${esc(num(c.name))}</span>`}</p>
   <p class="st">${esc(c.set)}</p>
   <dl class="kv"><dt>Raw</dt><dd>${usd(c.raw)}</dd><dt>All-in cost</dt><dd>${usd(k.cost)}</dd><dt>${fk()} bar</dt><dd>${usd(k.bar)}</dd>${extra}</dl>
-  <div class="tags">${tags}</div></div><p class="also">${TM.fast?`${k.safe||k.pris?'':'Estimated: '}Pays ${fk()} at ${TM.n} open ${st.g.toUpperCase()} tier${TM.n===1?'':'s'} if it grades clean; fastest is <b>${esc(TM.fast.name)}</b> (${esc(TM.fast.days)} business days).`:(st.g==='psa'&&PSA_NO[c.id]?'PSA won\'t grade this card.':`No open ${st.g.toUpperCase()} tier pays ${fk()} at a clean grade.`)} Other graders: ${oth}</p>${popLine(c)}</div>
+  <div class="tags">${tags}</div></div><p class="also">${TM.fast?`${k.safe||k.pris?'':'Estimated: '}Pays ${fk()} at ${TM.n} open ${st.g.toUpperCase()} tier${TM.n===1?'':'s'} if it grades clean; fastest is <b>${esc(TM.fast.name)}</b> (${esc(TM.fast.days)} business days).`:(st.g==='psa'&&PSA_NO[c.id]?'PSA won\'t grade this card.':`No open ${st.g.toUpperCase()} tier pays ${fk()} at a clean grade.`)} Other graders: ${oth}</p>${c._k.psa.gem?gemSales(c):''}${popLine(c)}</div>
   <table><thead><tr><th>Grade</th><th>Median of 3</th><th>Last 3 sales</th></tr></thead><tbody>
   ${cur.map(g=>row(g,c,true)).join('')}</tbody></table>
   <details class="more-g"><summary>Other grades: ${rest.map(g=>GRADES[g]).join(' · ')}</summary><table><tbody>${rest.map(g=>row(g,c,false)).join('')}</tbody></table></details>
@@ -498,7 +509,7 @@ function render(){
   let L=cards.filter(c=>rv(c)&&F.set(c)&&F.raw(c)&&pass(c)&&qm(c));
   const K=c=>c._k[st.g];
   const so={set:(a,b)=>D.sets.indexOf(a.set)-D.sets.indexOf(b.set)||numSort(a.name)-numSort(b.name)||a.name.localeCompare(b.name),x:(a,b)=>K(b).x-K(a).x,ev:(a,b)=>(b._k.cgc.evx??-1)-(a._k.cgc.evx??-1),raw:(a,b)=>(a.raw??99)-(b.raw??99)}[st.sort==='ry'?'set':st.sort];
-  const RO=RY_ORDER[D.game==='op'?'op':'pk'],so2=st.f==='gem'?(a,b)=>b._k.psa.x-a._k.psa.x:so;
+  const RO=RY_ORDER[D.game==='op'?'op':'pk'],so2=st.f==='gem'?(a,b)=>b._k.psa.gx-a._k.psa.gx:so;
   const sof=st.sort==='ry'?(a,b)=>RO.indexOf(a._r)-RO.indexOf(b._r)||so2(a,b):so2;
   L.sort(sof);
   $('#count').textContent=`${L.length} card${L.length===1?'':'s'}`+(st.set?` in ${st.set}`:'')+(st.raw?`, raw $${st.raw} or less`:'')+(st.ry?`, ${st.ry}`:'')+(st.vr?`, ${st.vr}`:'')+(q?` matching “${st.q}”`:'');
@@ -508,7 +519,7 @@ function render(){
     if(E.length){E.sort(sof);L=E;pre=`<p class="note-est"><b>No confirmed ${st.g.toUpperCase()} picks right now</b> (none have 3 sales this month that clear ${fk()}). Showing ${E.length} card${E.length===1?'':'s'} whose <b>estimated</b> price clears ${fk()}, based on their latest graded sales. ${emptyAlt()}</p>`;
       $('#count').textContent=`${E.length} estimate${E.length===1?'':'s'}`;}
   }
-  if(st.f==='gem'){const tp=tier('psa');pre=`<div class="note-est gemnote"><b>💎 Gems:</b> cards that sell raw for <label>under <select data-gm="gr" aria-label="Raw price limit"><option value="5">$5</option><option value="10">$10</option><option value="20">$20</option><option value="50">$50</option></select></label> and whose PSA 10 sells for <label><select data-gm="gm" aria-label="Gem multiple"><option value="3">3×</option><option value="5">5×</option><option value="8">8×</option><option value="10">10×</option><option value="20">20×</option></select> or more</label> of the all-in cost (${esc(tp.name)} $${tp.fee} + shipping + the raw card). Ranked by that multiple, highest first. ≈ means the PSA 10 price is an estimate from fewer than 3 sales this month.</div>`;
+  if(st.f==='gem'){const tp=tier('psa');pre=`<div class="note-est gemnote"><b>💎 Gems:</b> cards that sell raw for <label>under <select data-gm="gr" aria-label="Raw price limit"><option value="5">$5</option><option value="10">$10</option><option value="20">$20</option><option value="50">$50</option></select></label> and whose PSA 10 sells for <label><select data-gm="gm" aria-label="Gem multiple"><option value="3">3×</option><option value="5">5×</option><option value="8">8×</option><option value="10">10×</option><option value="20">20×</option></select> or more</label> of the all-in cost (the cheapest open PSA tier that covers the card's value, + shipping + the raw card). <b>Real sales only:</b> each gem has 3+ PSA 10 sales in the last 90 days that we re-checked one by one: the listing title must match the exact card number and version, with no lots, stamps or other variants, and the 3 sales must be within 3× of each other. Sales checked ${esc(GEMS&&GEMS.checked?new Date(GEMS.checked+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'')}.${GEMS&&GEMS.done<GEMS.total?` <b>Re-check in progress:</b> ${GEMS.done.toLocaleString()} of ${GEMS.total.toLocaleString()} possible gems checked so far, so more will appear as the check finishes.`:''} Ranked by multiple, highest first.</div>`;
     if(!L.length)pre+=`<p class="empty">No gems at these settings. Try a lower multiple or a higher raw price.</p>`}
   let lastR=null;const sec=c=>{if(st.sort!=='ry'||c._r===lastR)return '';lastR=c._r;return `<h2 class="sec">${esc(c._r)} <small>${L.filter(z=>z._r===c._r).length.toLocaleString()} cards</small></h2>`};
   $('#grid').innerHTML=L.length?pre+L.slice(0,shown).map(c=>sec(c)+slab(c)).join(''):(st.f==='gem'?pre:emptyMsg());
@@ -552,7 +563,7 @@ function load(){
   document.querySelectorAll('.game button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.game===st.game));
   $('#h1').innerHTML=G.h1;$('#q').placeholder=G.ph;document.title=(st.game==='op'?'One Piece':'Pokémon')+' grading picks';
   $('#sub').textContent='Loading the latest prices…';$('#grid').innerHTML='';$('#count').textContent='';
-  fetch(G.file,{cache:'no-cache'}).then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p+'?v='+encodeURIComponent(d.updated),{cache:'no-cache'}).then(r=>r.json())));d.cards=P.flat()}if(d.game==='op'&&!RAROP){try{RAROP=await fetch('rar-op.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){RAROP={}}}if(my!==lt)return;D=d;cards=d.cards;cards.forEach(c=>{const o=String(c.name).match(/\b([A-Z]{2,3}\d{2}-\d{3})\b/);if(o)c.code=o[1].toLowerCase();c._r=rarity(c);c._v=version(c);c._k=calc(c)});if(st.set&&!D.sets.includes(st.set))st.set='';init()}).catch(e=>{console.error(e);if(my===lt)$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
+  fetch(G.file,{cache:'no-cache'}).then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p+'?v='+encodeURIComponent(d.updated),{cache:'no-cache'}).then(r=>r.json())));d.cards=P.flat()}if(!GEMS){try{GEMS=await fetch('gems.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){GEMS={gems:{}}}}if(d.game==='op'&&!RAROP){try{RAROP=await fetch('rar-op.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){RAROP={}}}if(my!==lt)return;D=d;cards=d.cards;cards.forEach(c=>{const o=String(c.name).match(/\b([A-Z]{2,3}\d{2}-\d{3})\b/);if(o)c.code=o[1].toLowerCase();c._r=rarity(c);c._v=version(c);c._k=calc(c)});if(st.set&&!D.sets.includes(st.set))st.set='';init()}).catch(e=>{console.error(e);if(my===lt)$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
 }
 document.querySelectorAll('.game button').forEach(b=>b.addEventListener('click',()=>{if(st.game===b.dataset.game)return;st.game=b.dataset.game;st.g=st.gg[st.game]||(st.game==='op'?'psa':'cgc');st.set='';shown=60;load()}));
 load();
