@@ -57,7 +57,7 @@ td.s{color:var(--mute);font-size:12px;white-space:normal;text-align:left}
 .flag{color:var(--amb);font-weight:700}
 .foot{padding:8px 12px 12px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto}
 .foot a{color:inherit}
-.empty{padding:40px 0;color:var(--mute);text-align:center}
+.empty{grid-column:1/-1;padding:28px 0;color:var(--mute);text-align:left;max-width:760px;line-height:1.7;font-size:16px}.note-est{grid-column:1/-1;margin:0 0 4px;padding:12px 14px;border-radius:10px;background:var(--chip);color:inherit;font-size:15px;line-height:1.5}
 .more[hidden]{display:none}
 .more{display:block;margin:18px auto 0;font:600 15px Archivo,sans-serif;min-height:44px;padding:0 22px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .grader{display:flex;flex-wrap:wrap;gap:0;margin:0 0 12px;border:2px solid var(--yelink);border-radius:10px;overflow:hidden;width:max-content;max-width:100%}
@@ -83,7 +83,7 @@ details.how ul{padding-left:20px}
 table.tiers td.ok{color:var(--grn);font-weight:800}table.tiers td.no{color:var(--mute)}table.tiers tr.off td{opacity:.55}table.tiers tr.cur td{font-weight:800}
 details.how{margin-top:28px;max-width:80ch;font-size:14px;color:var(--mute)}
 details.how summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:32px}
-.game{display:inline-flex;border:1px solid var(--line,#ccc);border-radius:999px;overflow:hidden;margin:0 0 10px}.game button{border:0;background:transparent;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:40px;color:inherit}.game button[aria-pressed="true"]{background:var(--ink,#111);color:#fff}
+.game{display:inline-flex;border:1px solid var(--line,#ccc);border-radius:999px;overflow:hidden;margin:0 0 10px}.game button{border:0;background:transparent;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:40px;color:inherit}.game button[aria-pressed="true"]{background:#141414;color:#fff}
 .tools{background:var(--yel);color:var(--yelink);padding:0 max(4vw,14px) 18px;display:flex;flex-direction:column}
 .panel{display:contents}
 .panel .grader{order:1}.panel .tierrow{order:2}.panel .note{order:3}.panel .mult{order:4}.tools .bar{order:5}.panel .ctrl{order:6}.tools .chips{order:7}.panel .stats{order:8}
@@ -113,6 +113,11 @@ table.tiers{font-size:12px}table.tiers th,table.tiers td{padding:5px 4px}table t
 @media(max-width:420px){.top{grid-template-columns:64px 1fr;gap:10px;padding:10px}.top img,.ph{width:64px}.kv{font-size:13px;gap:2px 6px}.kv dd{white-space:normal}.lab{padding:8px 10px}}
 .popl{grid-column:1/-1;margin:4px 0 0;font-size:12px;color:var(--mute)}
 .jump{font:inherit;font-weight:700;padding:6px 10px;margin:4px 2px;border-radius:8px;border:1px solid var(--line);background:var(--chip);cursor:pointer}
+.est{font-weight:700;color:var(--amb,#b7791f)}.est small{display:block;font-weight:500;font-size:11px;color:var(--mute)}
+#resetv{font:700 14px Archivo,sans-serif;height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--yelink);background:transparent;color:var(--yelink);cursor:pointer;white-space:nowrap}
+.bar input{min-width:0}
+@media (max-width:900px){#resetv{height:42px}}
+@media (max-width:420px){#resetv .rv{display:none}#resetv,#ctlbtn{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -126,6 +131,7 @@ table.tiers{font-size:12px}table.tiers th,table.tiers td{padding:5px 4px}table t
 <div class="bar">
 <input id="q" type="search" placeholder="Search: Gengar, 50…" aria-label="Search cards" autocomplete="off">
 <button type="button" id="ctlbtn" aria-expanded="false" aria-controls="panel">Filters</button>
+<button type="button" id="resetv" title="Back to the default tier, 2× target and no filters for the grader you are on, showing cards that pass (or estimates if none do)">Reset<span class="rv"> view</span></button>
 </div>
 <div class="chips" id="chips" role="group" aria-label="Filters"></div>
 <div class="panel" id="panel">
@@ -166,7 +172,7 @@ table.tiers{font-size:12px}table.tiers th,table.tiers td{padding:5px 4px}table t
 <div class="grid" id="grid"></div>
 <button class="more" id="more" hidden>Show more</button>
 <details class="how"><summary>How the numbers work</summary>
-<p><b>Price</b> is the median of the last 3 sales of that exact card and grade from the past 30 days, from PriceCharting's sold listings (Fanatics, eBay and TCGplayer). Fewer than 3 sales in that window means no price: the card is flagged and its most recent sales are shown in grey. Stamped, prerelease, promo, Asia, Prize Pack, tin and non-English sales are dropped by listing title. BGS 9.5 comes from PriceCharting's Grade 9.5 sales, keeping only listings that say BGS or Beckett.</p>
+<p><b>Price</b> is the median of the last 3 sales of that exact card and grade from the past 30 days, from PriceCharting's sold listings (Fanatics, eBay and TCGplayer). With fewer than 3 sales in that window, the card still gets a price: an <b>estimate</b> (shown as ≈, in amber) from the median of its latest graded sales of any date, with the sale count. Estimates never count as a pick; cards whose estimate clears the bar are listed under the “Estimate pays” chip. A card with no graded sales at all on PriceCharting shows “no sales”. Stamped, prerelease, promo, Asia, Prize Pack, tin and non-English sales are dropped by listing title. BGS 9.5 comes from PriceCharting's Grade 9.5 sales, keeping only listings that say BGS or Beckett.</p>
 <p><b>One Piece</b> uses the same rules. It covers English cards only: the main sets (OP01 to OP18), Extra Boosters, Premium Boosters, starter decks, Ultra Decks and other English products. Tournament, Top 8 and Top 64, Judge, Box Topper, Gift Collection, Treasure Cup, Pre-release, promo and Japanese cards and sales are left out. Alternate Art, Manga, Parallel, SP and reprint (PRB) versions each have their own prices. Every English card is listed at any price. Pop counts come from CGC's own population report; PSA does not publish One Piece counts anywhere public, and Beckett counts are left off. When the 3 sales behind a price differ by more than 4×, the price shows as “mixed sales” instead, because some of those sales are probably a different version of the card.</p>
 <p><b>Cost</b> is the grading fee plus shipping plus the raw card's value. Pick a <b>service tier</b> under the grader buttons; each card also has a list of every tier for that grader, with the multiple it pays if it grades clean, and names the fastest open tier that still pays your target. A tier only counts if the graded price is under that tier's value cap. A card <b>qualifies</b> when its price is at least the target multiple of cost: 2× by default, and the slider at the top changes it for every card (0× to 10×). Selling is via Fanatics Weekly Auction, which has no seller fee and takes PSA, BGS and CGC slabs.</p>
 <ul>
@@ -193,6 +199,8 @@ if(!['pk','op'].includes(st.game))st.game='pk';
 // Each game remembers its own grader. One Piece opens on PSA: CGC One Piece slabs rarely sell, so CGC has few or no picks.
 if(!st.gg||typeof st.gg!=='object')st.gg={pk:st.game==='pk'?st.g:'cgc',op:'psa'};
 st.g=st.gg[st.game]||(st.game==='op'?'psa':'cgc');
+// Dec 15 migration: PSA Bulk is members-only, so saved choices fall back to PSA Value; One Piece opens on PSA.
+if((st.v||0)<2){if(st.t&&st.t.psa==='bulk')st.t.psa='value';st.gg.op='psa';if(st.game==='op')st.g='psa';st.v=2}
 if(!(st.k>=0&&st.k<=10))st.k=2;
 // Service tiers, checked Dec 14, 2026 (PSA's Dec 1 announcement + grading-price trackers). open:false = sold out, not selectable.
 const TIERS={
@@ -233,11 +241,14 @@ const GR={psa:{name:'PSA Value',fee:39.99,ship:3},bgs:{name:'BGS Express',fee:79
 const GRADES={pr:'Pristine 10',c10:'CGC 10',p10:'PSA 10',b95:'BGS 9.5',bgs:'BGS 10',bk:'BGS 10 Black',tag:'TAG 10'};
 const ROWS={cgc:['pr','c10'],psa:['p10'],bgs:['b95','bgs','bk'],tag:['tag']};
 const CHIPS={
-  cgc:[['two','K or better'],['safe','Safe at a regular 10'],['pris','Pristine only'],['evq','Averages K (EV)'],['thin','Thin data, watch'],['new','New this week'],['all','Everything scanned']],
-  psa:[['two','PSA 10 pays K'],['thin','Thin data, watch'],['no','PSA won\'t grade'],['new','New this week'],['all','Everything scanned']],
-  bgs:[['two','K or better'],['safe','Safe at BGS 9.5'],['pris','Only if BGS 10'],['bl','Black Label lottery'],['thin','Thin data, watch'],['new','New this week'],['all','Everything scanned']],
-  tag:[['two','TAG 10 pays K'],['thin','Thin data, watch'],['all','Everything scanned']]};
+  cgc:[['two','K or better'],['safe','Safe at a regular 10'],['pris','Pristine only'],['evq','Averages K (EV)'],['thin','Estimate pays K'],['new','New this week'],['all','Everything scanned']],
+  psa:[['two','PSA 10 pays K'],['thin','Estimate pays K'],['no','PSA won\'t grade'],['new','New this week'],['all','Everything scanned']],
+  bgs:[['two','K or better'],['safe','Safe at BGS 9.5'],['pris','Only if BGS 10'],['bl','Black Label lottery'],['thin','Estimate pays K'],['new','New this week'],['all','Everything scanned']],
+  tag:[['two','TAG 10 pays K'],['thin','Estimate pays K'],['all','Everything scanned']]};
 const m=g=>g&&g.m!=null?g.m:null;
+// Estimate when there's no 30-day median: median of the latest graded sales we have (up to 3, any age).
+const est=g=>{if(!g||g.m!=null||!g.s||!g.s.length)return null;const v=g.s.map(z=>z[1]).sort((a,b)=>a-b);return v.length===2?(v[0]+v[1])/2:v[(v.length-1)>>1]};
+const me=g=>m(g)??(g&&g.x===2?null:est(g));  // 'check version' sales likely belong to a rarer card: shown, never used for a verdict
 function recentHi(D,g,bar){
   const c60=new Date(new Date(D.updated+'T12:00:00')-60*864e5).toISOString().slice(0,10);
   return !!(g&&g.n<3&&g.s&&g.s.some(z=>z[1]>=bar&&z[0]>=c60));
@@ -252,23 +263,29 @@ function calc(c){
     odds={pr:c.pop.pr/c.pop.t,gm:c.pop.gm/c.pop.t,t:c.pop.t};
     if(c10!=null){const pp=pr??c10;est=pr==null;ev=odds.pr*pp+odds.gm*c10+(1-odds.pr-odds.gm)*5}
   }
-  const best=safe?c10:(pr??c10??0);
+  const c10e=me(c.c10),pre=me(c.pr);
+  const best=safe?c10:(pr??c10??(fit(TC,c10e)&&c10e>=bar?c10e:(pre??c10e??0)));
+  const xe=!(pr??c10)&&!!best;
   const evx=ev!=null?ev/cost:null;
-  const thin=!safe&&!pris&&(recentHi(D,c.pr,bar)||recentHi(D,c.c10,bar));
+  const thin=!safe&&!pris&&((fit(TC,c10e)&&c10e>=bar)||(fit(TC,pre)&&pre>=bar));
   const evq=evx!=null&&evx>=st.k&&!est;
-  const cgc={cost,bar,safe,pris,ev,est,evx,odds,x:best?best/cost:0,thin,evq,q:safe||pris||evq,isNew:!!c.isNew};
+  const cgc={cost,bar,safe,pris,ev,est,evx,odds,xe,x:best?best/cost:0,thin,evq,q:safe||pris||evq,isNew:!!c.isNew};
   // PSA
   const gp=tier('psa'),pc=gp.fee+gp.ship+(c.raw||0),pb=st.k*pc,p10=m(c.p10);
   const pno=!!PSA_NO[c.id],pq=!pno&&fit(gp,p10)&&p10>=pb;
-  const psa={cost:pc,bar:pb,safe:pq,x:!pno&&p10?p10/pc:0,thin:!pno&&!pq&&recentHi(D,c.p10,pb),q:pq,no:pno,isNew:!!c.newP};
+  const p10e=me(c.p10);
+  const psa={cost:pc,bar:pb,safe:pq,xe:p10==null&&p10e!=null,x:!pno&&p10e?p10e/pc:0,thin:!pno&&!pq&&fit(gp,p10e)&&p10e>=pb,q:pq,no:pno,isNew:!!c.newP};
   // BGS
   const gb=tier('bgs'),bc=gb.fee+gb.ship+(c.raw||0),bb=st.k*bc,b95=m(c.b95),b10=m(c.bgs),bk=m(c.bk);
   const bs=fit(gb,b95)&&b95>=bb,bp=!bs&&fit(gb,b10)&&b10>=bb,bl=!bs&&!bp&&bk!=null&&bk>=bb;
-  const bbest=bs?b95:(b10??b95??0);
-  const bgs={cost:bc,bar:bb,safe:bs,pris:bp,bl,x:bbest?bbest/bc:0,blx:bk?bk/bc:null,thin:!bs&&!bp&&(recentHi(D,c.b95,bb)||recentHi(D,c.bgs,bb)),q:bs||bp,isNew:!!c.newB};
+  const b95e=me(c.b95),b10e=me(c.bgs);
+  const bbest=bs?b95:(b10??b95??b95e??b10e??0);
+  const bxe=(b10??b95)==null&&!!bbest;
+  const bgs={cost:bc,bar:bb,safe:bs,pris:bp,bl,xe:bxe,x:bbest?bbest/bc:0,blx:bk?bk/bc:null,thin:!bs&&!bp&&((fit(gb,b95e)&&b95e>=bb)||(fit(gb,b10e)&&b10e>=bb)),q:bs||bp,isNew:!!c.newB};
   // TAG
   const gt=tier('tag'),tc=gt.fee+gt.ship+(c.raw||0),tb=st.k*tc,t10=m(c.tag),tq=t10!=null&&t10>=tb;
-  const tag={cost:tc,bar:tb,safe:tq,x:t10?t10/tc:0,thin:!tq&&recentHi(D,c.tag,tb),q:tq,isNew:false};
+  const t10e=me(c.tag);
+  const tag={cost:tc,bar:tb,safe:tq,xe:t10==null&&t10e!=null,x:t10e?t10e/tc:0,thin:!tq&&fit(gt,t10e)&&t10e>=tb,q:tq,isNew:false};
   return {cgc,psa,bgs,tag};
 }
 function num(n){const o=String(n).match(/\b([A-Z]{2,3}\d{2})-(\d{3})\b/);if(o)return o[2];const m=String(n).match(/#\s*([A-Za-z]*\d+)/);return m?m[1]:''}
@@ -277,27 +294,30 @@ function row(key,c,cur){
   const g=c[key],lbl=GRADES[key];
   if(!g)return `<tr${cur?' class="cur"':''}><td>${lbl}</td><td class="s" colspan="2">no data</td></tr>`;
   const sales=g.s&&g.s.length?g.s.map(z=>md(z[0])+' '+usd(z[1])).join(' · '):'no sales found';
-  const price=g.m!=null?`<span class="med">${usd(g.m)}</span>`:g.x===2?`<span class="flag" title="Graded sales are over 50× the raw price, so they probably belong to a rarer version of this card (manga, SP, gold). Check the version before grading. Not priced.">check version</span>`:g.x?`<span class="flag" title="The last 3 sales differ by more than 4×, so some are probably a different version of the card. Not priced.">mixed sales</span>`:`<span class="flag" title="Fewer than 3 sales in the past 30 days">${g.n} in 30d</span>`;
+  const e=est(g),ns=g.s?g.s.length:0;
+  const why=g.x===2?'Graded sales are over 50× the raw price, so they may belong to a rarer version (manga, SP, gold): check the version. Not used for picks.':g.x?'The 3 sales differ by more than 4×, so some may be a different version of the card.':`Only ${g.n} sale${g.n===1?'':'s'} in the past 30 days, so this is the median of the latest ${ns} graded sale${ns===1?'':'s'} (any date), not the 3-sale price.`;
+  const tag=g.x===2?'check version':g.x?'mixed sales':`est. · ${ns} sale${ns===1?'':'s'}`;
+  const price=g.m!=null?`<span class="med">${usd(g.m)}</span>`:e!=null?`<span class="est" title="${esc(why)}">≈${usd(e)}<small>${tag}</small></span>`:`<span class="flag" title="No graded sales found on PriceCharting for this card and grade">no sales</span>`;
   return `<tr${cur?' class="cur"':''}><td>${lbl}</td><td>${price}</td><td class="s">${esc(sales)}</td></tr>`;
 }
 function verdict(c){
   const k=c._k[st.g];
   if(st.g==='cgc'){
     if(k.safe)return['safe','Safe at a regular CGC 10'];if(k.pris)return['pris',`Pays ${fk()} only if Pristine 10`];
-    if(k.evq)return['ev',`Averages ${fk()} on grade odds`];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];}
-  if(st.g==='psa'){if(k.no)return['thin','PSA won\'t grade this card'];if(k.safe)return['safe',`PSA 10 pays ${fk()}`];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];}
-  if(st.g==='tag'){if(!c.tag||(!c.tag.s.length&&c.tag.m==null))return['','No TAG 10 sales yet'];if(k.safe)return['safe',`TAG 10 pays ${fk()}`];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];}
+    if(k.evq)return['ev',`Averages ${fk()} on grade odds`];if(k.thin)return['thin',`Estimate pays ${fk()} (under 3 sales)`];return['',`Below ${fk()} cost`];}
+  if(st.g==='psa'){if(k.no)return['thin','PSA won\'t grade this card'];if(k.safe)return['safe',`PSA 10 pays ${fk()}`];if(k.thin)return['thin',`Estimate pays ${fk()} (under 3 sales)`];return['',`Below ${fk()} cost`];}
+  if(st.g==='tag'){if(!c.tag||(!c.tag.s.length&&c.tag.m==null))return['','No TAG 10 sales yet'];if(k.safe)return['safe',`TAG 10 pays ${fk()}`];if(k.thin)return['thin',`Estimate pays ${fk()} (under 3 sales)`];return['',`Below ${fk()} cost`];}
   if(k.safe)return['safe','Safe at BGS 9.5'];if(k.pris)return['pris',`Pays ${fk()} only if BGS 10`];
-  if(k.bl)return['bl','Black Label only (lottery)'];if(k.thin)return['thin','Thin data: watch'];return['',`Below ${fk()} cost`];
+  if(k.bl)return['bl','Black Label only (lottery)'];if(k.thin)return['thin',`Estimate pays ${fk()} (under 3 sales)`];return['',`Below ${fk()} cost`];
 }
 function tierMap(c){
   const g=st.g,G={cgc:[['c10','CGC 10'],['pr','Pristine']],psa:[['p10','PSA 10']],bgs:[['b95','9.5'],['bgs','BGS 10']],tag:[['tag','TAG 10']]}[g];
   if(g==='psa'&&PSA_NO[c.id])return {html:`<p class="also" style="padding:0 12px"><b>PSA won't grade this card.</b> ${PSA_NO_WHY} Already-graded PSA slabs keep their grade.</p>`,n:0,fast:null};
-  const pays=(t,k)=>{const v=m(c[k]);return v!=null&&fit(t,v)&&v/(t.fee+t.ship+(c.raw||0))>=st.k};
+  const pays=(t,k)=>{const v=me(c[k]);return v!=null&&fit(t,v)&&v/(t.fee+t.ship+(c.raw||0))>=st.k};
   const rows=TIERS[g].map(t=>{
     const cost=t.fee+t.ship+(c.raw||0);
-    const cells=G.map(([k])=>{const v=m(c[k]);if(v==null)return '<td class="no">—</td>';const ok=pays(t,k);
-      return `<td class="${ok?'ok':'no'}">${(v/cost).toFixed(1)}×${ok?' ✓':(fit(t,v)?'':' over cap')}</td>`}).join('');
+    const cells=G.map(([k])=>{const v=me(c[k]);if(v==null)return '<td class="no">—</td>';const ok=pays(t,k);
+      return `<td class="${ok?'ok':'no'}">${m(c[k])==null?'≈':''}${(v/cost).toFixed(1)}×${ok?' ✓':(fit(t,v)?'':' over cap')}</td>`}).join('');
     return `<tr class="${t.open?'':'off'}${t.id===st.t[g]?' cur':''}"><td>${esc(t.name.replace('Fanatics Collect CGC','Fanatics CGC'))}${t.open?'':' (sold out)'}</td><td>${esc(t.days.replace('about ','~'))}</td><td>${usd(cost)}</td>${cells}</tr>`});
   const ok=TIERS[g].filter(t=>t.open&&G.some(([k])=>pays(t,k))).sort((a,b)=>tdays(a)-tdays(b));
   return {html:`<details class="more-g"><summary>Every ${g.toUpperCase()} tier for this card, if it grades clean</summary><table class="tiers"><thead><tr><th>Tier</th><th>Bus. days</th><th>All-in</th>${G.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></details>`,
@@ -312,7 +332,7 @@ function popLine(c){
 function slab(c){
   const K=c._k,k=K[st.g];
   const [cls,lab]=verdict(c);
-  const x=k.x?k.x.toFixed(1)+'×':'—';
+  const x=k.x?(k.xe?'≈':'')+k.x.toFixed(1)+'×':'—';
   const img=c.sp?`<div class="ph sp" role="img" aria-label="${esc(c.name)}" style="background-image:url(sp/${D.game==='op'?'op':''}${+c.sp[0]}.jpg);background-position:${(c.sp[1]%10)/9*100}% ${Math.floor(c.sp[1]/10)/9*100}%"></div>`:(c.img?`<img src="img/${esc(c.img)}.jpg" alt="${esc(c.name)}" loading="lazy" width="104" height="145">`:'<div class="ph"></div>');
   let extra='';
   if(st.g==='cgc'){
@@ -332,7 +352,7 @@ function slab(c){
   <div class="top">${img}<div><p class="nm">${esc(c.name.replace(/\s*#.*$/,''))} ${c.code?'':`<span style="white-space:nowrap">#${esc(num(c.name))}</span>`}</p>
   <p class="st">${esc(c.set)}</p>
   <dl class="kv"><dt>Raw</dt><dd>${usd(c.raw)}</dd><dt>All-in cost</dt><dd>${usd(k.cost)}</dd><dt>${fk()} bar</dt><dd>${usd(k.bar)}</dd>${extra}</dl>
-  <div class="tags">${tags}</div></div><p class="also">${TM.fast?`Pays ${fk()} at ${TM.n} open ${st.g.toUpperCase()} tier${TM.n===1?'':'s'} if it grades clean; fastest is <b>${esc(TM.fast.name)}</b> (${esc(TM.fast.days)} business days).`:(st.g==='psa'&&PSA_NO[c.id]?'PSA won\'t grade this card.':`No open ${st.g.toUpperCase()} tier pays ${fk()} at a clean grade.`)} Other graders: ${oth}</p>${popLine(c)}</div>
+  <div class="tags">${tags}</div></div><p class="also">${TM.fast?`${k.safe||k.pris?'':'Estimated: '}Pays ${fk()} at ${TM.n} open ${st.g.toUpperCase()} tier${TM.n===1?'':'s'} if it grades clean; fastest is <b>${esc(TM.fast.name)}</b> (${esc(TM.fast.days)} business days).`:(st.g==='psa'&&PSA_NO[c.id]?'PSA won\'t grade this card.':`No open ${st.g.toUpperCase()} tier pays ${fk()} at a clean grade.`)} Other graders: ${oth}</p>${popLine(c)}</div>
   <table><thead><tr><th>Grade</th><th>Median of 3</th><th>Last 3 sales</th></tr></thead><tbody>
   ${cur.map(g=>row(g,c,true)).join('')}</tbody></table>
   <details class="more-g"><summary>Other grades: ${rest.map(g=>GRADES[g]).join(' · ')}</summary><table><tbody>${rest.map(g=>row(g,c,false)).join('')}</tbody></table></details>
@@ -357,20 +377,24 @@ function header(){
   document.querySelectorAll('.grader button').forEach(b=>{const t=tier(b.dataset.g);b.querySelector('small').textContent=`${money(t.fee)} ${t.name.replace('Fanatics Collect CGC','via Fanatics').replace(/^(PSA|BGS|CGC) /,'')} · ${t.days.replace('about ','~')} days`});
   $('#note').textContent={tag:`TAG verdicts assume the card comes back a TAG 10. This tier takes about ${T.days} business days.`,cgc:'Open each card\'s tier list to see which CGC tiers pay at a CGC 10 or Pristine 10.',psa:`This tier takes ${T.days} business days, so the price you get may differ from these recent sales. PSA verdicts assume the card comes back a 10.`,bgs:'Only Express is open at Beckett right now; the other tiers show as sold out. BGS verdicts assume the grade shown.'}[st.g];
   $('#note').hidden=false;
-  const S={cgc:[`${n(c=>K(c).safe)} safe at a regular 10`,`${n(c=>K(c).pris)} Pristine only`,`${n(c=>K(c).evq)} average ${fk()} on odds`,`${n(c=>K(c).thin)} thin data`,`${n(c=>K(c).isNew)} new this week`],
-    psa:[`${n(c=>K(c).safe)} pay ${fk()} at PSA 10`,`${n(c=>K(c).thin)} thin data`,`${n(c=>K(c).no)} PSA won't grade`],
-    tag:[`${n(c=>K(c).safe)} pay ${fk()} at TAG 10`,`${n(c=>K(c).thin)} thin data`,`${n(c=>c.tag&&c.tag.n>0)} with TAG 10 sales in 30 days`],
-    bgs:[`${n(c=>K(c).safe)} safe at BGS 9.5`,`${n(c=>K(c).pris)} only if BGS 10`,`${n(c=>K(c).bl)} Black Label lottery`,`${n(c=>K(c).thin)} thin data`]}[st.g];
+  const S={cgc:[`${n(c=>K(c).safe)} safe at a regular 10`,`${n(c=>K(c).pris)} Pristine only`,`${n(c=>K(c).evq)} average ${fk()} on odds`,`${n(c=>K(c).thin)} estimate pays ${fk()}`,`${n(c=>K(c).isNew)} new this week`],
+    psa:[`${n(c=>K(c).safe)} pay ${fk()} at PSA 10`,`${n(c=>K(c).thin)} estimate pays ${fk()}`,`${n(c=>K(c).no)} PSA won't grade`],
+    tag:[`${n(c=>K(c).safe)} pay ${fk()} at TAG 10`,`${n(c=>K(c).thin)} estimate pays ${fk()}`,`${n(c=>c.tag&&c.tag.n>0)} with TAG 10 sales in 30 days`],
+    bgs:[`${n(c=>K(c).safe)} safe at BGS 9.5`,`${n(c=>K(c).pris)} only if BGS 10`,`${n(c=>K(c).bl)} Black Label lottery`,`${n(c=>K(c).thin)} estimate pays ${fk()}`]}[st.g];
   $('#stats').innerHTML=S.map(s=>`<span>${esc(s)}</span>`).join('');
   if(!CHIPS[st.g].some(([f])=>f===st.f))st.f='two';
   $('#chips').innerHTML=CHIPS[st.g].map(([f,l])=>`<button data-f="${f}" aria-pressed="${f===st.f}">${esc(l.replace('K',fk()))}</button>`).join('');
   $('#kv').textContent=fk();$('#k').value=st.k;
   document.querySelectorAll('.grader button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.g));
 }
+function emptyAlt(){
+  const alt=['cgc','psa','bgs','tag'].filter(g=>g!==st.g).map(g=>[g,cards.filter(c=>c._k[g]&&c._k[g].q).length]).filter(x=>x[1]);
+  return alt.length?'Confirmed picks at: '+alt.map(([g,n])=>`<button type="button" class="jump" data-jump="${g}">${g.toUpperCase()}: ${n}</button>`).join(' '):'';
+}
 function emptyMsg(){
   const alt=['cgc','psa','bgs','tag'].filter(g=>g!==st.g).map(g=>[g,cards.filter(c=>c._k[g]&&c._k[g].q).length]).filter(x=>x[1]);
   const btns=alt.map(([g,n])=>`<button type="button" class="jump" data-jump="${g}">${g.toUpperCase()}: ${n} pick${n===1?'':'s'}</button>`).join(' ');
-  return `<p class="empty">No ${D.game==='op'?'One Piece':'Pokémon'} cards pass at ${st.g.toUpperCase()} with these filters right now.${btns?` Other graders have picks: ${btns}`:''} You can also try the “Thin data” chip or “Everything scanned”.</p>`;
+  return `<p class="empty">No ${D.game==='op'?'One Piece':'Pokémon'} cards pass at ${st.g.toUpperCase()} with these filters right now.${btns?` Other graders have picks: ${btns}`:''} You can also try the “Estimate pays” chip or “Everything scanned”.</p>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b){const g=document.querySelector(`.grader [data-g="${b.dataset.jump}"]`);if(g)g.click()}});
 function render(){
@@ -381,7 +405,13 @@ function render(){
   const so={set:(a,b)=>D.sets.indexOf(a.set)-D.sets.indexOf(b.set)||numSort(a.name)-numSort(b.name)||a.name.localeCompare(b.name),x:(a,b)=>K(b).x-K(a).x,ev:(a,b)=>(b._k.cgc.evx??-1)-(a._k.cgc.evx??-1),raw:(a,b)=>(a.raw??99)-(b.raw??99)}[st.sort];
   L.sort(so);
   $('#count').textContent=`${L.length} card${L.length===1?'':'s'}`+(st.set?` in ${st.set}`:'')+(st.raw?`, raw $${st.raw} or less`:'')+(q?` matching “${st.q}”`:'');
-  $('#grid').innerHTML=L.length?L.slice(0,shown).map(slab).join(''):emptyMsg();
+  let pre='';
+  if(!L.length&&st.f==='two'){
+    const E=cards.filter(c=>(!st.set||c.set===st.set)&&(!st.raw||(c.raw??0)<=+st.raw)&&K(c).thin&&(!q||c.name.toLowerCase().includes(q)||(c.code&&c.code.includes(q))));
+    if(E.length){E.sort(so);L=E;pre=`<p class="note-est"><b>No confirmed ${st.g.toUpperCase()} picks right now</b> (none have 3 sales this month that clear ${fk()}). Showing ${E.length} card${E.length===1?'':'s'} whose <b>estimated</b> price clears ${fk()}, based on their latest graded sales. ${emptyAlt()}</p>`;
+      $('#count').textContent=`${E.length} estimate${E.length===1?'':'s'}`;}
+  }
+  $('#grid').innerHTML=L.length?pre+L.slice(0,shown).map(slab).join(''):emptyMsg();
   $('#more').hidden=L.length<=shown;$('#more').textContent=`Show more (${L.length-shown} left)`;
   document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.f));
 }
@@ -403,6 +433,13 @@ $('#ctlbtn').addEventListener('click',()=>setOpen(!$('#tools').classList.contain
 $('#ctldone').addEventListener('click',()=>{setOpen(false);$('#count').scrollIntoView({block:'start'})});
 let kraf=0;const setK=v=>{st.k=Math.max(0,Math.min(10,+v||0));$('#kv').textContent=fk();cancelAnimationFrame(kraf);kraf=requestAnimationFrame(()=>{cards.forEach(c=>c._k=calc(c));header();render()})};
 $('#k').addEventListener('input',e=>setK(e.target.value));
+$('#resetv').addEventListener('click',()=>{
+  const g=st.g;st.t[g]={cgc:'fan',psa:'value',bgs:'express',tag:'value'}[g];st.k=2;$('#k').value=2;
+  st.q='';st.set='';st.raw='';st.sort='set';$('#q').value='';$('#set').value='';$('#raw').value='';$('#sort').value='set';
+  cards.forEach(c=>c._k=calc(c));
+  st.f=cards.some(c=>c._k[g].q)?'two':cards.some(c=>c._k[g].thin)?'thin':'all';
+  shown=60;if(typeof setOpen==='function')setOpen(false);header();render();window.scrollTo({top:0,behavior:'smooth'});
+});
 $('#kreset').addEventListener('click',()=>{$('#k').value=2;setK(2)});
 const GAMES={pk:{file:'data.json',h1:'Pokémon cards worth grading this week',ph:'Search: Gengar, 50…'},op:{file:'op.json',h1:'One Piece cards worth grading this week',ph:'Search: Zoro, OP01-025…'}};
 let lt=0;
