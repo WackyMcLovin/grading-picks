@@ -144,6 +144,9 @@ footer.site .fin{grid-template-columns:auto 1fr}footer.site nav{grid-column:1/-1
 h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px solid var(--ink);font:800 26px/1.1 var(--serif);letter-spacing:-.03em}h2.sec small{font:600 14px var(--sans);color:var(--mute);margin-left:6px}
 .gemnote select{font:inherit;font-weight:700;border:1px solid var(--ink);border-radius:999px;padding:2px 8px;background:var(--slab);color:var(--ink);min-height:32px}
 @media(max-width:900px){h2.sec{font-size:21px}}
+.active{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:600;order:7}.active[hidden]{display:none}
+.active button{font:600 13px var(--sans);min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--ink);background:var(--blue);color:var(--ink);cursor:pointer}.active button.all{background:transparent}
+@media(max-width:900px){.active{order:6;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:6px}.active::-webkit-scrollbar{display:none}.active>*{flex:0 0 auto}.active button{min-height:30px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -163,6 +166,7 @@ h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px sol
 <button type="button" id="resetv" title="Back to the default tier, 2× target and no filters for the grader you are on, showing cards that pass (or estimates if none do)">Reset<span class="rv"> view</span></button>
 </div>
 <div class="chips" id="chips" role="group" aria-label="Filters"></div>
+<div class="active" id="active" hidden></div>
 <div class="panel" id="panel">
 <div class="grader" role="group" aria-label="Grading company">
 <button data-g="cgc" aria-pressed="true">CGC<small>$11 via Fanatics · ~15–20 days</small></button>
@@ -442,7 +446,7 @@ function header(){
   const older=[...new Set(cards.filter(c=>c.u&&c.u!==D.updated).map(c=>c.u))].sort().reverse();
   $('#sub').innerHTML=D.game==='op'?`Prices updated <b>${esc(nice(D.updated))}</b> for ${D.sets.length} English One Piece sets (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))}). ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned. Every English card is listed, at any price. Refreshes every Monday.`:`Prices updated <b>${esc(nice(D.updated))}</b> for the ${D.recent||24} newest sets (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))})${older.length?`; older sets still show ${esc(older.map(nice).join(', '))} prices, dated on each card`:''}. ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned across ${D.sets.length} English sets. Refreshes every Monday.`;
   $('#subm').textContent=`Updated ${nice(D.updated)} · ${T.name.replace('Fanatics Collect CGC','CGC via Fanatics')} ${money(T.fee)} · sell for ${fk()} cost`;
-  $('#ctlbtn').innerHTML=`Filters ▾<small>${st.g.toUpperCase()} · ${fk()}</small>`;$('#ctlbtn').setAttribute('aria-label','Filters and settings: '+st.g.toUpperCase()+', '+fk()+' target');
+  $('#ctlbtn').innerHTML=`Filters${[st.set,st.ry,st.vr,st.raw,st.q].filter(Boolean).length?' ('+[st.set,st.ry,st.vr,st.raw,st.q].filter(Boolean).length+')':''} ▾<small>${st.g.toUpperCase()} · ${fk()}</small>`;$('#ctlbtn').setAttribute('aria-label','Filters and settings: '+st.g.toUpperCase()+', '+fk()+' target');
   $('#tier').innerHTML=TIERS[st.g].map(t=>`<option value="${t.id}"${t.open?'':' disabled'}${t.id===T.id?' selected':''}>${esc(t.name.replace('Fanatics Collect CGC','Fanatics CGC'))} · ${money(t.fee)} · ${esc(t.days.replace('about ','~'))} days${t.max?' · up to $'+t.max.toLocaleString():''}${t.open?'':' (sold out)'}</option>`).join('');
   $('#tierinfo').textContent=(T.info+(T.max?` A card that sells for more than $${T.max.toLocaleString()} graded has to go in a higher tier.`:'')).trim();
   document.querySelectorAll('.grader button').forEach(b=>{const t=tier(b.dataset.g);b.querySelector('small').textContent=`${money(t.fee)} ${t.name.replace('Fanatics Collect CGC','via Fanatics').replace(/^(PSA|BGS|CGC) /,'')} · ${t.days.replace('about ','~')} days`});
@@ -468,11 +472,30 @@ function emptyMsg(){
   return `<p class="empty">No ${D.game==='op'?'One Piece':'Pokémon'} cards pass at ${st.g.toUpperCase()} with these filters right now.${btns?` Other graders have picks: ${btns}`:''} You can also try the “Estimate pays” chip or “Everything scanned”.</p>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b){const g=document.querySelector(`.grader [data-g="${b.dataset.jump}"]`);if(g)g.click()}});
+// Each filter menu counts the cards it would show with the chip, search and the other filters applied, so combinations never dead-end.
+function facets(base,F){
+  const B=cards.filter(base),keys=Object.keys(F);
+  const only=k=>B.filter(c=>keys.every(j=>j===k||F[j](c)));
+  const lab=(sel,fn,all)=>{const C={};let tot=0;only(sel).forEach(c=>{tot++;const v=fn(c);if(v!=null)C[v]=(C[v]||0)+1});
+    [...$('#'+sel).options].forEach(o=>{if(o.dataset.l==null)o.dataset.l=o.textContent.replace(/\s*\([\d,]+\)$/,'');const n=o.value===''?tot:(C[o.value]||0);o.textContent=`${o.dataset.l} (${n.toLocaleString()})`;o.disabled=!n&&o.value!==''&&o.value!==$('#'+sel).value})};
+  lab('set',c=>c.set);lab('ry',c=>c._r);lab('vr',c=>c._v);
+  const R=only('raw');[...$('#raw').options].forEach(o=>{if(o.dataset.l==null)o.dataset.l=o.textContent;const n=o.value===''?R.length:R.filter(c=>(c.raw??0)<=+o.value).length;o.textContent=`${o.dataset.l} (${n.toLocaleString()})`;o.disabled=!n&&o.value!==''&&o.value!==st.raw});
+  const A=[['set',st.set],['ry',st.ry],['vr',st.vr],['raw',st.raw?'Raw $'+st.raw+' or less':''],['q',st.q?'“'+st.q+'”':'']].filter(x=>x[1]);
+  $('#active').innerHTML=A.length?`<span>Narrowed to:</span>${A.map(([k,v])=>`<button type="button" data-clr="${k}" aria-label="Remove ${esc(v)}">${esc(v)} ✕</button>`).join('')}${A.length>1?'<button type="button" data-clr="all" class="all">Clear all</button>':''}`:'';
+  $('#active').hidden=!A.length;
+  $('#ctlbtn').innerHTML=`Filters${A.length?' ('+A.length+')':''} ▾<small>${st.g.toUpperCase()} · ${fk()}</small>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-clr]');if(!b)return;const k=b.dataset.clr;
+  if(k==='all'||k==='set')st.set='';if(k==='all'||k==='ry')st.ry='';if(k==='all'||k==='vr')st.vr='';if(k==='all'||k==='raw')st.raw='';if(k==='all'||k==='q')st.q='';
+  $('#set').value=st.set;$('#ry').value=st.ry;$('#vr').value=st.vr;$('#raw').value=st.raw;$('#q').value=st.q;shown=60;render()});
 function render(){
   try{localStorage.setItem('gp-state',JSON.stringify(st))}catch(e){}
   const q=st.q.trim().toLowerCase().replace(/^#/,'');
   const rv=c=>(!st.ry||c._r===st.ry)&&(!st.vr||c._v===st.vr);
-  let L=cards.filter(c=>rv(c)&&(!st.set||c.set===st.set)&&(!st.raw||(c.raw??0)<=+st.raw)&&pass(c)&&(!q||c.name.toLowerCase().includes(q)||(c.code&&c.code.includes(q))||num(c.name)===q||num(c.name).replace(/^0+/,'')===q.replace(/^0+/,'')));
+  const qm=c=>!q||c.name.toLowerCase().includes(q)||(c.code&&c.code.includes(q))||num(c.name)===q||num(c.name).replace(/^0+/,'')===q.replace(/^0+/,'');
+  const F={set:c=>!st.set||c.set===st.set,ry:c=>!st.ry||c._r===st.ry,vr:c=>!st.vr||c._v===st.vr,raw:c=>!st.raw||(c.raw??0)<=+st.raw};
+  facets(c=>pass(c)&&qm(c),F);
+  let L=cards.filter(c=>rv(c)&&F.set(c)&&F.raw(c)&&pass(c)&&qm(c));
   const K=c=>c._k[st.g];
   const so={set:(a,b)=>D.sets.indexOf(a.set)-D.sets.indexOf(b.set)||numSort(a.name)-numSort(b.name)||a.name.localeCompare(b.name),x:(a,b)=>K(b).x-K(a).x,ev:(a,b)=>(b._k.cgc.evx??-1)-(a._k.cgc.evx??-1),raw:(a,b)=>(a.raw??99)-(b.raw??99)}[st.sort==='ry'?'set':st.sort];
   const RO=RY_ORDER[D.game==='op'?'op':'pk'],so2=st.f==='gem'?(a,b)=>b._k.psa.x-a._k.psa.x:so;
@@ -494,7 +517,7 @@ function render(){
   document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.f));
 }
 function init(){
-  $('#set').innerHTML='<option value="">All sets</option>'+D.sets.map(s=>`<option>${esc(s)}</option>`).join('');
+  $('#set').innerHTML='<option value="">All sets</option>'+D.sets.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
   $('#q').value=st.q;$('#set').value=st.set;$('#sort').value=st.sort;$('#raw').value=st.raw||'';
   fillRV();header();render();
 }
