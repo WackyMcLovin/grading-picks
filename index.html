@@ -112,6 +112,7 @@ table.tiers{font-size:12px}table.tiers th,table.tiers td{padding:5px 4px}table t
 }
 @media(max-width:420px){.top{grid-template-columns:64px 1fr;gap:10px;padding:10px}.top img,.ph{width:64px}.kv{font-size:13px;gap:2px 6px}.kv dd{white-space:normal}.lab{padding:8px 10px}}
 .popl{grid-column:1/-1;margin:4px 0 0;font-size:12px;color:var(--mute)}
+.jump{font:inherit;font-weight:700;padding:6px 10px;margin:4px 2px;border-radius:8px;border:1px solid var(--line);background:var(--chip);cursor:pointer}
 </style>
 </head>
 <body>
@@ -363,6 +364,12 @@ function header(){
   $('#kv').textContent=fk();$('#k').value=st.k;
   document.querySelectorAll('.grader button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.g));
 }
+function emptyMsg(){
+  const alt=['cgc','psa','bgs','tag'].filter(g=>g!==st.g).map(g=>[g,cards.filter(c=>c._k[g]&&c._k[g].q).length]).filter(x=>x[1]);
+  const btns=alt.map(([g,n])=>`<button type="button" class="jump" data-jump="${g}">${g.toUpperCase()}: ${n} pick${n===1?'':'s'}</button>`).join(' ');
+  return `<p class="empty">No ${D.game==='op'?'One Piece':'Pokémon'} cards pass at ${st.g.toUpperCase()} with these filters right now.${btns?` Other graders have picks: ${btns}`:''} You can also try the “Thin data” chip or “Everything scanned”.</p>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b){const g=document.querySelector(`.grader [data-g="${b.dataset.jump}"]`);if(g)g.click()}});
 function render(){
   try{localStorage.setItem('gp-state',JSON.stringify(st))}catch(e){}
   const q=st.q.trim().toLowerCase().replace(/^#/,'');
@@ -371,7 +378,7 @@ function render(){
   const so={set:(a,b)=>D.sets.indexOf(a.set)-D.sets.indexOf(b.set)||numSort(a.name)-numSort(b.name)||a.name.localeCompare(b.name),x:(a,b)=>K(b).x-K(a).x,ev:(a,b)=>(b._k.cgc.evx??-1)-(a._k.cgc.evx??-1),raw:(a,b)=>(a.raw??99)-(b.raw??99)}[st.sort];
   L.sort(so);
   $('#count').textContent=`${L.length} card${L.length===1?'':'s'}`+(st.set?` in ${st.set}`:'')+(st.raw?`, raw $${st.raw} or less`:'')+(q?` matching “${st.q}”`:'');
-  $('#grid').innerHTML=L.length?L.slice(0,shown).map(slab).join(''):'<p class="empty">No cards match. Try another grader (CGC, PSA, BGS) under Filters, the “Thin data” chip, or “Everything scanned”.</p>';
+  $('#grid').innerHTML=L.length?L.slice(0,shown).map(slab).join(''):emptyMsg();
   $('#more').hidden=L.length<=shown;$('#more').textContent=`Show more (${L.length-shown} left)`;
   document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.f));
 }
