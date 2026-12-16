@@ -225,6 +225,7 @@ h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px sol
 <li><b>TAG:</b> Value $29.95 (about 90 business days, 10-card minimum) by default. Base $39.95 (60 days, 5-card minimum), Standard $59.95 (45), Priority $79.95 (30), Express $149.95 (10), Premier $299.95 (3–5), plus about $3 shipping. TAG has no value upcharge; each tier only has a protection limit. Prices are from TAG's pricing page, checked December 14, 2026. A card qualifies when its TAG 10 price clears the bar. TAG 10 sales come from PriceCharting and are being added card by card; cards without them show “No TAG 10 sales yet”.</li>
 <li><b>BGS:</b> Express $79.95 with subgrades (about 15 business days) is the only open Beckett tier; Base ($17.95), Standard ($34.95) and Priority ($124.95) are sold out. Plus about $3 shipping. "Safe at BGS 9.5" if the 9.5 price clears the bar, "Only if BGS 10" if only the BGS 10 price does. Black Label (all four subgrades 10) is shown as a lottery ticket, not a qualifier.</li>
 </ul>
+<p><b>Pop counts</b> (copies graded so far) are shown on every card for each grader that publishes them. <b>CGC</b> comes from CGC's own population report, matched to the exact card and version (1st Edition, Shadowless, reverse holo, Poké Ball and Master Ball, alternate art and so on; stamped and promo versions are left out). <b>TAG</b> comes from TAG's public pop report. <b>PSA</b> counts for Pokémon come from PriceCharting's PSA pop pages and show the month they were last updated; PSA's own report needs a sign-in, and no public source lists One Piece PSA counts, so those show "not public". <b>BGS</b> shows "not public" because Beckett's report blocks automated reading. A dash means that grader's report doesn't list that exact version.</p>
 <p><b>Grade odds</b> come from CGC's population report (copies graded Pristine 10, Gem Mint 10, and everything else), so odds and expected value are CGC only. <b>Expected value</b> = Pristine odds × Pristine price + Gem Mint odds × CGC 10 price + the rest × $5 (the Weekly Auction opening bid). It's an average over many submissions; any one card can come back lower. Odds are shown only when CGC has graded 20 or more copies. If a card has no recent Pristine price, its EV values Pristine hits at the CGC 10 price and is marked "est." PSA and BGS verdicts assume the card comes back at the grade shown.</p>
 <p>Grading fees and turnaround times were checked December 14, 2026 against PSA's own December 1 announcement and current grading-price trackers, and change often. Sale prices are from the past 30 days; by the time a slab comes back, prices may have moved, more so for PSA's 4-month wait. Card pictures are PriceCharting's catalog images. Research only: nothing here buys, lists or submits anything.</p>
 </details>
@@ -380,10 +381,11 @@ function tierMap(c){
     n:ok.length,fast:ok[0]||null};
 }
 function popLine(c){
-  const f=v=>(+v||0).toLocaleString();
-  const cg=c.pop?`CGC <b>${f(c.pop.t)}</b> (Pristine ${f(c.pop.pr)} · 10 ${f(c.pop.gm)})`:'CGC —';
-  const tg=c.tp?(c.tp.t?`TAG <b>${f(c.tp.t)}</b> (10P ${f(c.tp.p10)} · 10 ${f(c.tp.g10)})`:'TAG <b>0</b>'):'TAG —';
-  return `<p class="popl" title="Copies graded so far. PSA and Beckett don't publish these counts openly for this card, so they're left blank.">Pop: ${cg} · ${tg} · PSA — · BGS —</p>`;
+  const f=v=>(+v||0).toLocaleString(), op=D.game==='op';
+  const cg=c.pop?`CGC <b>${f(c.pop.t)}</b> <small>(Pristine ${f(c.pop.pr)} · 10 ${f(c.pop.gm)})</small>`:'CGC <span title="Not on CGC&#39;s report for this exact version">—</span>';
+  const tg=c.tp?(c.tp.t?`TAG <b>${f(c.tp.t)}</b> <small>(10P ${f(c.tp.p10)} · 10 ${f(c.tp.g10)})</small>`:'TAG <b>0</b>'):'TAG <span title="Not on TAG&#39;s report for this exact version">—</span>';
+  const ps=c.psa?`PSA <b>${f(c.psa.t)}</b> <small>(10 ${f(c.psa.g10)} · 9 ${f(c.psa.g9)}${c.psa.m?' · as of '+esc(c.psa.m):''})</small>`:op?'PSA <span title="PSA&#39;s report needs a sign-in and no public source lists One Piece PSA counts">not public</span>':'PSA <span title="Being added: PSA counts are read one card at a time">coming soon</span>';
+  return `<p class="popl" title="Copies graded so far, from each grader's population report. See How the numbers work.">Pop: ${cg} · ${tg} · ${ps} · BGS <span title="Beckett&#39;s report blocks automated reading, so BGS counts aren&#39;t shown">not public</span></p>`;
 }
 // Rarity: Pokémon from pokemontcg.io (field ry, built into the data), One Piece from the official Bandai card list (rar-op.json by card code).
 const PK_RY=[['Common',/^Common$/],['Uncommon',/^Uncommon$/],['Rare',/^Rare$/],
