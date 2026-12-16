@@ -51,7 +51,11 @@ main{padding:22px max(4vw,14px) 40px}
 .top{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:12px}
 .top img{width:104px;aspect-ratio:172/240;object-fit:cover;border-radius:5px;background:var(--soft);display:block}
 .ph{width:104px;aspect-ratio:172/240;border-radius:5px;background:var(--soft)}
-.sp{background-size:1000% 1000%;background-repeat:no-repeat}
+.zoom{display:block;align-self:start;padding:0;border:0;background:none;cursor:zoom-in;border-radius:5px;line-height:0;position:relative}.zoom:focus-visible{outline:3px solid var(--orange);outline-offset:2px}.zoom:hover img{box-shadow:3px 3px 0 var(--orange)}
+.zoom::after{content:"⤢";position:absolute;right:4px;bottom:4px;width:20px;height:20px;border-radius:50%;background:rgba(41,46,40,.75);color:#fff;font-size:12px;line-height:20px;text-align:center}
+#lb{border:0;padding:0;background:transparent;max-width:min(92vw,520px);width:100%;overflow:visible}#lb::backdrop{background:rgba(20,22,19,.82)}
+#lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}#lb img{width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:12px;background:var(--soft)}
+#lb figcaption{color:#fff;font-weight:600;text-align:center;font-size:15px}#lb .x{position:absolute;top:-14px;right:-6px;width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 .nm{font:800 19px/1.15 var(--serif);margin:0;letter-spacing:-.02em}
 .st{color:var(--mute);font-size:13px;margin:2px 0 8px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}
@@ -419,12 +423,15 @@ function gemSales(c){const k=c._k.psa,d=s=>{const [y,m,da]=s.split('-');return (
 // Affiliate IDs: leave empty until Johnathan joins each program. Empty = plain links, no commission, no disclosure line.
 // epn: eBay Partner Network campaign ID (10 digits). tcgp: TCGplayer Impact tracking link prefix, e.g. https://tcgplayer.pxf.io/c/XXXX/YYYY/ZZZZ?u=
 const AFF={epn:'',tcgp:''};
+const IMG=(h,s)=>`https://storage.googleapis.com/images.pricecharting.com/${encodeURIComponent(h)}/${s}.jpg`;
+let TCG=null;
 function buyQ(c){return (String(c.name)+' '+String(c.set||'').replace(/^pokemon\s+/i,'').replace(/^one piece\s+/i,'')+(D.game==='op'?' one piece':' pokemon')).replace(/\[[^\]]*\]/g,' ').replace(/#/g,' ').replace(/\s+/g,' ').trim()}
 function buyLinks(c){
   const q=buyQ(c),qe=encodeURIComponent(q+' -psa -cgc -bgs -tag -graded -slab');
   let eb=`https://www.ebay.com/sch/i.html?_nkw=${qe}&LH_BIN=1&_sop=15`;
   if(AFF.epn)eb+=`&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=${encodeURIComponent(AFF.epn)}&customid=picks&toolid=10001&mkevt=1`;
-  let tp=`https://www.tcgplayer.com/search/all/product?q=${encodeURIComponent(q)}&view=grid`;
+  const t=TCG&&TCG[c.id];
+  let tp=t?`https://www.tcgplayer.com/product/${t}`:`https://www.tcgplayer.com/search/${D.game==='op'?'one-piece-card-game':'pokemon'}/product?productLineName=${D.game==='op'?'one-piece-card-game':'pokemon'}&q=${encodeURIComponent(String(c.name).replace(/\[[^\]]*\]/g,' ').replace(/#.*$/,'').replace(/\b[A-Z]{2,3}\d{2}-\d{3}\b/,'').trim()+(c.code?' '+c.code.toUpperCase():''))}&view=grid`;
   if(AFF.tcgp)tp=AFF.tcgp+encodeURIComponent(tp);
   const rel=AFF.epn||AFF.tcgp?'noopener sponsored':'noopener';
   return `<div class="buy"><span>Find raw copies:</span><a href="${esc(eb)}" target="_blank" rel="${rel}">eBay ↗</a><a href="${esc(tp)}" target="_blank" rel="${rel}">TCGplayer ↗</a>${AFF.epn||AFF.tcgp?'<small>Affiliate links</small>':''}</div>`;
@@ -433,7 +440,7 @@ function slab(c){
   const K=c._k,k=K[st.g];
   const [cls,lab]=verdict(c);
   const x=k.x?(k.xe?'≈':'')+k.x.toFixed(1)+'×':'—';
-  const img=c.sp?`<div class="ph sp" role="img" aria-label="${esc(c.name)}" style="background-image:url(sp/${D.game==='op'?'op':''}${+c.sp[0]}.jpg);background-position:${(c.sp[1]%10)/9*100}% ${Math.floor(c.sp[1]/10)/9*100}%"></div>`:(c.img?`<img src="img/${esc(c.img)}.jpg" alt="${esc(c.name)}" loading="lazy" width="104" height="145">`:'<div class="ph"></div>');
+  const img=c.img?`<button type="button" class="zoom" data-zoom="${esc(c.img)}" data-cap="${esc(c.name+' · '+String(c.set||''))}" aria-label="Show a larger picture of ${esc(c.name)}"><img src="${IMG(c.img,240)}" alt="${esc(c.name)}" loading="lazy" width="104" height="145"></button>`:'<div class="ph"></div>';
   let extra='';
   if(st.g==='cgc'){
     const o=k.odds?`${Math.round(k.odds.pr*100)}% / ${Math.round(k.odds.gm*100)}% / ${Math.round((1-k.odds.pr-k.odds.gm)*100)}%`:'—';
@@ -497,6 +504,8 @@ function emptyMsg(){
   const btns=alt.map(([g,n])=>`<button type="button" class="jump" data-jump="${g}">${g.toUpperCase()}: ${n} pick${n===1?'':'s'}</button>`).join(' ');
   return `<p class="empty">No ${D.game==='op'?'One Piece':'Pokémon'} cards pass at ${st.g.toUpperCase()} with these filters right now.${btns?` Other graders have picks: ${btns}`:''} You can also try the “Estimate pays” chip or “Everything scanned”.</p>`;
 }
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(!z)return;let d=$('#lb');if(!d){d=document.createElement('dialog');d.id='lb';d.innerHTML='<button type="button" class="x" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure>';document.body.appendChild(d);d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('.x')||ev.target.tagName==='IMG')d.close()})}
+  const im=d.querySelector('img');im.src=IMG(z.dataset.zoom,240);im.alt=z.dataset.cap;const big=new Image();big.onload=()=>{if(d.open&&im.alt===z.dataset.cap)im.src=big.src};big.src=IMG(z.dataset.zoom,1600);d.querySelector('figcaption').textContent=z.dataset.cap;d.showModal()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b){const g=document.querySelector(`.grader [data-g="${b.dataset.jump}"]`);if(g)g.click()}});
 // Each filter menu counts the cards it would show with the chip, search and the other filters applied, so combinations never dead-end.
 function facets(base,F){
@@ -578,7 +587,7 @@ function load(){
   document.querySelectorAll('.game button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.game===st.game));
   $('#h1').innerHTML=G.h1;$('#q').placeholder=G.ph;document.title=(st.game==='op'?'One Piece':'Pokémon')+' grading picks';
   $('#sub').textContent='Loading the latest prices…';$('#grid').innerHTML='';$('#count').textContent='';
-  fetch(G.file,{cache:'no-cache'}).then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p+'?v='+encodeURIComponent(d.updated),{cache:'no-cache'}).then(r=>r.json())));d.cards=P.flat()}if(!GEMS){try{GEMS=await fetch('gems.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){GEMS={gems:{}}}}if(d.game==='op'&&!RAROP){try{RAROP=await fetch('rar-op.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){RAROP={}}}if(my!==lt)return;D=d;cards=d.cards;cards.forEach(c=>{const o=String(c.name).match(/\b([A-Z]{2,3}\d{2}-\d{3})\b/);if(o)c.code=o[1].toLowerCase();c._r=rarity(c);c._v=version(c);c._k=calc(c)});if(st.set&&!D.sets.includes(st.set))st.set='';init()}).catch(e=>{console.error(e);if(my===lt)$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
+  fetch(G.file,{cache:'no-cache'}).then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p+'?v='+encodeURIComponent(d.updated),{cache:'no-cache'}).then(r=>r.json())));d.cards=P.flat()}if(!TCG){try{TCG=await fetch('tcg.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){TCG={}}}if(!GEMS){try{GEMS=await fetch('gems.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){GEMS={gems:{}}}}if(d.game==='op'&&!RAROP){try{RAROP=await fetch('rar-op.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){RAROP={}}}if(my!==lt)return;D=d;cards=d.cards;cards.forEach(c=>{const o=String(c.name).match(/\b([A-Z]{2,3}\d{2}-\d{3})\b/);if(o)c.code=o[1].toLowerCase();c._r=rarity(c);c._v=version(c);c._k=calc(c)});if(st.set&&!D.sets.includes(st.set))st.set='';init()}).catch(e=>{console.error(e);if(my===lt)$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
 }
 document.querySelectorAll('.game button').forEach(b=>b.addEventListener('click',()=>{if(st.game===b.dataset.game)return;st.game=b.dataset.game;st.g=st.gg[st.game]||(st.game==='op'?'psa':'cgc');st.set='';shown=60;load()}));
 load();
