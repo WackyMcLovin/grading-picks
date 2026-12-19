@@ -91,6 +91,7 @@ details.more-g table tr:first-child td{border-top:0}
 .lab.bl{background:#1f231e}
 details.how ul{padding-left:20px}
 .mult{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px;font:600 15px var(--sans)}
+.mult .kp{display:inline-flex;gap:6px}.mult button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .mult b{font:800 22px var(--serif);min-width:3.2ch;display:inline-block;color:var(--rust)}
 .mult input{flex:1 1 220px;max-width:420px;accent-color:var(--rust);height:32px}
 .mult button{font:600 14px var(--sans);min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
@@ -184,12 +185,13 @@ h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px sol
 <p class="note" id="note" hidden></p>
 <div class="mult"><label for="k">Target: sell for <b id="kv">2×</b> the all-in cost</label>
 <input id="k" type="range" min="0" max="10" step="0.1" value="2" aria-describedby="khelp">
-<button type="button" id="kreset">Reset to 2×</button>
+<span class="kp" role="group" aria-label="Quick targets"><button type="button" data-kp="1" aria-pressed="false">1×</button><button type="button" id="kreset" data-kp="2" aria-pressed="true">2×</button><button type="button" data-kp="3" aria-pressed="false">3×</button></span>
 <span id="khelp">Slide to change the bar for every card; prices, verdicts and counts update live.</span></div>
 <div class="ctrl">
 <select id="set" aria-label="Set"><option value="">All sets</option></select>
 <select id="raw" aria-label="Raw price">
 <option value="">Any raw price</option>
+<option value="3">Raw under $3</option>
 <option value="5">Bulk: $5 and under</option>
 <option value="20">Raw under $20</option>
 <option value="50">Raw under $50</option>
@@ -494,7 +496,7 @@ function header(){
   $('#stats').innerHTML=S.map(s=>`<span>${esc(s)}</span>`).join('');
   if(!CHIPS[st.g].some(([f])=>f===st.f))st.f='two';
   $('#chips').innerHTML=CHIPS[st.g].map(([f,l])=>`<button data-f="${f}" aria-pressed="${f===st.f}">${esc(l.replace('K',fk()))}</button>`).join('');
-  $('#kv').textContent=fk();$('#k').value=st.k;
+  $('#kv').textContent=fk();$('#k').value=st.k;document.querySelectorAll('[data-kp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kp===+st.k));
   document.querySelectorAll('.grader button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===st.g));
 }
 function emptyAlt(){
@@ -572,7 +574,7 @@ $('#more').addEventListener('click',()=>{shown+=60;render()});
 const setOpen=o=>{$('#tools').classList.toggle('open',o);$('#ctlbtn').setAttribute('aria-expanded',o)};
 $('#ctlbtn').addEventListener('click',()=>setOpen(!$('#tools').classList.contains('open')));
 $('#ctldone').addEventListener('click',()=>{setOpen(false);$('#count').scrollIntoView({block:'start'})});
-let kraf=0;const setK=v=>{st.k=Math.max(0,Math.min(10,+v||0));$('#kv').textContent=fk();cancelAnimationFrame(kraf);kraf=requestAnimationFrame(()=>{cards.forEach(c=>c._k=calc(c));header();render()})};
+let kraf=0;const setK=v=>{st.k=Math.max(0,Math.min(10,+v||0));$('#kv').textContent=fk();document.querySelectorAll('[data-kp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kp===+st.k));cancelAnimationFrame(kraf);kraf=requestAnimationFrame(()=>{cards.forEach(c=>c._k=calc(c));header();render()})};
 $('#k').addEventListener('input',e=>setK(e.target.value));
 $('#resetv').addEventListener('click',()=>{
   const g=st.g;st.t[g]={cgc:'fan',psa:'value',bgs:'express',tag:'value'}[g];st.k=2;$('#k').value=2;
@@ -581,7 +583,7 @@ $('#resetv').addEventListener('click',()=>{
   st.f=cards.some(c=>c._k[g].q)?'two':cards.some(c=>c._k[g].thin)?'thin':'all';
   shown=60;if(typeof setOpen==='function')setOpen(false);header();render();window.scrollTo({top:0,behavior:'smooth'});
 });
-$('#kreset').addEventListener('click',()=>{$('#k').value=2;setK(2)});
+document.querySelectorAll('[data-kp]').forEach(b=>b.addEventListener('click',()=>{$('#k').value=b.dataset.kp;setK(+b.dataset.kp)}));
 const GAMES={pk:{file:'data.json',h1:'Pokémon cards <em>worth grading</em> this week',ph:'Search: Gengar, 50…'},op:{file:'op.json',h1:'One Piece cards <em>worth grading</em> this week',ph:'Search: Zoro, OP01-025…'}};
 let lt=0;
 function load(){
