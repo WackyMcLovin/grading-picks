@@ -161,7 +161,7 @@ h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px sol
 <nav aria-label="Wacky McLovin"><a class="lnk" href="https://www.wackymclovin.com/pages/about-us?utm_source=grading-picks&amp;utm_medium=referral&amp;utm_campaign=picks-site">About</a><a class="lnk" href="https://www.wackymclovin.com/collections/all?utm_source=grading-picks&amp;utm_medium=referral&amp;utm_campaign=picks-site">Shop all</a><a class="cta" href="https://www.wackymclovin.com/collections/tcg-shop?utm_source=grading-picks&amp;utm_medium=referral&amp;utm_campaign=picks-site">TCG Shop</a></nav></div>
 <header>
 <p class="eyebrow"><span>✺</span>Card grading picks · updated weekly</p>
-<div class="game" role="group" aria-label="Card game"><button data-game="pk" aria-pressed="true">Pokémon</button><button data-game="op" aria-pressed="false">One Piece</button></div>
+<div class="game" role="group" aria-label="Card game"><button data-game="pk" aria-pressed="true">Pokémon</button><button data-game="op" aria-pressed="false">One Piece</button><button data-game="opjp" aria-pressed="false">One Piece JP</button></div>
 <h1 id="h1">Pokémon cards <em>worth grading</em> this week</h1>
 <p class="sub" id="sub">Loading the latest prices…</p>
 <p class="subm" id="subm"></p>
@@ -217,7 +217,7 @@ h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px sol
 <button class="more" id="more" hidden>Show more</button>
 <details class="how"><summary>How the numbers work</summary>
 <p><b>Price</b> is the median of the last 3 sales of that exact card and grade from the past 30 days, from PriceCharting's sold listings (Fanatics, eBay and TCGplayer). With fewer than 3 sales in that window, the card still gets a price: an <b>estimate</b> (shown as ≈, in amber) from the median of its latest graded sales of any date, with the sale count. Estimates never count as a pick; cards whose estimate clears the bar are listed under the “Estimate pays” chip. A card with no graded sales at all on PriceCharting shows “no sales”. Stamped, prerelease, promo, Asia, Prize Pack, tin and non-English sales are dropped by listing title. BGS 9.5 comes from PriceCharting's Grade 9.5 sales, keeping only listings that say BGS or Beckett.</p>
-<p><b>One Piece</b> uses the same rules. It covers English cards only: the main sets (OP01 to OP18), Extra Boosters, Premium Boosters, starter decks, Ultra Decks and other English products. Tournament, Top 8 and Top 64, Judge, Box Topper, Gift Collection, Treasure Cup, Pre-release, promo and Japanese cards and sales are left out. Alternate Art, Manga, Parallel, SP and reprint (PRB) versions each have their own prices. Every English card is listed at any price. Pop counts come from CGC's own population report; PSA does not publish One Piece counts anywhere public, and Beckett counts are left off. When the 3 sales behind a price differ by more than 4×, the price shows as “mixed sales” instead, because some of those sales are probably a different version of the card.</p>
+<p><b>One Piece</b> uses the same rules. It covers English cards only: the main sets (OP01 to OP18), Extra Boosters, Premium Boosters, starter decks, Ultra Decks and other English products. Tournament, Top 8 and Top 64, Judge, Box Topper, Gift Collection, Treasure Cup, Pre-release, promo and Japanese cards and sales are left out. Alternate Art, Manga, Parallel, SP and reprint (PRB) versions each have their own prices. Every English card is listed at any price. Pop counts come from CGC's own population report; PSA does not publish One Piece counts anywhere public, and Beckett counts are left off. When the 3 sales behind a price differ by more than 4×, the price shows as “mixed sales” instead, because some of those sales are probably a different version of the card. <b>One Piece JP</b> covers Japanese cards from the same main sets, Extra Boosters, Premium Boosters, starter decks and Ultra Decks, with the same rules. It keeps only sales of Japanese copies, dropping listings that say English, Chinese or Korean, and it shows no pop counts yet.</p>
 <p><b>Rarity</b> for Pokémon comes from the pokemontcg.io card database; for One Piece it comes from the official Bandai card list, matched by card code. <b>Version</b> (reverse holo, 1st Edition, alternate art, manga, SP and so on) comes from the sold-listing name. Pick “Group by rarity” in the sort menu to split the list into rarity sections. Cards from products those sources don't list show “Not listed yet”.</p>
 <p><b>💎 Gems</b> are cards that sell raw for under $20 and whose PSA 10 sells for at least 5× the all-in cost (both adjustable), using the cheapest open PSA tier (no membership) whose value cap covers the PSA 10 price. Gems use <b>real sales only</b>: every card needs 3 or more PSA 10 sales in the last 90 days that we re-check one by one on PriceCharting's sold listings. A sale counts only if its title matches the exact card number and version (a 1st Edition, reverse holo, alt art, manga or chase card never stands in for another), with no lots, proxies, stamps or event cards, and the latest 3 must be within 3× of each other. Each gem lists those 3 sales with links to the listings. Estimates never make a card a gem.</p>
 <p><b>Cost</b> is the grading fee plus shipping plus the raw card's value. Pick a <b>service tier</b> under the grader buttons; each card also has a list of every tier for that grader, with the multiple it pays if it grades clean, and names the fastest open tier that still pays your target. A tier only counts if the graded price is under that tier's value cap. A card <b>qualifies</b> when its price is at least the target multiple of cost: 2× by default, and the slider at the top changes it for every card (0× to 10×). Selling is via Fanatics Weekly Auction, which has no seller fee and takes PSA, BGS and CGC slabs.</p>
@@ -246,10 +246,10 @@ let D=null,cards=[],shown=60;
 const st={game:'pk',g:'cgc',f:'two',q:'',set:'',sort:'set',raw:'',ry:'',vr:'',gm:5,gr:20,k:2,t:{cgc:'fan',psa:'value',bgs:'express',tag:'value'}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('gp-state')||'{}'))}catch(e){}
 if(!['cgc','psa','bgs','tag'].includes(st.g))st.g='cgc';
-if(!['pk','op'].includes(st.game))st.game='pk';
+if(!['pk','op','opjp'].includes(st.game))st.game='pk';
 // Each game remembers its own grader. One Piece opens on PSA: CGC One Piece slabs rarely sell, so CGC has few or no picks.
 if(!st.gg||typeof st.gg!=='object')st.gg={pk:st.game==='pk'?st.g:'cgc',op:'psa'};
-st.g=st.gg[st.game]||(st.game==='op'?'psa':'cgc');
+st.g=st.gg[st.game]||(st.game!=='pk'?'psa':'cgc');
 // Dec 15 migration: PSA Bulk is members-only, so saved choices fall back to PSA Value; One Piece opens on PSA.
 if((st.v||0)<2){if(st.t&&st.t.psa==='bulk')st.t.psa='value';st.gg.op='psa';if(st.game==='op')st.g='psa';st.v=2}
 if(!(st.k>=0&&st.k<=10))st.k=2;
@@ -429,7 +429,7 @@ function gemSales(c){const k=c._k.psa,d=s=>{const [y,m,da]=s.split('-');return (
 const AFF={epn:'',tcgp:''};
 const IMG=(h,s)=>`https://storage.googleapis.com/images.pricecharting.com/${encodeURIComponent(h)}/${s}.jpg`;
 let TCG=null;
-function buyQ(c){return (String(c.name)+' '+String(c.set||'').replace(/^pokemon\s+/i,'').replace(/^one piece\s+/i,'')+(D.game==='op'?' one piece':' pokemon')).replace(/\[[^\]]*\]/g,' ').replace(/#/g,' ').replace(/\s+/g,' ').trim()}
+function buyQ(c){return (String(c.name)+' '+String(c.set||'').replace(/^pokemon\s+/i,'').replace(/^one piece\s+/i,'')+(D.game==='op'?(D.jp?' japanese one piece':' one piece'):' pokemon')).replace(/\[[^\]]*\]/g,' ').replace(/#/g,' ').replace(/\s+/g,' ').trim()}
 function buyLinks(c){
   const q=buyQ(c),qe=encodeURIComponent(q+' -psa -cgc -bgs -tag -graded -slab');
   let eb=`https://www.ebay.com/sch/i.html?_nkw=${qe}&LH_BIN=1&_sop=15`;
@@ -481,7 +481,7 @@ function header(){
   const costLine=`Cost per card is ${money(T.fee)} ${T.name} + about ${money(T.ship)} shipping + the raw card`;
   const nice=s=>{const [y,mo,da]=String(s).split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+(+da)+', '+y};
   const older=[...new Set(cards.filter(c=>c.u&&c.u!==D.updated).map(c=>c.u))].sort().reverse();
-  $('#sub').innerHTML=D.game==='op'?`Prices updated <b>${esc(nice(D.updated))}</b> for ${D.sets.length} English One Piece sets (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))}). ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned. Every English card is listed, at any price. Refreshes every Monday.`:`Prices updated <b>${esc(nice(D.updated))}</b> ${D.recent>=100?'for all '+D.recent+' sets':'for the '+(D.recent||24)+' newest sets'} (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))})${older.length?`; older sets still show ${esc(older.map(nice).join(', '))} prices, dated on each card`:''}. ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned across ${D.sets.length} English sets. Refreshes every Monday.`;
+  $('#sub').innerHTML=D.game==='op'?`Prices updated <b>${esc(nice(D.updated))}</b> for ${D.sets.length} ${D.jp?'Japanese':'English'} One Piece sets (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))}). ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned. Every ${D.jp?'Japanese':'English'} card is listed, at any price. Refreshes every Monday.`:`Prices updated <b>${esc(nice(D.updated))}</b> ${D.recent>=100?'for all '+D.recent+' sets':'for the '+(D.recent||24)+' newest sets'} (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))})${older.length?`; older sets still show ${esc(older.map(nice).join(', '))} prices, dated on each card`:''}. ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned across ${D.sets.length} English sets. Refreshes every Monday.`;
   $('#subm').textContent=`Updated ${nice(D.updated)} · ${T.name.replace('Fanatics Collect CGC','CGC via Fanatics')} ${money(T.fee)} · sell for ${fk()} cost`;
   $('#ctlbtn').innerHTML=`Filters${[st.set,st.ry,st.vr,st.raw,st.q].filter(Boolean).length?' ('+[st.set,st.ry,st.vr,st.raw,st.q].filter(Boolean).length+')':''} ▾<small>${st.g.toUpperCase()} · ${fk()}</small>`;$('#ctlbtn').setAttribute('aria-label','Filters and settings: '+st.g.toUpperCase()+', '+fk()+' target');
   $('#tier').innerHTML=TIERS[st.g].map(t=>`<option value="${t.id}"${t.open?'':' disabled'}${t.id===T.id?' selected':''}>${esc(t.name.replace('Fanatics Collect CGC','Fanatics CGC'))} · ${money(t.fee)} · ${esc(t.days.replace('about ','~'))} days${t.max?' · up to $'+t.max.toLocaleString():''}${t.open?'':' (sold out)'}</option>`).join('');
@@ -584,16 +584,16 @@ $('#resetv').addEventListener('click',()=>{
   shown=60;if(typeof setOpen==='function')setOpen(false);header();render();window.scrollTo({top:0,behavior:'smooth'});
 });
 document.querySelectorAll('[data-kp]').forEach(b=>b.addEventListener('click',()=>{$('#k').value=b.dataset.kp;setK(+b.dataset.kp)}));
-const GAMES={pk:{file:'data.json',h1:'Pokémon cards <em>worth grading</em> this week',ph:'Search: Gengar, 50…'},op:{file:'op.json',h1:'One Piece cards <em>worth grading</em> this week',ph:'Search: Zoro, OP01-025…'}};
+const GAMES={pk:{file:'data.json',h1:'Pokémon cards <em>worth grading</em> this week',ph:'Search: Gengar, 50…'},op:{file:'op.json',h1:'One Piece cards <em>worth grading</em> this week',ph:'Search: Zoro, OP01-025…'},opjp:{file:'opjp.json',h1:'Japanese One Piece cards <em>worth grading</em> this week',ph:'Search: Zoro, OP01-025…'}};
 let lt=0;
 function load(){
   const G=GAMES[st.game],my=++lt;
   document.querySelectorAll('.game button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.game===st.game));
-  $('#h1').innerHTML=G.h1;$('#q').placeholder=G.ph;document.title=(st.game==='op'?'One Piece':'Pokémon')+' grading picks';
+  $('#h1').innerHTML=G.h1;$('#q').placeholder=G.ph;document.title=({pk:'Pokémon',op:'One Piece',opjp:'Japanese One Piece'}[st.game])+' grading picks';
   $('#sub').textContent='Loading the latest prices…';$('#grid').innerHTML='';$('#count').textContent='';
   fetch(G.file,{cache:'no-cache'}).then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p+'?v='+encodeURIComponent(d.updated),{cache:'no-cache'}).then(r=>r.json())));d.cards=P.flat()}if(!TCG){try{TCG=await fetch('tcg.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){TCG={}}}if(!GEMS){try{GEMS=await fetch('gems.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){GEMS={gems:{}}}}if(d.game==='op'&&!RAROP){try{RAROP=await fetch('rar-op.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){RAROP={}}}if(my!==lt)return;D=d;cards=d.cards;cards.forEach(c=>{const o=String(c.name).match(/\b([A-Z]{2,3}\d{2}-\d{3})\b/);if(o)c.code=o[1].toLowerCase();c._r=rarity(c);c._v=version(c);c._k=calc(c)});if(st.set&&!D.sets.includes(st.set))st.set='';init()}).catch(e=>{console.error(e);if(my===lt)$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
 }
-document.querySelectorAll('.game button').forEach(b=>b.addEventListener('click',()=>{if(st.game===b.dataset.game)return;st.game=b.dataset.game;st.g=st.gg[st.game]||(st.game==='op'?'psa':'cgc');st.set='';shown=60;load()}));
+document.querySelectorAll('.game button').forEach(b=>b.addEventListener('click',()=>{if(st.game===b.dataset.game)return;st.game=b.dataset.game;st.g=st.gg[st.game]||(st.game!=='pk'?'psa':'cgc');st.set='';shown=60;load()}));
 load();
 }
 </script>
