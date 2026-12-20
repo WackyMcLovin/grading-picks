@@ -227,6 +227,9 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 .wmb .wb-joke{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--yellow);margin-top:6px;min-height:20px}
 .wmb .wb-note{display:inline-block;background:var(--yellow);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 16px;transform:rotate(-2deg);max-width:300px;font-size:14px;line-height:1.4;margin-top:18px}
 .wmb .wb-note b{display:block;font-family:var(--serif);font-size:16px}
+.wmb .wb-agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;cursor:pointer;border-top:1px solid rgba(245,238,223,.35);padding-top:16px}
+.wmb .wb-agree input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--orange)}
+.wmb .wb-agree a{color:var(--yellow)}
 /* CLOSING BAND */
 .wmb .wb-lead{background:var(--ink);color:var(--cream);text-align:center;padding:clamp(56px,8vw,96px) 0}
 .wmb .wb-lead h2{color:var(--cream);font-size:clamp(36px,5.4vw,64px)}
@@ -438,15 +441,11 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <label class="wb-pay-opt"><input type="radio" name="wmb-pay" value="Zelle"><span>Zelle</span></label>
 </fieldset>
 <label class="wb-in wb-in--dark" id="wmb-handle-wrap" hidden><span id="wmb-handle-lab">Your PayPal email</span><input type="text" name="contact[Payout handle]" id="wmb-handle" autocomplete="off"></label>
-<div class="wb-contact">
-<label class="wb-in wb-in--dark"><span>Your email <b class="wb-req" aria-hidden="true">*</b></span><input type="email" name="contact[email]" id="wmb-email" autocomplete="email" required aria-required="true" placeholder="you@email.com"></label>
-<label class="wb-in wb-in--dark"><span>Name <i>(optional)</i></span><input type="text" name="contact[name]" autocomplete="name"></label>
-<label class="wb-in wb-in--dark"><span>Phone <i>(optional)</i></span><input type="tel" name="contact[phone]" autocomplete="tel"></label>
-</div>
+<label class="wb-agree"><input type="checkbox" id="wmb-agree"><span>I've read the <a href="#wmb-rates">rates</a> and <a href="#wmb-fine-h">fine print</a>, and I'm good with them.</span></label>
 <p class="wb-flag" id="wmb-flag-min">Heads up: our minimum is 1,000 cards or $10 in value. Send it anyway and we'll take a look.</p>
-<button type="submit" class="wb-btn wb-submit" id="wmb-submit">Send my quote request <span aria-hidden="true">→</span></button>
+<button type="submit" class="wb-btn wb-submit" id="wmb-submit">Get my free shipping label <span aria-hidden="true">→</span></button>
 <p class="wb-err" id="wmb-err" role="alert"></p>
-<p class="wb-fine-sm">Your progress saves on this device. This is an estimate: your payout is based on our count and condition check when the cards arrive.</p>
+<p class="wb-fine-sm">Next you'll pop your address into a $0 checkout so we can make your label. You won't be charged a cent. Your payout is based on our count and condition check when the cards arrive.</p>
 </aside>
 </form>
 <div class="wb-thanks" id="wmb-thanks" tabindex="-1">
@@ -498,7 +497,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 </div>
 <div>
 <details open><summary>What's the minimum?</summary><div class="wb-ans"><p>1,000 cards, or $10 in value.</p></div></details>
-<details><summary>Who pays shipping?</summary><div class="wb-ans"><p>We do, on every lot. Your quote comes with a free prepaid shipping label. Pack the cards snugly so they don't show up "lightly played."</p></div></details>
+<details><summary>Who pays shipping?</summary><div class="wb-ans"><p>We do, on every lot. Your quote comes with a free prepaid shipping label. Any sturdy box works. Pack the cards snugly so they don't show up "lightly played."</p></div></details>
 <details><summary>What condition do cards need to be in?</summary><div class="wb-ans"><p>Played condition or better. We don't pay for damaged, bent, water-marked, off-centre-cut, fake or proxy cards. We return them only if you include return postage.</p></div></details>
 <details><summary>Which cards don't you pay for?</summary><div class="wb-ans"><p>Energy cards, code cards and Pokémon Trainer cards under $0.25. Sorry, energy. We've got plenty of it already.</p></div></details>
 <details><summary>What if your count is different from mine?</summary><div class="wb-ans"><p>If our count differs from your estimate by more than 10%, we pay on our count and tell you before we pay.</p></div></details>
@@ -586,7 +585,7 @@ return {cash:cash,cred:cred,count:count,hi:hi,mode:mode,ex:ex};
 function save(){try{var d={games:[],q:{},ex:extras(),pay:payMode(),f:{}};
 gameBoxes.forEach(function(c){if(c.checked)d.games.push(c.value);});
 rows.forEach(function(x){if(x.inp.value)d.q[x.g+':'+x.it.k]=x.inp.value;});
-['contact[Condition]','contact[Photos link]','contact[Notes]','contact[Payout handle]','contact[email]','contact[name]','contact[phone]'].forEach(function(n){var el=form.elements[n];if(el&&el.value)d.f[n]=el.value;});
+['contact[Condition]','contact[Photos link]','contact[Notes]','contact[Payout handle]'].forEach(function(n){var el=form.elements[n];if(el&&el.value)d.f[n]=el.value;});
 localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
 gameBoxes.forEach(function(c){c.checked=d.games.indexOf(c.value)>-1;});
@@ -600,22 +599,34 @@ form.querySelectorAll('input[name="wmb-pay"]').forEach(function(r){r.addEventLis
 form.querySelectorAll('.wb-extra input').forEach(function(c){c.addEventListener('change',update);});
 form.addEventListener('input',function(e){if(e.target.name&&e.target.name.indexOf('contact[')===0)save();});
 form.addEventListener('change',function(e){if(e.target.tagName==='SELECT')save();});
+var VID=70372838768883;
 form.addEventListener('submit',function(e){
-var err=document.getElementById('wmb-err'), em=document.getElementById('wmb-email'), t=calc();
+e.preventDefault();
+var err=document.getElementById('wmb-err'), ag=document.getElementById('wmb-agree'), t=calc();
 var filled=active().filter(function(x){return num(x.inp.value)>0;});
-if(!filled.length&&!t.ex.length){e.preventDefault();err.textContent='Tap + on at least one card type (or tick Japanese, sealed or graded) so we know what you have.';var f=box.querySelector('.wb-group:not([hidden]) .wmb-q')||gameBoxes[0];f.focus();return;}
-if(!em.value||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){e.preventDefault();err.textContent='Please add your email so we can send your quote.';em.focus();return;}
+if(!filled.length&&!t.ex.length){err.textContent='Tap + on at least one card type (or tick Japanese, sealed or graded) so we know what you have.';var f=box.querySelector('.wb-group:not([hidden]) .wmb-q')||gameBoxes[0];f.focus();return;}
+if(!ag.checked){err.textContent='Give the rates and fine print a quick look, then tick the box.';ag.focus();return;}
 err.textContent='';
 var lines=filled.map(function(x){var q=num(x.inp.value);var unit=x.it.u==='money'?money(q)+' market value':q.toLocaleString('en-US')+' cards';
 return GAMES[x.g].name+' - '+x.it.l+': '+unit+' ('+money(q*x.it.cash)+' cash / '+money(q*x.it.cred)+' credit)';});
 if(t.ex.length)lines.push('Quote by hand: '+t.ex.join(', '));
-var hd=document.getElementById('wmb-handle'), pay=t.mode+(HANDLE[t.mode]&&hd.value?' ('+hd.value+')':'');
-document.getElementById('wmb-h-pay').value=pay;
-document.getElementById('wmb-h-cards').value=lines.join('\n');
-document.getElementById('wmb-h-est').value=money(t.cash)+' cash or '+money(t.cred)+' store credit ('+t.count.toLocaleString('en-US')+' cards counted)';
-document.getElementById('wmb-h-body').value='Bulk quote request\n'+lines.join('\n')+'\nEstimate: '+money(t.cash)+' cash / '+money(t.cred)+' store credit\nPaid by: '+pay;
-var b=document.getElementById('wmb-submit');b.disabled=true;b.textContent='Sending\u2026';
+var hd=document.getElementById('wmb-handle'), el=form.elements;
+var props={'Cards':lines.join('\n'),'Estimate':money(t.cash)+' cash or '+money(t.cred)+' store credit ('+t.count.toLocaleString('en-US')+' cards)','Paid by':t.mode};
+if(HANDLE[t.mode]&&hd.value)props['Payout handle']=hd.value;
+['Condition','Photos link','Notes'].forEach(function(k){var f=el['contact['+k+']'];if(f&&f.value)props[k]=f.value;});
+props['Agreed to rates and fine print']=new Date().toISOString().slice(0,10);
+var b=document.getElementById('wmb-submit');b.disabled=true;b.textContent='One sec\u2026';
+function fail(){b.disabled=false;b.innerHTML='Get my free shipping label <span aria-hidden="true">\u2192</span>';err.textContent='Hmm, that didn\u2019t go through. Give it another tap, or email us if it keeps acting up.';}
+fetch('/cart.js',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(c){
+var others=c.items.filter(function(i){return i.variant_id!==VID;}).map(function(i){return {id:i.variant_id,quantity:i.quantity,properties:i.properties||{}};});
+try{if(others.length)localStorage.setItem('wmb-prev-cart',JSON.stringify(others));}catch(x){}
+return fetch('/cart/clear.js',{method:'POST',credentials:'same-origin'});
+}).then(function(){
+return fetch('/cart/add.js',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:VID,quantity:1,properties:props}]})});
+}).then(function(r){if(!r.ok)throw 0;return fetch('/cart/update.js',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({note:'Bulk sell-in request\n'+lines.join('\n')+'\nPaid by: '+t.mode+(props['Payout handle']?' ('+props['Payout handle']+')':'')})});
+}).then(function(){try{localStorage.removeItem(KEY);}catch(x){}location.href='/checkout';}).catch(fail);
 });
+try{var prev=JSON.parse(localStorage.getItem('wmb-prev-cart')||'null');if(prev&&prev.length){fetch('/cart.js').then(function(r){return r.json();}).then(function(c){if(!c.items.some(function(i){return i.variant_id===VID;})){localStorage.removeItem('wmb-prev-cart');fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:prev})});}});}}catch(x){}
 load(); showGames(); showHandle(); calc();
 if(/[?&]contact_posted=true/.test(location.search)){try{localStorage.removeItem(KEY);}catch(e){}var q=document.getElementById('wmb-quote');q.classList.add('is-sent');var th=document.getElementById('wmb-thanks');setTimeout(function(){q.scrollIntoView();th.focus({preventScroll:true});},300);}
 }
