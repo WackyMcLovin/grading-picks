@@ -76,25 +76,6 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 .wmb .wb-pct span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .wmb .wb-pct--hot{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
 .wmb .wb-quote-only{margin-top:18px;font-size:14px;text-align:center}
-/* CALCULATOR */
-.wmb .wb-calc{background:var(--sage)}
-.wmb .wb-calc .wb-wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,60px);align-items:start}
-.wmb .wb-calc-box{background:var(--paper);border:1px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:clamp(20px,3vw,30px)}
-.wmb .wb-field{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
-.wmb .wb-field label{font-size:14px;font-weight:700;line-height:1.3}
-.wmb .wb-field label small{display:block;font-weight:400;font-size:12px;opacity:.8}
-.wmb .wb-field input{width:100%;min-height:44px;border:1px solid var(--ink);border-radius:12px;padding:8px 12px;font:600 16px var(--sans);background:#fff;color:var(--ink);text-align:right}
-.wmb .wb-grp{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:16px 0 2px}
-.wmb .wb-grp:first-child{margin-top:0}
-.wmb .wb-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-.wmb .wb-tot{border:1px solid var(--ink);border-radius:16px;padding:14px;background:#fff}
-.wmb .wb-tot--credit{background:var(--yellow)}
-.wmb .wb-tot span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.wmb .wb-tot output{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(30px,3.4vw,40px);line-height:1.1;font-variant-numeric:tabular-nums}
-.wmb .wb-calc-msg{font-size:13px;margin-top:12px;min-height:20px}
-.wmb .wb-calc-box .wb-btn{width:100%;margin-top:14px}
-.wmb .wb-calc-notes{margin-top:22px;padding-left:18px;font-size:14px}
-.wmb .wb-calc-notes li{margin-top:6px}
 /* STEPS */
 .wmb .wb-steps{background:var(--cream)}
 .wmb .wb-steps ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);counter-reset:s}
@@ -122,23 +103,85 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 .wmb details .wb-ans{padding:0 0 20px;font-size:15px;max-width:640px}
 .wmb details ul{padding-left:18px}
 .wmb details li{margin-top:6px}
-/* FORM LEAD-IN */
-.wmb .wb-lead{background:var(--ink);color:var(--cream);text-align:center;padding:clamp(48px,7vw,80px) 0 clamp(40px,6vw,64px)}
+/* QUOTE INTAKE */
+[id$="__form"]{display:none!important}
+.wmb .wb-q{background:var(--sage)}
+.wmb .wb-q-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.85fr);gap:clamp(20px,3vw,32px);align-items:start;margin-top:clamp(24px,4vw,40px)}
+.wmb .wb-card{background:var(--paper);border:1px solid var(--ink);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.wmb .wb-card+.wb-card{margin-top:clamp(16px,2.4vw,24px)}
+.wmb .wb-card h3{font-size:clamp(22px,2.4vw,28px);display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.wmb .wb-num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--orange);border:1px solid var(--ink);display:grid;place-items:center;font-size:17px}
+.wmb .wb-hint{font-size:14px;margin-bottom:16px}
+.wmb .wb-lines{list-style:none;padding:0;margin:0}
+.wmb .wb-line{display:grid;grid-template-columns:136px minmax(0,1fr) 104px 86px 44px;gap:10px;align-items:end;padding:14px 0;border-top:1px dashed var(--line)}
+.wmb .wb-line:first-child{border-top:0;padding-top:4px}
+.wmb .wb-in{display:flex;flex-direction:column;gap:5px;min-width:0}
+.wmb .wb-in>span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.wmb .wb-in>span i{font-style:normal;font-weight:400;letter-spacing:0;text-transform:none;opacity:.8}
+.wmb .wb-in select,.wmb .wb-in input,.wmb .wb-in textarea{width:100%;min-height:46px;border:1px solid var(--ink);border-radius:12px;padding:10px 12px;font:600 16px var(--sans);color:var(--ink);background:#fff;box-shadow:none;margin:0}
+.wmb .wb-in select{font-weight:500;font-size:15px;appearance:none;-webkit-appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23292e28' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px;text-overflow:ellipsis}
+.wmb .wb-in textarea{min-height:96px;font-weight:400;resize:vertical}
+.wmb .wb-in input:focus-visible,.wmb .wb-in select:focus-visible,.wmb .wb-in textarea:focus-visible,.wmb .wb-x:focus-visible,.wmb .wb-chip:focus-visible,.wmb .wb-pay-opt input:focus-visible+span{outline:3px solid var(--rust);outline-offset:2px}
+.wmb .wb-amt{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;min-height:46px;font-family:var(--serif);font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.1}
+.wmb .wb-amt small{font-family:var(--sans);font-weight:400;font-size:11px;opacity:.8}
+.wmb .wb-amt.is-quote{font-size:14px;font-family:var(--sans);font-weight:700;color:var(--rust)}
+.wmb .wb-x{width:44px;height:46px;border:1px solid var(--ink);border-radius:12px;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--ink);padding:0}
+.wmb .wb-x svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;fill:none}
+.wmb .wb-x:hover{background:var(--orange)}
+.wmb .wb-add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:16px;border-top:1px solid var(--ink)}
+.wmb .wb-add>span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-right:4px}
+.wmb .wb-chip{min-height:40px;border:1px solid var(--ink);border-radius:999px;background:#fff;padding:8px 14px;font:700 13px var(--sans);color:var(--ink);cursor:pointer}
+.wmb .wb-chip:hover{background:var(--yellow)}
+.wmb .wb-chip--main{background:var(--ink);color:var(--cream)}
+.wmb .wb-chip--main:hover{background:var(--ink);box-shadow:3px 3px 0 var(--orange)}
+.wmb .wb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wmb .wb-two+.wb-two,.wmb .wb-two+.wb-in,.wmb .wb-in+.wb-in{margin-top:12px}
+.wmb .wb-req{color:var(--rust)}
+.wmb .wb-two>.wb-in{margin-top:0!important}
+.wmb .wb-mbar{display:none}
+.wmb .wb-sum{position:sticky;top:110px;background:var(--ink);color:var(--cream);border-radius:22px;padding:clamp(20px,3vw,28px);box-shadow:8px 8px 0 var(--orange)}
+.wmb .wb-sum h3{color:var(--cream);font-size:24px;margin-bottom:14px}
+.wmb .wb-pay-opts{display:grid;gap:8px;border:0;padding:0;margin:0 0 18px}
+.wmb .wb-pay-opts legend{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;padding:0}
+.wmb .wb-pay-opt{position:relative;display:block;cursor:pointer}
+.wmb .wb-pay-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.wmb .wb-pay-opt>span{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;border:1px solid var(--cream);border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px}
+.wmb .wb-pay-opt>span em{font-style:normal;font-size:12px;font-weight:700;color:var(--ink);background:var(--yellow);border-radius:999px;padding:3px 9px}
+.wmb .wb-pay-opt input:checked+span{background:var(--cream);color:var(--ink)}
+.wmb .wb-big{border-top:1px solid rgba(245,238,223,.35);padding-top:16px}
+.wmb .wb-big span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.wmb .wb-big output{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(44px,5vw,60px);line-height:1;color:var(--yellow);font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.wmb .wb-alt{font-size:14px}
+.wmb .wb-meta{list-style:none;padding:0;margin:14px 0 0;font-size:14px;display:grid;gap:6px}
+.wmb .wb-meta li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(245,238,223,.3);padding-bottom:6px}
+.wmb .wb-meta b{font-variant-numeric:tabular-nums}
+.wmb .wb-flag{margin-top:14px;font-size:13px;border-radius:12px;padding:10px 12px;background:rgba(234,196,99,.16);border:1px solid var(--yellow);display:none}
+.wmb .wb-flag.on{display:block}
+.wmb .wb-submit{width:100%;margin-top:18px;background:var(--orange);color:var(--ink);border-color:var(--orange);font-size:16px;min-height:54px}
+.wmb .wb-submit:hover{box-shadow:4px 4px 0 var(--cream)}
+.wmb .wb-err{font-size:13px;margin-top:10px;color:#ffd9c7;min-height:18px}
+.wmb .wb-fine-sm{font-size:12px;opacity:.8;margin-top:10px}
+.wmb .wb-thanks{display:none;text-align:center;background:var(--paper);border:1px solid var(--ink);border-radius:22px;padding:clamp(28px,5vw,56px);box-shadow:8px 8px 0 var(--ink);max-width:720px;margin:clamp(24px,4vw,40px) auto 0}
+.wmb .wb-thanks h3{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+.wmb .wb-q.is-sent .wb-q-grid{display:none}
+.wmb .wb-q.is-sent .wb-thanks{display:block}
+.wmb .wb-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* CLOSING BAND */
+.wmb .wb-lead{background:var(--ink);color:var(--cream);text-align:center;padding:clamp(56px,8vw,96px) 0}
 .wmb .wb-lead h2{color:var(--cream);font-size:clamp(36px,5.4vw,64px)}
 .wmb .wb-lead h2 em{color:var(--yellow)}
-.wmb .wb-lead p{max-width:620px;margin:16px auto 0}
-.wmb .wb-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;padding:0;margin-top:24px}
-.wmb .wb-checks li{border:1px solid var(--cream);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
-.wmb .wb-lead .wb-arrow{display:block;width:30px;height:30px;margin:28px auto 0;stroke:var(--yellow);fill:none;stroke-width:2.5}
-/* Theme contact form on this page only */
-[id$="__form"]{background:var(--wmb-ink,#292e28)}
-[id$="__form"] .contact,[id$="__form"] .page-width{max-width:760px}
-[id$="__form"] form{background:#fbf7ee;border:1px solid #292e28;border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:8px 8px 0 #e87c4d;margin-bottom:clamp(48px,7vw,80px)}
-[id$="__form"] h2{font-family:"WM Fraunces","Fraunces",Georgia,serif;font-weight:800;color:#fbf7ee}
+.wmb .wb-lead p{max-width:620px;margin:16px auto 26px}
+.wmb .wb-btn--cream{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 /* RESPONSIVE */
 @media (max-width:1100px){.wmb .wb-steps ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}}
+@media (max-width:1100px){.wmb .wb-line{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;row-gap:10px}.wmb .wb-line .wb-in:nth-child(1){grid-column:1/3}.wmb .wb-line .wb-x{grid-column:3;grid-row:1}.wmb .wb-line .wb-in:nth-child(2){grid-column:1/-1;grid-row:2}.wmb .wb-line .wb-in:nth-child(3){grid-column:1;grid-row:3}.wmb .wb-line .wb-amt{grid-column:2/4;grid-row:3}}
 @media (max-width:860px){
-.wmb .wb-hero .wb-wrap,.wmb .wb-calc .wb-wrap,.wmb .wb-fine .wb-wrap{grid-template-columns:minmax(0,1fr)}
+.wmb .wb-sum{position:static}
+.wmb .wb-mbar{display:flex;position:sticky;bottom:12px;z-index:5;margin-top:16px;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:4px 4px 0 var(--orange)}
+.wmb .wb-mbar b{font-family:var(--serif);font-size:24px;color:var(--yellow);font-variant-numeric:tabular-nums}
+.wmb .wb-mbar small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.wmb .wb-mbar a{min-height:44px;display:inline-flex;align-items:center;border-radius:999px;background:var(--orange);color:var(--ink);font-weight:700;padding:0 18px;text-decoration:none;font-size:14px}
+.wmb .wb-hero .wb-wrap,.wmb .wb-q-grid,.wmb .wb-fine .wb-wrap{grid-template-columns:minmax(0,1fr)}
 .wmb .wb-polaroid{max-width:400px;margin:20px auto 10px}
 .wmb .wb-games,.wmb .wb-pay-grid{grid-template-columns:minmax(0,1fr)}
 .wmb .wb-bigcard{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -156,16 +199,18 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 .wmb .wb-steps ol{grid-template-columns:minmax(0,1fr)}
 .wmb .wb-cta-row .wb-btn{width:100%}
 .wmb .wb-rt th,.wmb .wb-rt td{padding-left:16px;padding-right:16px}
-.wmb .wb-field{grid-template-columns:minmax(0,1fr) 104px}
+.wmb .wb-line{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;row-gap:10px}
+.wmb .wb-line .wb-in:nth-child(2){grid-column:1/-1;grid-row:2}
+.wmb .wb-line .wb-in:nth-child(1){grid-column:1/3}
+.wmb .wb-line .wb-x{grid-column:3;grid-row:1}
+.wmb .wb-line .wb-in:nth-child(3){grid-column:1;grid-row:3}
+.wmb .wb-line .wb-amt{grid-column:2/4;grid-row:3}
+.wmb .wb-two{grid-template-columns:minmax(0,1fr)}
 .wmb .wb-sticker{width:96px;height:96px;right:-6px;top:-26px}
 .wmb .wb-sticker b{font-size:26px}
 .wmb .wb-burst{left:-10px}
 }
-@media (max-width:340px){.wmb .wb-totals{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.wmb .wb-ticker .wb-row{animation:none}.wmb *{transition:none!important}}
-[id$="__form"]>[class*="color-scheme"]{background:#292e28!important;padding-top:8px}
-[id$="__form"] textarea{min-height:180px}
-[id$="__form"] h2{text-align:center}
 </style>
 <div class="wmb">
 <!-- HERO -->
@@ -176,7 +221,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <h1 id="wmb-h1">Turn that bulk box into <em>cash.</em></h1>
 <p class="wb-lede">Got shoeboxes of Pokémon or One Piece cards you're not using? We buy them by the box. Tell us what you have and we'll send you a real quote within 2 business days.</p>
 <div class="wb-cta-row">
-<a class="wb-btn wb-btn--ink" href="#ContactForm">Get my free quote <span aria-hidden="true">→</span></a>
+<a class="wb-btn wb-btn--ink" href="#wmb-quote">Get my free quote <span aria-hidden="true">→</span></a>
 <a class="wb-link" href="#wmb-rates">See what we pay ↓</a>
 </div>
 <ul class="wb-trust">
@@ -262,35 +307,98 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <p class="wb-quote-only">Japanese cards, sealed product and graded slabs are <strong>by quote only</strong>. Tell us what you have.</p>
 </div>
 </section>
-<!-- CALCULATOR -->
-<section class="wb-calc" aria-labelledby="wmb-calc-h">
+<!-- QUOTE INTAKE -->
+<section class="wb-q" id="wmb-quote" aria-labelledby="wmb-q-h">
 <div class="wb-wrap">
+<p class="wb-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 8.4L23 6.2l-6.3 6 6.3 5.6-8.4-2.2L12 24l-2.6-8.4L1 17.8l6.3-5.6L1 6.2l8.4 2.2z"/></svg>Instant quote</p>
+<h2 class="wb-h2" id="wmb-q-h">Build your quote <em>in a minute.</em></h2>
+<p class="wb-lede">Add a line for each kind of card you have. Pick the game and card type from the dropdowns, type how many, and your quote updates as you go. Send it and we'll confirm within 2 business days, with a free shipping label.</p>
+<form class="wb-q-grid" id="wmb-form" method="post" action="/contact#wmb-quote" accept-charset="UTF-8" novalidate>
+<input type="hidden" name="form_type" value="contact">
+<input type="hidden" name="utf8" value="✓">
+<input type="hidden" name="contact[Payout method]" id="wmb-h-pay">
+<input type="hidden" name="contact[Cards]" id="wmb-h-cards">
+<input type="hidden" name="contact[Estimate]" id="wmb-h-est">
+<input type="hidden" name="contact[body]" id="wmb-h-body">
 <div>
-<p class="wb-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 8.4L23 6.2l-6.3 6 6.3 5.6-8.4-2.2L12 24l-2.6-8.4L1 17.8l6.3-5.6L1 6.2l8.4 2.2z"/></svg>Payout estimator</p>
-<h2 class="wb-h2" id="wmb-calc-h">What's your box <em>worth?</em></h2>
-<p class="wb-lede">Type in rough counts and see your estimate in cash and in store credit. Then send it to us with one tap and we'll confirm the real number.</p>
-<ul class="wb-calc-notes">
-<li>Rough counts are fine. A stack about 1 inch tall is roughly 100 cards.</li>
-<li>Your final payout is based on our count and condition check.</li>
-<li>Minimum order is 1,000 cards or $10 in value.</li>
+<div class="wb-card">
+<h3><span class="wb-num" aria-hidden="true">1</span>What do you have?</h3>
+<p class="wb-hint">Rough counts are fine. A stack about 1 inch tall is roughly 100 cards.</p>
+<ul class="wb-lines" id="wmb-lines"></ul>
+<div class="wb-add">
+<button type="button" class="wb-chip wb-chip--main" data-add="pk:bulk">+ Add a line</button>
+<span>Quick add</span>
+<button type="button" class="wb-chip" data-add="pk:holo">Pokémon holos</button>
+<button type="button" class="wb-chip" data-add="pk:ultra">Pokémon ex / V / IR</button>
+<button type="button" class="wb-chip" data-add="op:bulk">One Piece bulk</button>
+<button type="button" class="wb-chip" data-add="pk:hi">$1+ cards</button>
+</div>
+</div>
+<div class="wb-card">
+<h3><span class="wb-num" aria-hidden="true">2</span>A little more about them</h3>
+<div class="wb-two">
+<label class="wb-in"><span>Overall condition</span>
+<select name="contact[Condition]">
+<option>Mostly near mint</option>
+<option>Mostly lightly played</option>
+<option>Mixed</option>
+<option>Mostly played or worse</option>
+</select>
+</label>
+<label class="wb-in"><span>How are they stored?</span>
+<select name="contact[Stored]">
+<option>Loose in boxes</option>
+<option>Sorted by set</option>
+<option>In binders</option>
+<option>Mixed</option>
+</select>
+</label>
+</div>
+<label class="wb-in"><span>Photo link <i>(optional, Google Photos, Dropbox, Imgur…)</i></span>
+<input type="url" name="contact[Photos link]" placeholder="https://">
+</label>
+<label class="wb-in"><span>Anything else? <i>(list cards over $1 here if you like)</i></span>
+<textarea name="contact[Notes]" placeholder="e.g. 40 Scarlet &amp; Violet reverse holos, a Charizard ex, 2 sealed booster packs"></textarea>
+</label>
+</div>
+<div class="wb-card">
+<h3><span class="wb-num" aria-hidden="true">3</span>Where do we send your quote?</h3>
+<div class="wb-two">
+<label class="wb-in"><span>Name</span><input type="text" name="contact[name]" autocomplete="name"></label>
+<label class="wb-in"><span>Email <b class="wb-req" aria-hidden="true">*</b></span><input type="email" name="contact[email]" id="wmb-email" autocomplete="email" required aria-required="true"></label>
+</div>
+<label class="wb-in"><span>Phone <i>(optional)</i></span><input type="tel" name="contact[phone]" autocomplete="tel"></label>
+</div>
+<div class="wb-mbar" aria-hidden="true"><div><small id="wmb-mlab">Store credit</small><b id="wmb-mtot">$0.00</b></div><a href="#wmb-sum-h" tabindex="-1">Review &amp; send ↓</a></div>
+</div>
+<aside class="wb-sum" aria-labelledby="wmb-sum-h">
+<h3 id="wmb-sum-h">Your quote</h3>
+<fieldset class="wb-pay-opts">
+<legend>How do you want to be paid?</legend>
+<label class="wb-pay-opt"><input type="radio" name="wmb-pay" value="Store credit" checked><span>Store credit <em>Pays the most</em></span></label>
+<label class="wb-pay-opt"><input type="radio" name="wmb-pay" value="PayPal"><span>PayPal</span></label>
+<label class="wb-pay-opt"><input type="radio" name="wmb-pay" value="Zelle"><span>Zelle</span></label>
+</fieldset>
+<div class="wb-big" aria-live="polite">
+<span id="wmb-big-label">Estimated store credit</span>
+<output id="wmb-total" for="wmb-lines">$0.00</output>
+<p class="wb-alt" id="wmb-alt">Add a line to see your quote.</p>
+</div>
+<ul class="wb-meta">
+<li><span>Cards counted</span><b id="wmb-count">0</b></li>
+<li><span>$1+ card value</span><b id="wmb-hival">$0.00</b></li>
+<li><span>Shipping to us</span><b>Free label</b></li>
 </ul>
-</div>
-<div class="wb-calc-box" id="wmb-calc">
-<p class="wb-grp">Pokémon</p>
-<div class="wb-field"><label for="wmb-pk1">Commons &amp; uncommons<small>$4 / $5 per 1,000</small></label><input id="wmb-pk1" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-cash="0.004" data-credit="0.005" data-label="Pokémon commons/uncommons"></div>
-<div class="wb-field"><label for="wmb-pk2">Reverse holos &amp; holo rares<small>$2 / $2.50 per 100</small></label><input id="wmb-pk2" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-cash="0.02" data-credit="0.025" data-label="Pokémon reverse holos/holo rares"></div>
-<div class="wb-field"><label for="wmb-pk3">ex, V, full art &amp; IR (under $1)<small>$0.15 / $0.20 each</small></label><input id="wmb-pk3" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-cash="0.15" data-credit="0.20" data-label="Pokémon ex/V/full art/IR under $1"></div>
-<p class="wb-grp">One Piece</p>
-<div class="wb-field"><label for="wmb-op1">Commons &amp; uncommons<small>$6 / $8 per 1,000</small></label><input id="wmb-op1" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-cash="0.006" data-credit="0.008" data-label="One Piece commons/uncommons"></div>
-<div class="wb-field"><label for="wmb-op2">Rares &amp; leaders (under $1)<small>$0.05 / $0.07 each</small></label><input id="wmb-op2" type="number" inputmode="numeric" min="0" step="1" placeholder="0" data-cash="0.05" data-credit="0.07" data-label="One Piece rares/leaders under $1"></div>
-<p class="wb-grp">Cards worth $1 or more</p>
-<div class="wb-field"><label for="wmb-hi">Total TCGplayer Market value ($)<small>60% cash / 70% credit</small></label><input id="wmb-hi" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" data-cash="0.60" data-credit="0.70" data-label="Cards $1+ (TCGplayer Market total, $)" data-money="1"></div>
-<div class="wb-totals" aria-live="polite">
-<div class="wb-tot"><span>Cash estimate</span><output id="wmb-cash" for="wmb-pk1 wmb-pk2 wmb-pk3 wmb-op1 wmb-op2 wmb-hi">$0.00</output></div>
-<div class="wb-tot wb-tot--credit"><span>Store credit</span><output id="wmb-credit">$0.00</output></div>
-</div>
-<p class="wb-calc-msg" id="wmb-msg">Add your counts to see an estimate.</p>
-<a class="wb-btn wb-btn--ink" id="wmb-send" href="#ContactForm">Send this to us for a quote <span aria-hidden="true">→</span></a>
+<p class="wb-flag" id="wmb-flag-min">Heads up: the minimum is 1,000 cards or $10 in value. You can still send it and we'll take a look.</p>
+<p class="wb-flag" id="wmb-flag-quote">Some lines are quote only. We'll price those by hand in our reply.</p>
+<button type="submit" class="wb-btn wb-submit" id="wmb-submit">Send my quote request <span aria-hidden="true">→</span></button>
+<p class="wb-err" id="wmb-err" role="alert"></p>
+<p class="wb-fine-sm">This is an estimate. Your payout is based on our count and condition check when the cards arrive.</p>
+</aside>
+</form>
+<div class="wb-thanks" id="wmb-thanks" tabindex="-1">
+<h3>Got it. <em>Thank you!</em></h3>
+<p>Your quote request is in. We'll email you within 2 business days with your final quote and a free prepaid shipping label.</p>
 </div>
 </div>
 </section>
@@ -304,7 +412,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 </div>
 </div>
 <ol>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v22H20l-9 7v-7H8z"/><path d="M16 19h16M16 25h10"/></svg><h3>Tell us what you have</h3><p>Use the form below. Give us the game, a rough count and any cards over $1. A photo helps.</p></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v22H20l-9 7v-7H8z"/><path d="M16 19h16M16 25h10"/></svg><h3>Tell us what you have</h3><p>Use the quote builder. Pick the game and card type, add rough counts, and see your quote instantly.</p></li>
 <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M17 16h14M17 23h14M17 30h8"/><path d="M28 34l3 3 6-7"/></svg><h3>Get your quote</h3><p>We reply within 2 business days with a price and a free prepaid shipping label.</p></li>
 <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16l18-8 18 8v18l-18 8-18-8z"/><path d="M6 16l18 8 18-8M24 24v18"/><path d="M15 12l18 8"/></svg><h3>Ship it</h3><p>Pack the cards snugly and drop the box off with our free prepaid label. Tracking is built in.</p></li>
 <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="36" height="22" rx="3"/><circle cx="24" cy="24" r="5"/><path d="M12 19v10M36 19v10"/></svg><h3>Get paid</h3><p>We count and check within 3 business days of arrival, then pay by PayPal, Zelle or store credit.</p></li>
@@ -342,54 +450,114 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <details><summary>Which cards don't you pay for?</summary><div class="wb-ans"><p>Energy cards, code cards and Pokémon Trainer cards under $0.25.</p></div></details>
 <details><summary>What if your count is different from mine?</summary><div class="wb-ans"><p>If our count differs from your estimate by more than 10%, we pay on our count and tell you before we pay.</p></div></details>
 <details><summary>How long is my quote good for?</summary><div class="wb-ans"><p>14 days from the day we send it.</p></div></details>
-<details><summary>Do you buy Japanese cards, sealed or graded?</summary><div class="wb-ans"><p>Yes, by quote only. Tell us what you have in the form below and we'll get back to you.</p></div></details>
+<details><summary>Do you buy Japanese cards, sealed or graded?</summary><div class="wb-ans"><p>Yes, by quote only. Add a "quote only" line in the quote builder and we'll get back to you.</p></div></details>
 </div>
 </div>
 </section>
-<!-- FORM LEAD-IN -->
+<!-- CLOSING BAND -->
 <section class="wb-lead" aria-labelledby="wmb-lead-h">
 <div class="wb-wrap">
 <h2 id="wmb-lead-h">Ready to <em>clear the closet?</em></h2>
-<p>Send us a quick note below. The more you tell us, the faster your quote.</p>
-<ul class="wb-checks">
-<li>Game</li><li>Rough card count</li><li>Any cards over $1</li><li>Cash or store credit</li><li>A photo (link) helps</li>
-</ul>
-<svg class="wb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+<p>Build your quote in a minute. Shipping is on us, and we reply within 2 business days.</p>
+<a class="wb-btn wb-btn--cream" href="#wmb-quote">Build my quote <span aria-hidden="true">↑</span></a>
 </div>
 </section>
 </div>
 <script>
 function wmbInit(){
-var root=document.getElementById('wmb-calc'); if(!root) return;
-var ins=[].slice.call(root.querySelectorAll('input'));
-var cashEl=document.getElementById('wmb-cash'), credEl=document.getElementById('wmb-credit'), msg=document.getElementById('wmb-msg');
-function money(n){return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
-function calc(){
-var cash=0,cred=0,cards=0,value=0;
-ins.forEach(function(i){var v=Math.max(0,parseFloat(i.value)||0);cash+=v*parseFloat(i.dataset.cash);cred+=v*parseFloat(i.dataset.credit);if(i.dataset.money){value+=v;}else{cards+=v;}});
-cashEl.textContent=money(cash);credEl.textContent=money(cred);
-if(!cards&&!value){msg.textContent='Add your counts to see an estimate.';}
-else if(cards<1000&&value<10){msg.textContent='Heads up: the minimum is 1,000 cards or $10 in value.';}
-else{msg.textContent='Nice! Store credit gets you '+money(cred-cash)+' more.';}
-return {cash:cash,cred:cred};
+var form=document.getElementById('wmb-form'); if(!form||form.dataset.ready) return; form.dataset.ready='1';
+var TYPES={
+pk:{name:'Pokémon',items:[
+{k:'bulk',l:'Commons & uncommons',cash:0.004,cred:0.005,u:'cards'},
+{k:'holo',l:'Reverse holos & holo rares',cash:0.02,cred:0.025,u:'cards'},
+{k:'ultra',l:'ex, V, full art & IR (under $1)',cash:0.15,cred:0.20,u:'cards'},
+{k:'hi',l:'Cards worth $1 or more',cash:0.60,cred:0.70,u:'money'},
+{k:'jp',l:'Japanese cards',u:'quote'},
+{k:'sealed',l:'Sealed product',u:'quote'},
+{k:'graded',l:'Graded slabs',u:'quote'}]},
+op:{name:'One Piece',items:[
+{k:'bulk',l:'Commons & uncommons',cash:0.006,cred:0.008,u:'cards'},
+{k:'rare',l:'Rares & leaders (under $1)',cash:0.05,cred:0.07,u:'cards'},
+{k:'hi',l:'Cards worth $1 or more',cash:0.60,cred:0.70,u:'money'},
+{k:'jp',l:'Japanese cards',u:'quote'},
+{k:'sealed',l:'Sealed product',u:'quote'},
+{k:'graded',l:'Graded slabs',u:'quote'}]}
+};
+var list=document.getElementById('wmb-lines'), n=0;
+function money(v){return '$'+v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function item(g,k){var a=TYPES[g].items;for(var i=0;i<a.length;i++){if(a[i].k===k)return a[i];}return a[0];}
+function payMode(){var r=form.querySelector('input[name="wmb-pay"]:checked');return r?r.value:'Store credit';}
+function fillTypes(sel,g,k){sel.innerHTML='';TYPES[g].items.forEach(function(it){var o=document.createElement('option');o.value=it.k;o.textContent=it.l;if(it.k===k)o.selected=true;sel.appendChild(o);});}
+function setUnit(li){
+var it=item(li.querySelector('.wmb-g').value,li.querySelector('.wmb-t').value), lab=li.querySelector('.wmb-qlab'), inp=li.querySelector('.wmb-q');
+if(it.u==='money'){lab.textContent='$ value';inp.placeholder='TCGplayer Market';inp.step='0.01';inp.inputMode='decimal';}
+else if(it.u==='quote'){lab.textContent='How many';inp.placeholder='0';inp.step='1';inp.inputMode='numeric';}
+else{lab.textContent='How many';inp.placeholder='0';inp.step='1';inp.inputMode='numeric';}
 }
-ins.forEach(function(i){i.addEventListener('input',calc);});
-document.getElementById('wmb-send').addEventListener('click',function(){
-var t=calc(), lines=['Bulk quote request'];
-ins.forEach(function(i){var v=parseFloat(i.value)||0;if(v>0)lines.push('- '+i.dataset.label+': '+(i.dataset.money?'$'+v:v));});
-lines.push('Estimate: '+money(t.cash)+' cash or '+money(t.cred)+' store credit');
-lines.push('Paid by (PayPal / Zelle / store credit): ');
-var ta=document.querySelector('#ContactForm textarea');
-if(ta){ta.value=lines.join('\n');ta.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(function(){ta.focus({preventScroll:true});},600);}
+function addLine(g,k,focus){
+n++; var li=document.createElement('li'); li.className='wb-line';
+li.innerHTML='<label class="wb-in"><span>Game</span><select class="wmb-g"><option value="pk">Pokémon</option><option value="op">One Piece</option></select></label>'+
+'<label class="wb-in"><span>Card type</span><select class="wmb-t"></select></label>'+
+'<label class="wb-in"><span class="wmb-qlab">How many</span><input class="wmb-q" type="number" min="0" inputmode="numeric" placeholder="0"></label>'+
+'<div class="wb-amt" aria-live="polite"><span class="wmb-amt">$0.00</span><small class="wmb-amt-sub">estimate</small></div>'+
+'<button type="button" class="wb-x" aria-label="Remove this line"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>';
+var gs=li.querySelector('.wmb-g'), ts=li.querySelector('.wmb-t');
+gs.value=g; fillTypes(ts,g,k);
+gs.setAttribute('aria-label','Game, line '+n); ts.setAttribute('aria-label','Card type, line '+n);
+gs.addEventListener('change',function(){var cur=ts.value;fillTypes(ts,gs.value,cur);setUnit(li);calc();});
+ts.addEventListener('change',function(){setUnit(li);calc();});
+li.querySelector('.wmb-q').addEventListener('input',calc);
+li.querySelector('.wb-x').addEventListener('click',function(){li.remove();if(!list.children.length)addLine('pk','bulk');calc();});
+list.appendChild(li); setUnit(li); calc();
+if(focus)li.querySelector('.wmb-q').focus();
+}
+function lines(){
+return [].slice.call(list.children).map(function(li){
+var g=li.querySelector('.wmb-g').value, it=item(g,li.querySelector('.wmb-t').value), q=Math.max(0,parseFloat(li.querySelector('.wmb-q').value)||0);
+return {li:li,g:g,it:it,q:q,cash:it.u==='quote'?0:q*it.cash,cred:it.u==='quote'?0:q*it.cred};
 });
-var f=document.getElementById('ContactForm');
-if(f){
-var h=f.closest('section')&&f.closest('section').querySelector('h2');
-if(h)h.textContent='Get your bulk quote';
-var ta=f.querySelector('textarea');
-if(ta){ta.placeholder='Game, rough count, any cards over $1, and how you want to be paid';var lab=f.querySelector('label[for="'+ta.id+'"]');if(lab)lab.textContent='What do you have?';}
-var sb=f.querySelector('button[type="submit"]');if(sb)sb.textContent='Send for my quote';
 }
+function calc(){
+var mode=payMode(), credit=mode==='Store credit', cash=0,cred=0,count=0,hi=0,quote=false;
+lines().forEach(function(x){
+var amt=x.li.querySelector('.wmb-amt'), box=amt.parentNode, sub=x.li.querySelector('.wmb-amt-sub');
+if(x.it.u==='quote'){box.classList.add('is-quote');amt.textContent='Quote';sub.textContent=x.q?x.q+' items':'by hand';if(x.q)quote=true;}
+else{box.classList.remove('is-quote');amt.textContent=money(credit?x.cred:x.cash);sub.textContent=credit?'credit':'cash';}
+cash+=x.cash;cred+=x.cred;
+if(x.it.u==='cards')count+=x.q; if(x.it.u==='money')hi+=x.q;
+});
+document.getElementById('wmb-total').textContent=money(credit?cred:cash);
+var mt=document.getElementById('wmb-mtot');if(mt){mt.textContent=money(credit?cred:cash);document.getElementById('wmb-mlab').textContent=credit?'Store credit':'Cash ('+mode+')';}
+document.getElementById('wmb-big-label').textContent=credit?'Estimated store credit':'Estimated cash ('+mode+')';
+document.getElementById('wmb-count').textContent=count.toLocaleString('en-US');
+document.getElementById('wmb-hival').textContent=money(hi);
+var alt=document.getElementById('wmb-alt');
+if(!cash&&!quote){alt.textContent='Add how many cards you have to see your quote.';}
+else if(credit){alt.textContent='That\u2019s '+money(cred-cash)+' more than cash ('+money(cash)+').';}
+else{alt.textContent='Pick store credit and get '+money(cred)+' instead.';}
+document.getElementById('wmb-flag-min').classList.toggle('on',(count>0||hi>0)&&count<1000&&hi<10);
+document.getElementById('wmb-flag-quote').classList.toggle('on',quote);
+return {cash:cash,cred:cred,count:count,hi:hi,mode:mode};
+}
+form.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){var p=b.getAttribute('data-add').split(':');addLine(p[0],p[1],true);});});
+form.querySelectorAll('input[name="wmb-pay"]').forEach(function(r){r.addEventListener('change',calc);});
+form.addEventListener('submit',function(e){
+var err=document.getElementById('wmb-err'), em=document.getElementById('wmb-email'), t=calc();
+var filled=lines().filter(function(x){return x.q>0;});
+if(!filled.length){e.preventDefault();err.textContent='Add at least one line with how many cards you have.';var q=list.querySelector('.wmb-q');if(q)q.focus();return;}
+if(!em.value||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){e.preventDefault();err.textContent='Please add a valid email so we can send your quote.';em.focus();return;}
+err.textContent='';
+var rows=filled.map(function(x){var unit=x.it.u==='money'?money(x.q)+' market value':(x.q.toLocaleString('en-US')+(x.it.u==='quote'?' items':' cards'));
+var est=x.it.u==='quote'?'quote by hand':(money(x.cash)+' cash / '+money(x.cred)+' credit');
+return TYPES[x.g].name+' - '+x.it.l+': '+unit+' ('+est+')';});
+document.getElementById('wmb-h-pay').value=t.mode;
+document.getElementById('wmb-h-cards').value=rows.join('\n');
+document.getElementById('wmb-h-est').value=money(t.cash)+' cash or '+money(t.cred)+' store credit ('+t.count.toLocaleString('en-US')+' cards counted)';
+document.getElementById('wmb-h-body').value='Bulk quote request\n'+rows.join('\n')+'\nEstimate: '+money(t.cash)+' cash / '+money(t.cred)+' store credit\nPaid by: '+t.mode;
+var b=document.getElementById('wmb-submit');b.disabled=true;b.textContent='Sending\u2026';
+});
+addLine('pk','bulk');
+if(/[?&]contact_posted=true/.test(location.search)){var q=document.getElementById('wmb-quote');q.classList.add('is-sent');var th=document.getElementById('wmb-thanks');setTimeout(function(){q.scrollIntoView();th.focus({preventScroll:true});},300);}
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',wmbInit);}else{wmbInit();}
 </script>
