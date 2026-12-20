@@ -78,7 +78,7 @@ td.s{color:var(--mute);font-size:12px;white-space:normal;text-align:left}
 .more{display:block;margin:22px auto 0;font:700 15px var(--sans);min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
 .grader{display:flex;flex-wrap:wrap;gap:0;margin:0 0 12px;border:1px solid var(--ink);border-radius:14px;overflow:hidden;width:max-content;max-width:100%;background:var(--slab)}
 .grader button{font:700 15px var(--sans);min-height:48px;padding:0 18px;border:0;border-right:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.grader button:last-child{border-right:0}.grader button[hidden]{display:none}
+.grader button:last-child{border-right:0}.grader button[hidden]{display:none}.game button[hidden]{display:none}
 .grader button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .grader small{font:500 12px var(--sans);opacity:.8;margin-left:6px}
 .note{margin:-4px 0 14px;font:600 14px var(--sans);max-width:80ch}
@@ -122,7 +122,7 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;font-si
 footer.site .fine{margin-top:22px;padding-top:16px;border-top:1px solid rgba(245,238,223,.2);font-size:12px;color:rgba(245,238,223,.65)}
 @media(max-width:900px){
 .brand{padding:6px 12px}.brand .logo img{width:48px;height:48px}.brand nav{gap:6px 12px;font-size:13px}.brand nav a.lnk{display:none}.brand nav a.cta{padding:6px 12px}
-header{padding:14px 12px 6px}.eyebrow{margin-bottom:8px;font-size:10px}.game{display:flex;margin:0 0 8px}.game button{flex:1 1 auto;min-height:38px;padding:4px 7px;white-space:nowrap;font-size:13px}
+header{padding:14px 12px 6px}.eyebrow{margin-bottom:8px;font-size:10px}.game{display:flex;margin:0 0 8px;overflow-x:auto;scrollbar-width:none;max-width:100%}.game button{flex:0 0 auto;min-height:38px;padding:4px 12px;white-space:nowrap;font-size:13px}
 h1{font-size:28px;margin:0 0 4px;line-height:1.02;max-width:none}.sub{display:none}.subm{display:block;margin:0;font:600 13px var(--sans);color:var(--mute)}
 .tools{position:sticky;top:0;z-index:20;padding:8px 12px 8px;box-shadow:0 3px 0 rgba(41,46,40,.12)}
 .bar{margin:0}.bar input{height:42px;flex:1 1 auto;padding:0 14px}
@@ -161,7 +161,7 @@ h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px sol
 <nav aria-label="Wacky McLovin"><a class="lnk" href="https://www.wackymclovin.com/pages/about-us?utm_source=grading-picks&amp;utm_medium=referral&amp;utm_campaign=picks-site">About</a><a class="lnk" href="https://www.wackymclovin.com/collections/all?utm_source=grading-picks&amp;utm_medium=referral&amp;utm_campaign=picks-site">Shop all</a><a class="cta" href="https://www.wackymclovin.com/collections/tcg-shop?utm_source=grading-picks&amp;utm_medium=referral&amp;utm_campaign=picks-site">TCG Shop</a></nav></div>
 <header>
 <p class="eyebrow"><span>✺</span>Card grading picks · updated weekly</p>
-<div class="game" role="group" aria-label="Card game"><button data-game="pk" aria-pressed="true">Pokémon</button><button data-game="op" aria-pressed="false">One Piece</button><button data-game="opjp" aria-pressed="false">One Piece JP</button><button data-game="fb" aria-pressed="false">Football</button></div>
+<div class="game" role="group" aria-label="Card game"><button data-game="pk" aria-pressed="true">Pokémon</button><button data-game="pkjp" aria-pressed="false">Pokémon JP</button><button data-game="pkcn" aria-pressed="false" hidden>Pokémon CN</button><button data-game="op" aria-pressed="false">One Piece</button><button data-game="opjp" aria-pressed="false">One Piece JP</button><button data-game="fb" aria-pressed="false">Football</button><button data-game="bb" aria-pressed="false">Baseball</button></div>
 <h1 id="h1">Pokémon cards <em>worth grading</em> this week</h1>
 <p class="sub" id="sub">Loading the latest prices…</p>
 <p class="subm" id="subm"></p>
@@ -219,7 +219,9 @@ h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px sol
 <details class="how"><summary>How the numbers work</summary>
 <p><b>Price</b> is the median of the last 3 sales of that exact card and grade from the past 30 days, from PriceCharting's sold listings (Fanatics, eBay and TCGplayer). With fewer than 3 sales in that window, the card still gets a price: an <b>estimate</b> (shown as ≈, in amber) from the median of its latest graded sales of any date, with the sale count. Estimates never count as a pick; cards whose estimate clears the bar are listed under the “Estimate pays” chip. A card with no graded sales at all on PriceCharting shows “no sales”. Stamped, prerelease, promo, Asia, Prize Pack, tin and non-English sales are dropped by listing title. BGS 9.5 comes from PriceCharting's Grade 9.5 sales, keeping only listings that say BGS or Beckett.</p>
 <p><b>One Piece</b> uses the same rules. It covers English cards only: the main sets (OP01 to OP18), Extra Boosters, Premium Boosters, starter decks, Ultra Decks and other English products. Tournament, Top 8 and Top 64, Judge, Box Topper, Gift Collection, Treasure Cup, Pre-release, promo and Japanese cards and sales are left out. Alternate Art, Manga, Parallel, SP and reprint (PRB) versions each have their own prices. Every English card is listed at any price. Pop counts come from CGC's own population report; PSA does not publish One Piece counts anywhere public, and Beckett counts are left off. When the 3 sales behind a price differ by more than 4×, the price shows as “mixed sales” instead, because some of those sales are probably a different version of the card. <b>One Piece JP</b> covers Japanese cards from the same main sets, Extra Boosters, Premium Boosters, starter decks and Ultra Decks, with the same rules. It keeps only sales of Japanese copies, dropping listings that say English, Chinese or Korean, and it shows no pop counts yet.</p>
-<p><b>Football</b> uses the same price rules, with prices from SportsCardsPro (PriceCharting's sports card site). It covers 17 sets from 2024 to 2026: Panini Prizm, Donruss Optic, Select, Mosaic, Donruss and Score for 2024 and 2025, Topps Chrome for 2024 to 2026, and 2026 Topps and Donruss. Each parallel (Silver, Red, Blue and so on) is its own card with its own sales. Only cards that sell raw for $50 or less and whose PSA 10 guide price is at least twice the PSA Value cost were checked, and autographs, patches, relics and 1-of-1s are left out. Football adds <b>SGC</b>: Standard $50 (40+ business days, cards up to $1,500), Standard $85 (up to $3,500) and Expedited $150 (2–3 days), plus about $3 shipping. CGC is not shown for football yet. Rarity is Base or Parallel, and Version is the parallel name. Pop counts are not shown for football yet.</p>
+<p><b>Football</b> uses the same price rules, with prices from SportsCardsPro (PriceCharting's sports card site). It covers 17 sets from 2024 to 2026: Panini Prizm, Donruss Optic, Select, Mosaic, Donruss and Score for 2024 and 2025, Topps Chrome for 2024 to 2026, and 2026 Topps and Donruss. Each parallel (Silver, Red, Blue and so on) is its own card with its own sales. Only cards that sell raw for $50 or less and whose PSA 10 guide price is at least twice the PSA Value cost were checked, and autographs, patches, relics and 1-of-1s are left out. Football adds <b>SGC</b>: Standard $50 (40+ business days, cards up to $1,500), Standard $85 (up to $3,500) and Expedited $150 (2–3 days), plus about $3 shipping. <b>CGC</b> is shown through Fanatics Collect only ($11 a card, any card, about 15–20 business days); CGC's own direct tiers for sports cards haven't been checked, so they're greyed out. Rarity is Base or Parallel, and Version is the parallel name. Pop counts are not shown for football yet.</p>
+<p><b>Baseball</b> works the same way as football, with prices from SportsCardsPro. It covers 26 sets from 2024 to 2026: Topps Series 1, Series 2 and Update, Topps Chrome and Chrome Update, Bowman, Bowman Chrome and Bowman Chrome Prospects for each year, Bowman Draft Chrome for 2024 and 2025, and 2025 Panini Prizm. Only cards that sell raw for $50 or less and whose PSA 10 guide price is at least twice the Fanatics CGC cost were checked; autographs, patches, relics and 1-of-1s are left out. CGC (via Fanatics), PSA, SGC, BGS and TAG are all shown. Pop counts are not shown for baseball yet.</p>
+<p><b>Pokémon JP</b> covers Japanese Pokémon sets from PriceCharting, from the 1990s sets through the newest Mega era (promos, Carddass, vending and other non-booster products left out). Only cards that sell raw for $50 or less and whose PSA 10 guide price is at least twice the Fanatics CGC cost were checked. Sales are kept only for Japanese copies, dropping listings that say English, Chinese or Korean, plus stamped, promo and lot listings. Rarity and pop counts aren't added for Japanese cards yet.</p>
 <p><b>Rarity</b> for Pokémon comes from the pokemontcg.io card database; for One Piece it comes from the official Bandai card list, matched by card code. <b>Version</b> (reverse holo, 1st Edition, alternate art, manga, SP and so on) comes from the sold-listing name. Pick “Group by rarity” in the sort menu to split the list into rarity sections. Cards from products those sources don't list show “Not listed yet”.</p>
 <p><b>💎 Gems</b> are cards that sell raw for under $20 and whose PSA 10 sells for at least 5× the all-in cost (both adjustable), using the cheapest open PSA tier (no membership) whose value cap covers the PSA 10 price. Gems use <b>real sales only</b>: every card needs 3 or more PSA 10 sales in the last 90 days that we re-check one by one on PriceCharting's sold listings. A sale counts only if its title matches the exact card number and version (a 1st Edition, reverse holo, alt art, manga or chase card never stands in for another), with no lots, proxies, stamps or event cards, and the latest 3 must be within 3× of each other. Each gem lists those 3 sales with links to the listings. Estimates never make a card a gem.</p>
 <p><b>Cost</b> is the grading fee plus shipping plus the raw card's value. Pick a <b>service tier</b> under the grader buttons; each card also has a list of every tier for that grader, with the multiple it pays if it grades clean, and names the fastest open tier that still pays your target. A tier only counts if the graded price is under that tier's value cap. A card <b>qualifies</b> when its price is at least the target multiple of cost: 2× by default, and the slider at the top changes it for every card (0× to 10×). Selling is via Fanatics Weekly Auction, which has no seller fee and takes PSA, BGS and CGC slabs.</p>
@@ -248,10 +250,10 @@ let D=null,cards=[],shown=60;
 const st={game:'pk',g:'cgc',f:'two',q:'',set:'',sort:'set',raw:'',ry:'',vr:'',gm:5,gr:20,k:2,t:{cgc:'fan',psa:'value',sgc:'std',bgs:'express',tag:'value'}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('gp-state')||'{}'))}catch(e){}
 if(!['cgc','psa','sgc','bgs','tag'].includes(st.g))st.g='cgc';
-if(!['pk','op','opjp','fb'].includes(st.game))st.game='pk';
+if(!['pk','pkjp','pkcn','op','opjp','fb','bb'].includes(st.game))st.game='pk';
 // Each game remembers its own grader. One Piece opens on PSA: CGC One Piece slabs rarely sell, so CGC has few or no picks.
 if(!st.gg||typeof st.gg!=='object')st.gg={pk:st.game==='pk'?st.g:'cgc',op:'psa'};
-st.g=st.gg[st.game]||(st.game!=='pk'?'psa':'cgc');
+st.g=st.gg[st.game]||(/^pk/.test(st.game)?'cgc':'psa');
 // Dec 15 migration: PSA Bulk is members-only, so saved choices fall back to PSA Value; One Piece opens on PSA.
 if((st.v||0)<2){if(st.t&&st.t.psa==='bulk')st.t.psa='value';st.gg.op='psa';if(st.game==='op')st.g='psa';st.v=2}
 if(!(st.k>=0&&st.k<=10))st.k=2;
@@ -285,9 +287,12 @@ const TIERS={
   {id:'pri',name:'BGS Priority',fee:124.95,ship:3,max:5000,days:'5',open:false,info:'Sold out.'}]};
 if(!st.t||typeof st.t!=='object')st.t={};
 for(const g in TIERS){const def={cgc:'fan',psa:'value',sgc:'std',bgs:'express',tag:'value'}[g];if(!TIERS[g].some(t=>t.id===st.t[g]&&t.open))st.t[g]=def}
-const tier=g=>TIERS[g].find(t=>t.id===st.t[g]);
-// Graders shown per game: SGC only for football; CGC is hidden for football until its sports tiers are checked.
-const GL=()=>D&&D.game==='fb'?['psa','sgc','bgs','tag']:['cgc','psa','bgs','tag'];
+const SPORT=()=>!!D&&(D.game==='fb'||D.game==='bb');
+// Sports: only Fanatics CGC ($11, any card) is offered for CGC; CGC's direct sports-card tiers haven't been checked.
+const topen=(g,t)=>t.open&&!(g==='cgc'&&SPORT()&&t.id!=='fan');
+const tier=g=>{const t=TIERS[g].find(t=>t.id===st.t[g]);return topen(g,t)?t:TIERS[g].find(x=>topen(g,x))};
+// Graders shown per game: SGC only for sports cards.
+const GL=()=>SPORT()?['cgc','psa','sgc','bgs','tag']:['cgc','psa','bgs','tag'];
 // PSA stopped grading English (all non-Japanese) Mega Hyper Rare gold cards on Nov 25, 2026: gold foil can fade. Submitted copies come back ungraded.
 const PSA_NO={'pokemon-mega-evolution/mega-gardevoir-ex-187':1,'pokemon-mega-evolution/mega-lucario-ex-188':1,'pokemon-phantasmal-flames/mega-charizard-x-ex-130':1,'pokemon-ascended-heroes/mega-charizard-y-ex-294':1,'pokemon-ascended-heroes/mega-dragonite-ex-295':1,'pokemon-perfect-order/mega-zygarde-ex-124':1,'pokemon-chaos-rising/mega-greninja-ex-122':1,'pokemon-pitch-black/mega-darkrai-ex-120':1,'pokemon-delta-reign/mega-rayquaza-ex-141':1};
 const PSA_NO_WHY='PSA stopped grading English Mega Hyper Rare gold cards on Nov 25, 2026 because the gold foil can fade. PSA sends them back ungraded.';
@@ -386,17 +391,18 @@ function tierMap(c){
   const g=st.g,G={cgc:[['c10','CGC 10'],['pr','Pristine']],psa:[['p10','PSA 10']],bgs:[['b95','9.5'],['bgs','BGS 10']],tag:[['tag','TAG 10']],sgc:[['sgc','SGC 10']]}[g];
   if(g==='psa'&&PSA_NO[c.id])return {html:`<p class="also" style="padding:0 12px"><b>PSA won't grade this card.</b> ${PSA_NO_WHY} Already-graded PSA slabs keep their grade.</p>`,n:0,fast:null};
   const pays=(t,k)=>{const v=me(c[k]);return v!=null&&fit(t,v)&&v/(t.fee+t.ship+(c.raw||0))>=st.k};
-  const rows=TIERS[g].map(t=>{
+  const rows=TIERS[g].map(t=>{const op=topen(g,t);
     const cost=t.fee+t.ship+(c.raw||0);
     const cells=G.map(([k])=>{const v=me(c[k]);if(v==null)return '<td class="no">—</td>';const ok=pays(t,k);
       return `<td class="${ok?'ok':'no'}">${m(c[k])==null?'≈':''}${(v/cost).toFixed(1)}×${ok?' ✓':(fit(t,v)?'':' over cap')}</td>`}).join('');
-    return `<tr class="${t.open?'':'off'}${t.id===st.t[g]?' cur':''}"><td>${esc(t.name.replace('Fanatics Collect CGC','Fanatics CGC'))}${t.open?'':' (sold out)'}</td><td>${esc(t.days.replace('about ','~'))}</td><td>${usd(cost)}</td>${cells}</tr>`});
-  const ok=TIERS[g].filter(t=>t.open&&G.some(([k])=>pays(t,k))).sort((a,b)=>tdays(a)-tdays(b));
+    return `<tr class="${op?'':'off'}${t.id===tier(g).id?' cur':''}"><td>${esc(t.name.replace('Fanatics Collect CGC','Fanatics CGC'))}${op?'':t.open?' (sports not checked)':' (sold out)'}</td><td>${esc(t.days.replace('about ','~'))}</td><td>${usd(cost)}</td>${cells}</tr>`});
+  const ok=TIERS[g].filter(t=>topen(g,t)&&G.some(([k])=>pays(t,k))).sort((a,b)=>tdays(a)-tdays(b));
   return {html:`<details class="more-g"><summary>Every ${g.toUpperCase()} tier for this card, if it grades clean</summary><table class="tiers"><thead><tr><th>Tier</th><th>Bus. days</th><th>All-in</th>${G.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></details>`,
     n:ok.length,fast:ok[0]||null};
 }
 function popLine(c){
-  if(D.game==='fb')return `<p class="popl">Pop: <span title="PSA's report needs a sign-in and Beckett blocks automated reading; SGC and TAG football counts aren't added yet">not shown for football yet</span></p>`;
+  if(SPORT())return `<p class="popl">Pop: <span title="PSA's report needs a sign-in and Beckett blocks automated reading; CGC, SGC and TAG sports counts aren't added yet">not shown for ${D.game==='bb'?'baseball':'football'} yet</span></p>`;
+  if(D.lang)return `<p class="popl">Pop: <span title="CGC, TAG and PSA list ${D.lang==='jp'?'Japanese':'Chinese'} cards separately; they aren't matched yet">not added for ${D.lang==='jp'?'Japanese':'Chinese'} cards yet</span></p>`;
   const f=v=>(+v||0).toLocaleString(), op=D.game==='op';
   const cg=c.pop?`CGC <b>${f(c.pop.t)}</b> <small>(Pristine ${f(c.pop.pr)} · 10 ${f(c.pop.gm)})</small>`:'CGC <span title="Not on CGC&#39;s report for this exact version">—</span>';
   const tg=c.tp?(c.tp.t?`TAG <b>${f(c.tp.t)}</b> <small>(10P ${f(c.tp.p10)} · 10 ${f(c.tp.g10)})</small>`:'TAG <b>0</b>'):'TAG <span title="Not on TAG&#39;s report for this exact version">—</span>';
@@ -414,14 +420,14 @@ const OP_RY={L:'Leader',C:'Common',UC:'Uncommon',R:'Rare',SR:'Super Rare',SEC:'S
 const RY_ORDER={pk:['Common','Uncommon','Rare','Holo Rare','Double Rare (ex, V, GX, EX)','Ultra Rare (full art)','Illustration Rare','Special Illustration Rare','Hyper / gold / secret','Mega Hyper Rare','Shiny','Trainer / Galarian Gallery','Promo','Other rarity','Not listed yet'],fb:['Base','Parallel'],op:['Leader','Common','Uncommon','Rare','Super Rare','Secret Rare','SP Card','Treasure Rare','Promo','DON!!','Other / sealed','Not listed yet']};
 let RAROP=null;
 function rarity(c){
-  if(D.game==='fb')return /\[/.test(c.name)?'Parallel':'Base';
+  if(SPORT())return /\[/.test(c.name)?'Parallel':'Base';
   if(D.game==='op'){if(/\bdon!!/i.test(c.name))return 'DON!!';const o=String(c.name).match(/\b((?:OP|EB|ST|PRB|P)\d*-\d{3})\b/);if(!o)return 'Other / sealed';const r=RAROP&&RAROP[o[1]];return r?(OP_RY[r]||'Other / sealed'):'Not listed yet'}
   if(!c.ry)return /promo/i.test(c.set)?'Promo':'Not listed yet';
   for(const [b,re] of PK_RY)if(re.test(c.ry))return b;return 'Other rarity';
 }
 function version(c){
   const b=(String(c.name).match(/\[([^\]]+)\]/g)||[]).join(' ').toLowerCase();
-  if(D.game==='fb'){const v=(String(c.name).match(/\[([^\]]+)\]/)||[])[1];if(!v)return 'Base';const w=v.replace(/\s*(prizm|refractor|parallel|variation)s?$/i,'').trim();return w.length>28?w.slice(0,28)+'…':w||'Base';}
+  if(SPORT()){const v=(String(c.name).match(/\[([^\]]+)\]/)||[])[1];if(!v)return 'Base';const w=v.replace(/\s*(prizm|refractor|parallel|variation)s?$/i,'').trim();return w.length>28?w.slice(0,28)+'…':w||'Base';}
   if(D.game==='op'){
     if(/finalist|participant|winner|regional|online|bandai fest|championship|judge|top \d/.test(b))return 'Tournament / event';
     if(/manga/.test(b))return 'Manga';if(/super alternate|gold/.test(b))return 'Super alt / gold';if(/\bsp\b/.test(b))return 'SP';
@@ -434,7 +440,7 @@ function version(c){
 function fillRV(){
   const cnt=f=>{const m={};cards.forEach(c=>{m[c[f]]=(m[c[f]]||0)+1});return m};
   const rc=cnt('_r'),vc=cnt('_v');
-  $('#ry').innerHTML='<option value="">All rarities</option>'+RY_ORDER[D.game==='op'?'op':D.game==='fb'?'fb':'pk'].filter(r=>rc[r]).map(r=>`<option value="${esc(r)}">${esc(r)} (${rc[r].toLocaleString()})</option>`).join('');
+  $('#ry').innerHTML='<option value="">All rarities</option>'+RY_ORDER[D.game==='op'?'op':SPORT()?'fb':'pk'].filter(r=>rc[r]).map(r=>`<option value="${esc(r)}">${esc(r)} (${rc[r].toLocaleString()})</option>`).join('');
   $('#vr').innerHTML='<option value="">All versions</option>'+Object.entries(vc).sort((a,b)=>a[0]==='Regular'?-1:b[0]==='Regular'?1:b[1]-a[1]).map(([v,n])=>`<option value="${esc(v)}">${esc(v)} (${n.toLocaleString()})</option>`).join('');
   if(st.ry&&!rc[st.ry])st.ry='';if(st.vr&&!vc[st.vr])st.vr='';$('#ry').value=st.ry;$('#vr').value=st.vr;
 }
@@ -445,16 +451,17 @@ function gemSales(c){const k=c._k.psa,d=s=>{const [y,m,da]=s.split('-');return (
 const AFF={epn:'',tcgp:''};
 const IMG=(h,s)=>`https://storage.googleapis.com/images.pricecharting.com/${encodeURIComponent(h)}/${s}.jpg`;
 let TCG=null;
-function buyQ(c){return (String(c.name)+' '+String(c.set||'').replace(/^pokemon\s+/i,'').replace(/^one piece\s+/i,'')+(D.game==='op'?(D.jp?' japanese one piece':' one piece'):D.game==='fb'?'':' pokemon')).replace(/\[[^\]]*\]/g,' ').replace(/#/g,' ').replace(/\s+/g,' ').trim()}
+function buyQ(c){return (String(c.name)+' '+String(c.set||'').replace(/^pokemon\s+/i,'').replace(/^one piece\s+/i,'')+(D.game==='op'?(D.jp?' japanese one piece':' one piece'):SPORT()?'':D.lang==='jp'?' japanese pokemon':D.lang==='cn'?' chinese pokemon':' pokemon')).replace(/\[[^\]]*\]/g,' ').replace(/#/g,' ').replace(/\s+/g,' ').trim()}
 function buyLinks(c){
   const q=buyQ(c),qe=encodeURIComponent(q+' -psa -cgc -bgs -tag -graded -slab');
   let eb=`https://www.ebay.com/sch/i.html?_nkw=${qe}&LH_BIN=1&_sop=15`;
   if(AFF.epn)eb+=`&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=${encodeURIComponent(AFF.epn)}&customid=picks&toolid=10001&mkevt=1`;
   const t=TCG&&TCG[c.id];
-  let tp=t?`https://www.tcgplayer.com/product/${t}`:`https://www.tcgplayer.com/search/${D.game==='op'?'one-piece-card-game':'pokemon'}/product?productLineName=${D.game==='op'?'one-piece-card-game':'pokemon'}&q=${encodeURIComponent(String(c.name).replace(/\[[^\]]*\]/g,' ').replace(/#.*$/,'').replace(/\b[A-Z]{2,3}\d{2}-\d{3}\b/,'').trim()+(c.code?' '+c.code.toUpperCase():''))}&view=grid`;
+  const PL=D.game==='op'?'one-piece-card-game':D.lang==='jp'?'pokemon-japan':'pokemon';
+  let tp=t&&!D.lang?`https://www.tcgplayer.com/product/${t}`:`https://www.tcgplayer.com/search/${PL}/product?productLineName=${PL}&q=${encodeURIComponent(String(c.name).replace(/\[[^\]]*\]/g,' ').replace(/#.*$/,'').replace(/\b[A-Z]{2,3}\d{2}-\d{3}\b/,'').trim()+(c.code?' '+c.code.toUpperCase():''))}&view=grid`;
   if(AFF.tcgp)tp=AFF.tcgp+encodeURIComponent(tp);
   const rel=AFF.epn||AFF.tcgp?'noopener sponsored':'noopener';
-  return `<div class="buy"><span>Find raw copies:</span><a href="${esc(eb)}" target="_blank" rel="${rel}">eBay ↗</a>${D.game==='fb'?'':`<a href="${esc(tp)}" target="_blank" rel="${rel}">TCGplayer ↗</a>`}${AFF.epn||AFF.tcgp?'<small>Affiliate links</small>':''}</div>`;
+  return `<div class="buy"><span>Find raw copies:</span><a href="${esc(eb)}" target="_blank" rel="${rel}">eBay ↗</a>${SPORT()||D.lang==='cn'?'':`<a href="${esc(tp)}" target="_blank" rel="${rel}">TCGplayer ↗</a>`}${AFF.epn||AFF.tcgp?'<small>Affiliate links</small>':''}</div>`;
 }
 function slab(c){
   const K=c._k,k=K[st.g];
@@ -467,14 +474,14 @@ function slab(c){
     extra=`<dt>Odds P10 / 10 / less</dt><dd>${o}</dd><dt>Expected value</dt><dd>${k.ev!=null?usd(k.ev)+' ('+k.evx.toFixed(1)+'×)':'—'}</dd>`;
   }else if(st.g==='bgs'&&k.blx){extra=`<dt>Black Label</dt><dd>${k.blx.toFixed(1)}× if it hits</dd>`}
   const isNew=k.isNew;
-  const mainG={cgc:k.safe?c.c10:c.pr,psa:c.p10,bgs:k.safe?c.b95:c.bgs,tag:c.tag}[st.g];
+  const mainG={cgc:k.safe?c.c10:c.pr,psa:c.p10,bgs:k.safe?c.b95:c.bgs,tag:c.tag,sgc:c.sgc}[st.g];
   const sp=mainG&&mainG.m!=null&&mainG.s&&mainG.s.length>=3?Math.max(...mainG.s.map(z=>z[1]))/Math.min(...mainG.s.map(z=>z[1])):1;
   const gap=st.g==='psa'&&c.p10&&c.p10.m!=null&&c.c10&&c.c10.m!=null&&c.p10.m>5*c.c10.m;
   const chk=sp>=3||gap?`<span class="tag" title="${gap?'PSA 10 sells for over 5× the CGC 10 price':'The last 3 sales are far apart'}">Check the sales</span>`:'';
   const tags=[c._k.psa.gem?`<span class="tag gem">💎 Gem: PSA 10 ${c._k.psa.gx.toFixed(1)}× at ${esc(c._k.psa.gt.name)}</span>`:'',`<span class="tag ry" title="${esc(c.ry||'')}">${esc(c._r)}</span>`,c._v!=='Regular'&&!c.rev?`<span class="tag">${esc(c._v)}</span>`:'',isNew?'<span class="tag new">New</span>':'',chk,c.rev?'<span class="tag">Reverse holo</span>':'',st.g==='cgc'&&k.est?'<span class="tag">EV est.</span>':'',PSA_NO[c.id]?'<span class="tag" title="'+PSA_NO_WHY+'">PSA won\'t grade</span>':'',st.g==='cgc'&&k.odds?`<span class="tag">${k.odds.t.toLocaleString()} CGC graded</span>`:''].join('');
   const oth=GL().filter(g=>g!==st.g&&GL().includes(g)).map(g=>{const o=K[g];return `${g.toUpperCase()} <b>${o.x?o.x.toFixed(1)+'×':'—'}</b>${o.q?' ✓':''}`}).join(' · ');
   const TM=tierMap(c);
-  const cur=ROWS[st.g],rest=Object.keys(GRADES).filter(g=>!cur.includes(g)&&(D.game==='fb'?g!=='pr'&&g!=='c10':g!=='sgc'));
+  const cur=ROWS[st.g],rest=Object.keys(GRADES).filter(g=>!cur.includes(g)&&(SPORT()||g!=='sgc'));
   return `<article class="slab"><div class="lab ${cls}"><span>${lab}</span><span class="x">${x}</span></div>
   <div class="top">${img}<div><p class="nm">${esc(c.name.replace(/\s*#.*$/,''))} ${c.code?'':`<span style="white-space:nowrap">#${esc(num(c.name))}</span>`}</p>
   <p class="st">${esc(c.set)}</p>
@@ -485,7 +492,7 @@ function slab(c){
   <details class="more-g"><summary>Other grades: ${rest.map(g=>GRADES[g]).join(' · ')}</summary><table><tbody>${rest.map(g=>row(g,c,false)).join('')}</tbody></table></details>
   ${TM.html}
   ${buyLinks(c)}
-  <div class="foot"><span>Prices as of ${esc((s=>{const [y,mo,da]=String(s).split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+(+da)})(c.u||D.updated))}</span>${D.game==='fb'?`<a href="https://www.sportscardspro.com${esc(c.href)}" target="_blank" rel="noopener">SportsCardsPro ↗</a>`:`<a href="https://www.pricecharting.com${esc(c.href)}" target="_blank" rel="noopener">PriceCharting ↗</a>`}</div></article>`;
+  <div class="foot"><span>Prices as of ${esc((s=>{const [y,mo,da]=String(s).split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+(+da)})(c.u||D.updated))}</span>${SPORT()?`<a href="https://www.sportscardspro.com${esc(c.href)}" target="_blank" rel="noopener">SportsCardsPro ↗</a>`:`<a href="https://www.pricecharting.com${esc(c.href)}" target="_blank" rel="noopener">PriceCharting ↗</a>`}</div></article>`;
 }
 function pass(c){
   const k=c._k[st.g];
@@ -498,10 +505,10 @@ function header(){
   const costLine=`Cost per card is ${money(T.fee)} ${T.name} + about ${money(T.ship)} shipping + the raw card`;
   const nice=s=>{const [y,mo,da]=String(s).split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+(+da)+', '+y};
   const older=[...new Set(cards.filter(c=>c.u&&c.u!==D.updated).map(c=>c.u))].sort().reverse();
-  $('#sub').innerHTML=D.game==='fb'?`Prices updated <b>${esc(nice(D.updated))}</b> for ${D.sets.length} football sets from 2024 to 2026 (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))}). ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards checked: the ones that sell raw for $50 or less and whose PSA 10 guide price is at least twice the PSA Value cost. Autographs, patches, relics and 1-of-1s are left out.`:D.game==='op'?`Prices updated <b>${esc(nice(D.updated))}</b> for ${D.sets.length} ${D.jp?'Japanese':'English'} One Piece sets (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))}). ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned. Every ${D.jp?'Japanese':'English'} card is listed, at any price. Refreshes every Monday.`:`Prices updated <b>${esc(nice(D.updated))}</b> ${D.recent>=100?'for all '+D.recent+' sets':'for the '+(D.recent||24)+' newest sets'} (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))})${older.length?`; older sets still show ${esc(older.map(nice).join(', '))} prices, dated on each card`:''}. ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned across ${D.sets.length} English sets. Refreshes every Monday.`;
+  $('#sub').innerHTML=D.game==='bb'?`Prices updated <b>${esc(nice(D.updated))}</b> for ${D.sets.length} baseball sets from 2024 to 2026 (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))}). ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards checked: the ones that sell raw for $50 or less and whose PSA 10 guide price is at least twice the Fanatics CGC cost. Autographs, patches, relics and 1-of-1s are left out.`:D.game==='fb'?`Prices updated <b>${esc(nice(D.updated))}</b> for ${D.sets.length} football sets from 2024 to 2026 (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))}). ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards checked: the ones that sell raw for $50 or less and whose PSA 10 guide price is at least twice the PSA Value cost. Autographs, patches, relics and 1-of-1s are left out.`:D.lang?`Prices updated <b>${esc(nice(D.updated))}</b> for ${D.sets.length} ${D.lang==='jp'?'Japanese':'Simplified Chinese'} Pokémon sets (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))}). ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards checked: the ones that sell raw for $50 or less and whose PSA 10 guide price is at least twice the Fanatics CGC cost. Only sales of ${D.lang==='jp'?'Japanese':'Chinese'} copies count.`:D.game==='op'?`Prices updated <b>${esc(nice(D.updated))}</b> for ${D.sets.length} ${D.jp?'Japanese':'English'} One Piece sets (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))}). ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned. Every ${D.jp?'Japanese':'English'} card is listed, at any price. Refreshes every Monday.`:`Prices updated <b>${esc(nice(D.updated))}</b> ${D.recent>=100?'for all '+D.recent+' sets':'for the '+(D.recent||24)+' newest sets'} (sales from ${esc(nice(D.window[0]))} to ${esc(nice(D.window[1]))})${older.length?`; older sets still show ${esc(older.map(nice).join(', '))} prices, dated on each card`:''}. ${esc(costLine)}; a pick has to sell for ${fk()} that. ${esc(D.scanned.toLocaleString())} cards scanned across ${D.sets.length} English sets. Refreshes every Monday.`;
   $('#subm').textContent=`Updated ${nice(D.updated)} · ${T.name.replace('Fanatics Collect CGC','CGC via Fanatics')} ${money(T.fee)} · sell for ${fk()} cost`;
   $('#ctlbtn').innerHTML=`Filters${[st.set,st.ry,st.vr,st.raw,st.q].filter(Boolean).length?' ('+[st.set,st.ry,st.vr,st.raw,st.q].filter(Boolean).length+')':''} ▾<small>${st.g.toUpperCase()} · ${fk()}</small>`;$('#ctlbtn').setAttribute('aria-label','Filters and settings: '+st.g.toUpperCase()+', '+fk()+' target');
-  $('#tier').innerHTML=TIERS[st.g].map(t=>`<option value="${t.id}"${t.open?'':' disabled'}${t.id===T.id?' selected':''}>${esc(t.name.replace('Fanatics Collect CGC','Fanatics CGC'))} · ${money(t.fee)} · ${esc(t.days.replace('about ','~'))} days${t.max?' · up to $'+t.max.toLocaleString():''}${t.open?'':' (sold out)'}</option>`).join('');
+  $('#tier').innerHTML=TIERS[st.g].map(t=>{const op=topen(st.g,t);return `<option value="${t.id}"${op?'':' disabled'}${t.id===T.id?' selected':''}>${esc(t.name.replace('Fanatics Collect CGC','Fanatics CGC'))} · ${money(t.fee)} · ${esc(t.days.replace('about ','~'))} days${t.max?' · up to $'+t.max.toLocaleString():''}${op?'':t.open?' (not checked for sports cards)':' (sold out)'}</option>`}).join('');
   $('#tierinfo').textContent=(T.info+(T.max?` A card that sells for more than $${T.max.toLocaleString()} graded has to go in a higher tier.`:'')).trim();
   document.querySelectorAll('.grader button').forEach(b=>{const t=tier(b.dataset.g);b.querySelector('small').textContent=`${money(t.fee)} ${t.name.replace('Fanatics Collect CGC','via Fanatics').replace(/^(PSA|BGS|CGC|SGC) /,'')} · ${t.days.replace('about ','~')} days`});
   $('#note').textContent={sgc:`SGC verdicts assume the card comes back an SGC 10. This tier takes ${T.days} business days.`,tag:`TAG verdicts assume the card comes back a TAG 10. This tier takes about ${T.days} business days.`,cgc:'Open each card\'s tier list to see which CGC tiers pay at a CGC 10 or Pristine 10.',psa:`This tier takes ${T.days} business days, so the price you get may differ from these recent sales. PSA verdicts assume the card comes back a 10.`,bgs:'Only Express is open at Beckett right now; the other tiers show as sold out. BGS verdicts assume the grade shown.'}[st.g];
@@ -511,20 +518,21 @@ function header(){
     sgc:[`${n(c=>K(c).safe)} pay ${fk()} at SGC 10`,`${n(c=>K(c).thin)} estimate pays ${fk()}`,`${n(c=>c.sgc&&c.sgc.n>0)} with SGC 10 sales in 30 days`],
     tag:[`${n(c=>K(c).safe)} pay ${fk()} at TAG 10`,`${n(c=>K(c).thin)} estimate pays ${fk()}`,`${n(c=>c.tag&&c.tag.n>0)} with TAG 10 sales in 30 days`],
     bgs:[`${n(c=>K(c).safe)} safe at BGS 9.5`,`${n(c=>K(c).pris)} only if BGS 10`,`${n(c=>K(c).bl)} Black Label lottery`,`${n(c=>K(c).thin)} estimate pays ${fk()}`]}[st.g];
-  $('#stats').innerHTML=S.filter(x=>D.game!=='fb'||!/won't grade/.test(x)).map(s=>`<span>${esc(s)}</span>`).join('');
-  if(!CHIPS[st.g].some(([f])=>f===st.f)||(D.game==='fb'&&['gem','no','new'].includes(st.f)))st.f='two';
-  $('#chips').innerHTML=CHIPS[st.g].filter(([f])=>D.game!=='fb'||!['gem','no','new'].includes(f)).map(([f,l])=>`<button data-f="${f}" aria-pressed="${f===st.f}">${esc(l.replace('K',fk()))}</button>`).join('');
+  $('#stats').innerHTML=S.filter(x=>(!SPORT()&&!D.lang)||!/won't grade|new this week/.test(x)).map(s=>`<span>${esc(s)}</span>`).join('');
+  const NOCH=SPORT()||D.lang?['gem','no','new']:[];
+  if(!CHIPS[st.g].some(([f])=>f===st.f)||NOCH.includes(st.f))st.f='two';
+  $('#chips').innerHTML=CHIPS[st.g].filter(([f])=>!NOCH.includes(f)).map(([f,l])=>`<button data-f="${f}" aria-pressed="${f===st.f}">${esc(l.replace('K',fk()))}</button>`).join('');
   $('#kv').textContent=fk();$('#k').value=st.k;document.querySelectorAll('[data-kp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kp===+st.k));
   document.querySelectorAll('.grader button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.g===st.g);b.hidden=!GL().includes(b.dataset.g)});
 }
 function emptyAlt(){
-  const alt=['cgc','psa','bgs','tag'].filter(g=>g!==st.g&&GL().includes(g)).map(g=>[g,cards.filter(c=>c._k[g]&&c._k[g].q).length]).filter(x=>x[1]);
+  const alt=['cgc','psa','sgc','bgs','tag'].filter(g=>g!==st.g&&GL().includes(g)).map(g=>[g,cards.filter(c=>c._k[g]&&c._k[g].q).length]).filter(x=>x[1]);
   return alt.length?'Confirmed picks at: '+alt.map(([g,n])=>`<button type="button" class="jump" data-jump="${g}">${g.toUpperCase()}: ${n}</button>`).join(' '):'';
 }
 function emptyMsg(){
-  const alt=['cgc','psa','bgs','tag'].filter(g=>g!==st.g&&GL().includes(g)).map(g=>[g,cards.filter(c=>c._k[g]&&c._k[g].q).length]).filter(x=>x[1]);
+  const alt=['cgc','psa','sgc','bgs','tag'].filter(g=>g!==st.g&&GL().includes(g)).map(g=>[g,cards.filter(c=>c._k[g]&&c._k[g].q).length]).filter(x=>x[1]);
   const btns=alt.map(([g,n])=>`<button type="button" class="jump" data-jump="${g}">${g.toUpperCase()}: ${n} pick${n===1?'':'s'}</button>`).join(' ');
-  return `<p class="empty">No ${D.game==='op'?'One Piece':D.game==='fb'?'football':'Pokémon'} cards pass at ${st.g.toUpperCase()} with these filters right now.${btns?` Other graders have picks: ${btns}`:''} You can also try the “Estimate pays” chip or “Everything scanned”.</p>`;
+  return `<p class="empty">No ${D.game==='op'?'One Piece':D.game==='fb'?'football':D.game==='bb'?'baseball':D.lang==='jp'?'Japanese Pokémon':D.lang==='cn'?'Chinese Pokémon':'Pokémon'} cards pass at ${st.g.toUpperCase()} with these filters right now.${btns?` Other graders have picks: ${btns}`:''} You can also try the “Estimate pays” chip or “Everything scanned”.</p>`;
 }
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(!z)return;let d=$('#lb');if(!d){d=document.createElement('dialog');d.id='lb';d.innerHTML='<button type="button" class="x" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure>';document.body.appendChild(d);d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('.x')||ev.target.tagName==='IMG')d.close()})}
   const im=d.querySelector('img');im.src=IMG(z.dataset.zoom,240);im.alt=z.dataset.cap;const big=new Image();big.onload=()=>{if(d.open&&im.alt===z.dataset.cap)im.src=big.src};big.src=IMG(z.dataset.zoom,1600);d.querySelector('figcaption').textContent=z.dataset.cap;d.showModal()});
@@ -555,7 +563,7 @@ function render(){
   let L=cards.filter(c=>rv(c)&&F.set(c)&&F.raw(c)&&pass(c)&&qm(c));
   const K=c=>c._k[st.g];
   const so={set:(a,b)=>D.sets.indexOf(a.set)-D.sets.indexOf(b.set)||numSort(a.name)-numSort(b.name)||a.name.localeCompare(b.name),x:(a,b)=>K(b).x-K(a).x,ev:(a,b)=>(b._k.cgc.evx??-1)-(a._k.cgc.evx??-1),raw:(a,b)=>(a.raw??99)-(b.raw??99)}[st.sort==='ry'?'set':st.sort];
-  const RO=RY_ORDER[D.game==='op'?'op':D.game==='fb'?'fb':'pk'],so2=st.f==='gem'?(a,b)=>b._k.psa.gx-a._k.psa.gx:so;
+  const RO=RY_ORDER[D.game==='op'?'op':SPORT()?'fb':'pk'],so2=st.f==='gem'?(a,b)=>b._k.psa.gx-a._k.psa.gx:so;
   const sof=st.sort==='ry'?(a,b)=>RO.indexOf(a._r)-RO.indexOf(b._r)||so2(a,b):so2;
   L.sort(sof);
   $('#count').textContent=`${L.length} card${L.length===1?'':'s'}`+(st.set?` in ${st.set}`:'')+(st.raw?`, raw $${st.raw} or less`:'')+(st.ry?`, ${st.ry}`:'')+(st.vr?`, ${st.vr}`:'')+(q?` matching “${st.q}”`:'');
@@ -602,16 +610,16 @@ $('#resetv').addEventListener('click',()=>{
   shown=60;if(typeof setOpen==='function')setOpen(false);header();render();window.scrollTo({top:0,behavior:'smooth'});
 });
 document.querySelectorAll('[data-kp]').forEach(b=>b.addEventListener('click',()=>{$('#k').value=b.dataset.kp;setK(+b.dataset.kp)}));
-const GAMES={pk:{file:'data.json',h1:'Pokémon cards <em>worth grading</em> this week',ph:'Search: Gengar, 50…'},op:{file:'op.json',h1:'One Piece cards <em>worth grading</em> this week',ph:'Search: Zoro, OP01-025…'},opjp:{file:'opjp.json',h1:'Japanese One Piece cards <em>worth grading</em> this week',ph:'Search: Zoro, OP01-025…'},fb:{file:'fb.json',h1:'Football cards <em>worth grading</em> this week',ph:'Search: Cam Ward, Silver…'}};
+const GAMES={pk:{file:'data.json',h1:'Pokémon cards <em>worth grading</em> this week',ph:'Search: Gengar, 50…'},op:{file:'op.json',h1:'One Piece cards <em>worth grading</em> this week',ph:'Search: Zoro, OP01-025…'},opjp:{file:'opjp.json',h1:'Japanese One Piece cards <em>worth grading</em> this week',ph:'Search: Zoro, OP01-025…'},fb:{file:'fb.json',h1:'Football cards <em>worth grading</em> this week',ph:'Search: Cam Ward, Silver…'},bb:{file:'bb.json',h1:'Baseball cards <em>worth grading</em> this week',ph:'Search: Ohtani, Refractor…'},pkjp:{file:'pkjp.json',h1:'Japanese Pokémon cards <em>worth grading</em> this week',ph:'Search: Pikachu, 201…'},pkcn:{file:'pkcn.json',h1:'Chinese Pokémon cards <em>worth grading</em> this week',ph:'Search: Pikachu, 17…'}};
 let lt=0;
 function load(){
   const G=GAMES[st.game],my=++lt;
   document.querySelectorAll('.game button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.game===st.game));
-  $('#h1').innerHTML=G.h1;$('#q').placeholder=G.ph;document.title=({pk:'Pokémon',op:'One Piece',opjp:'Japanese One Piece',fb:'Football'}[st.game])+' grading picks';
+  $('#h1').innerHTML=G.h1;$('#q').placeholder=G.ph;document.title=({pk:'Pokémon',pkjp:'Japanese Pokémon',pkcn:'Chinese Pokémon',op:'One Piece',opjp:'Japanese One Piece',fb:'Football',bb:'Baseball'}[st.game])+' grading picks';
   $('#sub').textContent='Loading the latest prices…';$('#grid').innerHTML='';$('#count').textContent='';
   fetch(G.file,{cache:'no-cache'}).then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p+'?v='+encodeURIComponent(d.updated),{cache:'no-cache'}).then(r=>r.json())));d.cards=P.flat()}if(!TCG){try{TCG=await fetch('tcg.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){TCG={}}}if(!GEMS){try{GEMS=await fetch('gems.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){GEMS={gems:{}}}}if(d.game==='op'&&!RAROP){try{RAROP=await fetch('rar-op.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){RAROP={}}}if(my!==lt)return;D=d;cards=d.cards;cards.forEach(c=>{const o=String(c.name).match(/\b([A-Z]{2,3}\d{2}-\d{3})\b/);if(o)c.code=o[1].toLowerCase();c._r=rarity(c);c._v=version(c);c._k=calc(c)});if(st.set&&!D.sets.includes(st.set))st.set='';init()}).catch(e=>{console.error(e);if(my===lt)$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
 }
-document.querySelectorAll('.game button').forEach(b=>b.addEventListener('click',()=>{if(st.game===b.dataset.game)return;st.game=b.dataset.game;st.g=st.gg[st.game]||(st.game!=='pk'?'psa':'cgc');st.set='';shown=60;load()}));
+document.querySelectorAll('.game button').forEach(b=>b.addEventListener('click',()=>{if(st.game===b.dataset.game)return;st.game=b.dataset.game;st.g=st.gg[st.game]||(/^pk/.test(st.game)?'cgc':'psa');st.set='';shown=60;load()}));
 load();
 }
 </script>
