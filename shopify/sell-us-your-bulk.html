@@ -224,6 +224,9 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 .wmb .wb-gtile b{font-size:18px}
 }
 .wmb [hidden]{display:none!important}
+.wmb .wb-joke{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--yellow);margin-top:6px;min-height:20px}
+.wmb .wb-note{display:inline-block;background:var(--yellow);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 16px;transform:rotate(-2deg);max-width:300px;font-size:14px;line-height:1.4;margin-top:18px}
+.wmb .wb-note b{display:block;font-family:var(--serif);font-size:16px}
 /* CLOSING BAND */
 .wmb .wb-lead{background:var(--ink);color:var(--cream);text-align:center;padding:clamp(56px,8vw,96px) 0}
 .wmb .wb-lead h2{color:var(--cream);font-size:clamp(36px,5.4vw,64px)}
@@ -270,7 +273,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <div>
 <p class="wb-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 8.4L23 6.2l-6.3 6 6.3 5.6-8.4-2.2L12 24l-2.6-8.4L1 17.8l6.3-5.6L1 6.2l8.4 2.2z"/></svg>An Oregon family shop · We buy bulk</p>
 <h1 id="wmb-h1">Turn that bulk box into <em>cash.</em></h1>
-<p class="wb-lede">Got shoeboxes of Pokémon or One Piece cards you're not using? We buy them by the box. Tell us what you have and we'll send you a real quote within 2 business days.</p>
+<p class="wb-lede">Got a shoebox of Pokémon or One Piece cards gathering dust in the closet? We'll take it off your hands. Tell us what's in there and we'll send you a real quote within 2 business days. You can keep the dust.</p>
 <div class="wb-cta-row">
 <a class="wb-btn wb-btn--ink" href="#wmb-quote">Get my free quote <span aria-hidden="true">→</span></a>
 <a class="wb-link" href="#wmb-rates">See what we pay ↓</a>
@@ -284,7 +287,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 </div>
 <figure class="wb-polaroid" style="margin:0">
 <svg class="wb-burst" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 8.4L23 6.2l-6.3 6 6.3 5.6-8.4-2.2L12 24l-2.6-8.4L1 17.8l6.3-5.6L1 6.2l8.4 2.2z"/></svg>
-<p class="wb-cap">Your bulk. Our problem.</p>
+<p class="wb-cap">Your closet called. It wants its shelf back.</p>
 <svg class="wb-art" viewBox="0 0 440 330" role="img" aria-label="Illustration of a cardboard box overflowing with trading cards">
 <rect width="440" height="330" fill="#b6c9da"/>
 <g stroke="#292e28" stroke-width="2.5" stroke-linejoin="round">
@@ -302,7 +305,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <text x="220" y="243" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="20" fill="#292e28">BULK</text>
 <path d="M40 60l6 14 14 6-14 6-6 14-6-14-14-6 14-6zM392 44l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fbf7ee" stroke="#292e28" stroke-width="2"/>
 </svg>
-<figcaption class="wb-hand">Sorted, counted and paid. Simple as that.</figcaption>
+<figcaption class="wb-hand">Yes, we count every card. No, we don't count the dust bunnies.</figcaption>
 <div class="wb-sticker" aria-hidden="true"><span>up to</span><b>70%</b><span>of market</span></div>
 </figure>
 </div>
@@ -310,8 +313,8 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <!-- TICKER -->
 <div class="wb-ticker" aria-hidden="true">
 <div class="wb-row">
-<span>Commons</span><span>Uncommons</span><span>Reverse holos</span><span>Holo rares</span><span>ex &amp; V</span><span>Full arts</span><span>Leaders</span><span>Illustration rares</span>
-<span>Commons</span><span>Uncommons</span><span>Reverse holos</span><span>Holo rares</span><span>ex &amp; V</span><span>Full arts</span><span>Leaders</span><span>Illustration rares</span>
+<span>Commons</span><span>Uncommons</span><span>Reverse holos</span><span>Holo rares</span><span>ex &amp; V</span><span>Full arts</span><span>Leaders</span><span>Illustration rares</span><span>The ones your mom wants out of the garage</span>
+<span>Commons</span><span>Uncommons</span><span>Reverse holos</span><span>Holo rares</span><span>ex &amp; V</span><span>Full arts</span><span>Leaders</span><span>Illustration rares</span><span>The ones your mom wants out of the garage</span>
 </div>
 </div>
 <!-- RATES -->
@@ -322,7 +325,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <p class="wb-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 8.4L23 6.2l-6.3 6 6.3 5.6-8.4-2.2L12 24l-2.6-8.4L1 17.8l6.3-5.6L1 6.2l8.4 2.2z"/></svg>Our buy list</p>
 <h2 class="wb-h2" id="wmb-rates-h">What we buy and <em>what we pay.</em></h2>
 </div>
-<p class="wb-toggle-note">Posted rates, no guessing. Pick cash or store credit when you're paid. Store credit always pays more.</p>
+<p class="wb-toggle-note">Our prices are right here in black and white (and a little orange). Pick cash or store credit when you're paid. Store credit pays more, because we'd love to see you again.</p>
 </div>
 <div class="wb-games">
 <article class="wb-game wb-game--pk" aria-labelledby="wmb-pk">
@@ -350,12 +353,12 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <div class="wb-bigcard">
 <div>
 <h3>Got cards worth <em>$1 or more?</em></h3>
-<p>We pay a share of TCGplayer Market price on every Pokémon or One Piece card worth $1 or more. List them in your message and we'll price each one.</p>
+<p>We pay a share of TCGplayer Market price on every Pokémon or One Piece card worth $1 or more. Pop their total value into the quote builder and we'll price each one. Those aren't bulk, those are the good stuff.</p>
 </div>
 <div class="wb-pct"><b>60%</b><span>Cash</span></div>
 <div class="wb-pct wb-pct--hot"><b>70%</b><span>Store credit</span></div>
 </div>
-<p class="wb-quote-only">Japanese cards, sealed product and graded slabs are <strong>by quote only</strong>. Tell us what you have.</p>
+<p class="wb-quote-only">Japanese cards, sealed product and graded slabs are <strong>by quote only</strong>. Tick them in the quote builder and we'll take a look.</p>
 </div>
 </section>
 <!-- QUOTE INTAKE -->
@@ -363,7 +366,8 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <div class="wb-wrap">
 <p class="wb-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 8.4L23 6.2l-6.3 6 6.3 5.6-8.4-2.2L12 24l-2.6-8.4L1 17.8l6.3-5.6L1 6.2l8.4 2.2z"/></svg>Instant quote</p>
 <h2 class="wb-h2" id="wmb-q-h">Build your quote <em>in a minute.</em></h2>
-<p class="wb-lede">Tap your game, then tap + or type a rough count for each kind of card. Your quote updates as you go. Send it and we'll confirm within 2 business days, with a free shipping label.</p>
+<p class="wb-lede">Tap your game, tap + for each kind of card, and watch the number go up. Rough counts are fine. We're card people, not accountants.</p>
+<p class="wb-note" aria-hidden="true"><b>Why did the Pokémon card see a doctor?</b>It wasn't feeling very mint.</p>
 <form class="wb-q-grid" id="wmb-form" method="post" action="/contact#wmb-quote" accept-charset="UTF-8" novalidate>
 <input type="hidden" name="form_type" value="contact">
 <input type="hidden" name="utf8" value="✓">
@@ -381,7 +385,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 </fieldset>
 <div id="wmb-groups"></div>
 <div class="wb-boxhelp" id="wmb-boxhelp">
-<b>Not sure how many?</b> A stack 1 inch tall is about 100 cards. A standard long card box holds about 800, a shoebox about 1,000. Use the box buttons and we'll recount when they arrive.
+<b>Not sure how many?</b> Rule of thumb: a stack 1 inch tall is about 100 cards. A standard long card box holds about 800, a shoebox about 1,000. Use the box buttons and we'll recount when they arrive.
 </div>
 <fieldset class="wb-extra">
 <legend>Got any of these too? <i>(we'll quote them by hand)</i></legend>
@@ -392,7 +396,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 </fieldset>
 </div>
 <div class="wb-card">
-<h3><span class="wb-num" aria-hidden="true">2</span>A little more about them <i class="wb-opt">optional</i></h3>
+<h3><span class="wb-num" aria-hidden="true">2</span>Any extra details? <i class="wb-opt">optional</i></h3>
 <div class="wb-two">
 <label class="wb-in"><span>Overall condition</span>
 <select name="contact[Condition]">
@@ -409,7 +413,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <label class="wb-in"><span>Anything else? <i>(big cards, sealed, slabs, questions)</i></span>
 <textarea name="contact[Notes]" placeholder="e.g. a Charizard ex, 2 sealed booster packs, a PSA 9 Pikachu"></textarea>
 </label>
-<p class="wb-tip">No photo link? No problem. Just reply to our quote email with pictures.</p>
+<p class="wb-tip">No photos? No problem. Reply to our quote email with a few snaps. Blurry is fine, we've seen worse.</p>
 </div>
 <div class="wb-mbar" aria-hidden="true"><div><small id="wmb-mlab">Store credit</small><b id="wmb-mtot">$0.00</b></div><a href="#wmb-sum-h" tabindex="-1">Next: get paid ↓</a></div>
 </div>
@@ -419,6 +423,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <span id="wmb-big-label">Estimated store credit</span>
 <output id="wmb-total">$0.00</output>
 <p class="wb-alt" id="wmb-alt">Tap + on a card type to start.</p>
+<p class="wb-joke" id="wmb-joke" aria-live="polite">Go on, tap it. The number goes up. It's very satisfying.</p>
 </div>
 <ul class="wb-meta">
 <li><span>Cards counted</span><b id="wmb-count">0</b></li>
@@ -438,15 +443,15 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <label class="wb-in wb-in--dark"><span>Name <i>(optional)</i></span><input type="text" name="contact[name]" autocomplete="name"></label>
 <label class="wb-in wb-in--dark"><span>Phone <i>(optional)</i></span><input type="tel" name="contact[phone]" autocomplete="tel"></label>
 </div>
-<p class="wb-flag" id="wmb-flag-min">Heads up: the minimum is 1,000 cards or $10 in value. You can still send it and we'll take a look.</p>
+<p class="wb-flag" id="wmb-flag-min">Heads up: our minimum is 1,000 cards or $10 in value. Send it anyway and we'll take a look.</p>
 <button type="submit" class="wb-btn wb-submit" id="wmb-submit">Send my quote request <span aria-hidden="true">→</span></button>
 <p class="wb-err" id="wmb-err" role="alert"></p>
 <p class="wb-fine-sm">Your progress saves on this device. This is an estimate: your payout is based on our count and condition check when the cards arrive.</p>
 </aside>
 </form>
 <div class="wb-thanks" id="wmb-thanks" tabindex="-1">
-<h3>Got it. <em>Thank you!</em></h3>
-<p>Your quote request is in. We'll email you within 2 business days with your final quote and a free prepaid shipping label.</p>
+<h3>Got it. <em>You're a real card.</em></h3>
+<p>Your quote request is in. We'll email you within 2 business days with your final quote and a free prepaid shipping label. Now go enjoy all that closet space.</p>
 </div>
 </div>
 </section>
@@ -456,13 +461,13 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <div class="wb-head">
 <div>
 <p class="wb-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 8.4L23 6.2l-6.3 6 6.3 5.6-8.4-2.2L12 24l-2.6-8.4L1 17.8l6.3-5.6L1 6.2l8.4 2.2z"/></svg>How it works</p>
-<h2 class="wb-h2" id="wmb-steps-h">Four steps. <em>Zero hassle.</em></h2>
+<h2 class="wb-h2" id="wmb-steps-h">Four steps. <em>Even Dad can do it.</em></h2>
 </div>
 </div>
 <ol>
 <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v22H20l-9 7v-7H8z"/><path d="M16 19h16M16 25h10"/></svg><h3>Tell us what you have</h3><p>Tap your game, tap + for each kind of card, and watch your quote add up. Rough counts are fine.</p></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M17 16h14M17 23h14M17 30h8"/><path d="M28 34l3 3 6-7"/></svg><h3>Get your quote</h3><p>We reply within 2 business days with a price and a free prepaid shipping label.</p></li>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16l18-8 18 8v18l-18 8-18-8z"/><path d="M6 16l18 8 18-8M24 24v18"/><path d="M15 12l18 8"/></svg><h3>Ship it</h3><p>Pack the cards snugly and drop the box off with our free prepaid label. Tracking is built in.</p></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M17 16h14M17 23h14M17 30h8"/><path d="M28 34l3 3 6-7"/></svg><h3>Get your quote</h3><p>We reply within 2 business days with a price and a free prepaid label. Check your spam folder too. It gets jealous.</p></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16l18-8 18 8v18l-18 8-18-8z"/><path d="M6 16l18 8 18-8M24 24v18"/><path d="M15 12l18 8"/></svg><h3>Ship it</h3><p>Pack the cards snug as a bug, stick on our label and drop the box off. Tracking is built in.</p></li>
 <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="36" height="22" rx="3"/><circle cx="24" cy="24" r="5"/><path d="M12 19v10M36 19v10"/></svg><h3>Get paid</h3><p>We count and check within 3 business days of arrival, then pay by PayPal, Venmo, Cash App, Zelle or store credit.</p></li>
 </ol>
 </div>
@@ -473,13 +478,13 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <div class="wb-head">
 <div>
 <p class="wb-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 8.4L23 6.2l-6.3 6 6.3 5.6-8.4-2.2L12 24l-2.6-8.4L1 17.8l6.3-5.6L1 6.2l8.4 2.2z"/></svg>Getting paid</p>
-<h2 class="wb-h2" id="wmb-pay-h">Your money, <em>your way.</em></h2>
+<h2 class="wb-h2" id="wmb-pay-h">Getting paid is <em>the best part.</em></h2>
 </div>
 </div>
 <div class="wb-pay-grid">
-<div class="wb-pay-card"><h3>Cash, your app</h3><p>PayPal, Venmo, Cash App or Zelle. Cash rate, sent once your cards are counted and checked. Just tell us your handle.</p></div>
-<div class="wb-pay-card"><h3>Paid fast</h3><p>We count and check within 3 business days of arrival, then send your payout.</p></div>
-<div class="wb-pay-card wb-pay-card--best"><span class="wb-tag">Pays the most</span><h3>Store credit</h3><p>A higher rate on every card, as a Wacky McLovin gift card for singles, TCG gear, prints and more.</p></div>
+<div class="wb-pay-card"><h3>Cash in your app</h3><p>PayPal, Venmo, Cash App or Zelle. Cash rate, sent once your cards are counted and checked. Just tell us your handle.</p></div>
+<div class="wb-pay-card"><h3>Paid quick</h3><p>We count and check within 3 business days of arrival, then send your payout. No waiting by the mailbox.</p></div>
+<div class="wb-pay-card wb-pay-card--best"><span class="wb-tag">Pays the most</span><h3>Store credit</h3><p>A higher rate on every card, as a Wacky McLovin gift card for singles, TCG gear, prints and more. We pay more because, honestly, we like seeing you around.</p></div>
 </div>
 </div>
 </section>
@@ -488,14 +493,14 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <div class="wb-wrap">
 <div>
 <p class="wb-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 8.4L23 6.2l-6.3 6 6.3 5.6-8.4-2.2L12 24l-2.6-8.4L1 17.8l6.3-5.6L1 6.2l8.4 2.2z"/></svg>Good to know</p>
-<h2 class="wb-h2" id="wmb-fine-h">The fine print, <em>in plain words.</em></h2>
-<p class="wb-lede">No surprises. Here's everything that affects your payout.</p>
+<h2 class="wb-h2" id="wmb-fine-h">The fine print, <em>printed big.</em></h2>
+<p class="wb-lede">Everything that can change your payout. Nothing hiding in tiny letters.</p>
 </div>
 <div>
 <details open><summary>What's the minimum?</summary><div class="wb-ans"><p>1,000 cards, or $10 in value.</p></div></details>
-<details><summary>Who pays shipping?</summary><div class="wb-ans"><p>We do, on every lot. Your quote comes with a free prepaid shipping label. Just pack the cards snugly so they arrive safe.</p></div></details>
+<details><summary>Who pays shipping?</summary><div class="wb-ans"><p>We do, on every lot. Your quote comes with a free prepaid shipping label. Pack the cards snugly so they don't show up "lightly played."</p></div></details>
 <details><summary>What condition do cards need to be in?</summary><div class="wb-ans"><p>Played condition or better. We don't pay for damaged, bent, water-marked, off-centre-cut, fake or proxy cards. We return them only if you include return postage.</p></div></details>
-<details><summary>Which cards don't you pay for?</summary><div class="wb-ans"><p>Energy cards, code cards and Pokémon Trainer cards under $0.25.</p></div></details>
+<details><summary>Which cards don't you pay for?</summary><div class="wb-ans"><p>Energy cards, code cards and Pokémon Trainer cards under $0.25. Sorry, energy. We've got plenty of it already.</p></div></details>
 <details><summary>What if your count is different from mine?</summary><div class="wb-ans"><p>If our count differs from your estimate by more than 10%, we pay on our count and tell you before we pay.</p></div></details>
 <details><summary>How long is my quote good for?</summary><div class="wb-ans"><p>14 days from the day we send it.</p></div></details>
 <details><summary>Do you buy Japanese cards, sealed or graded?</summary><div class="wb-ans"><p>Yes, by quote only. Tick Japanese, sealed or graded in the quote builder and we'll quote those by hand.</p></div></details>
@@ -506,7 +511,7 @@ width:100vw;margin-left:calc(50% - 50vw);color:var(--ink);font-family:var(--sans
 <section class="wb-lead" aria-labelledby="wmb-lead-h">
 <div class="wb-wrap">
 <h2 id="wmb-lead-h">Ready to <em>clear the closet?</em></h2>
-<p>Build your quote in a minute. Shipping is on us, and we reply within 2 business days.</p>
+<p>Shipping is on us and we reply within 2 business days. Your closet will thank you.</p>
 <a class="wb-btn wb-btn--cream" href="#wmb-quote">Build my quote <span aria-hidden="true">↑</span></a>
 </div>
 </section>
@@ -574,6 +579,7 @@ if(!cash){alt.textContent=ex.length?'We\u2019ll quote your '+ex.join(', ').toLow
 else if(credit){alt.textContent='That\u2019s '+money(cred-cash)+' more than cash ('+money(cash)+').';}
 else{alt.textContent='Pick store credit and get '+money(cred)+' instead.';}
 if(cash&&ex.length)alt.textContent+=' Plus a hand quote for your '+ex.join(', ').toLowerCase()+'.';
+var jk=document.getElementById('wmb-joke');if(jk){jk.textContent=count>=20000?'Okay, show-off. We may need a bigger mailbox.':count>=5000?'Whoa. That\u2019s not a collection, that\u2019s a cardio workout.':count>=1000?'Now that\u2019s a stack. Your closet is breathing easier already.':count>0||hi>0?'Every card counts. Literally. We count them.':'Go on, tap it. The number goes up. It\u2019s very satisfying.';}
 document.getElementById('wmb-flag-min').classList.toggle('on',(count>0||hi>0)&&count<1000&&hi<10);
 return {cash:cash,cred:cred,count:count,hi:hi,mode:mode,ex:ex};
 }
