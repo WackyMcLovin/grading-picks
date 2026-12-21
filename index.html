@@ -42,7 +42,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font:600 14px var(--sans)}
 main{padding:22px max(4vw,14px) 40px}
 .count{color:var(--mute);margin:0 0 12px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
 .slab{background:var(--slab);border:1px solid var(--ink);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .slab:hover{transform:translateY(-2px);box-shadow:5px 5px 0 var(--ink)}
 .lab{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;font:700 13px var(--sans);color:#fff;background:#5c5f56;letter-spacing:.01em}
@@ -154,6 +154,22 @@ h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px sol
 .active button{font:600 13px var(--sans);min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--ink);background:var(--blue);color:var(--ink);cursor:pointer}.active button.all{background:transparent}
 @media(max-width:900px){.active{order:6;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:6px}.active::-webkit-scrollbar{display:none}.active>*{flex:0 0 auto}.active button{min-height:30px;font-size:12px}}
 .gsales{grid-column:1/-1;margin:6px 0 0;padding:8px 10px;border-radius:6px;background:var(--chip);font-size:13px;line-height:1.6}.gsales a{white-space:nowrap}
+.oth{margin:0;padding:0 12px 8px;font-size:12.5px;color:var(--mute)}.oth b{color:var(--ink)}
+details.more-c{border-top:1px solid var(--soft);margin-top:auto}details.more-c>summary{cursor:pointer;list-style:none;padding:8px 12px;font:700 13px var(--sans);color:var(--ink);display:flex;justify-content:space-between;align-items:center;min-height:40px}
+details.more-c>summary::-webkit-details-marker{display:none}details.more-c>summary::after{content:'▾';font-size:14px;transition:transform .15s}details.more-c[open]>summary::after{transform:rotate(180deg)}
+details.more-c>.also,details.more-c>.popl,details.more-c>.gsales{margin:0 12px 6px}details.more-c .asof{margin:0;padding:8px 12px;font-size:12px;color:var(--mute)}
+.kv dd.pv{font-weight:700}.kv dd small{color:var(--mute);font-weight:600}
+.slab .buy{padding:8px 12px 12px;border-top:1px solid var(--soft)}
+.cats{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}.cat{position:relative}
+.catbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:999px;background:var(--slab);color:var(--ink);font:700 15px var(--sans);padding:0 16px 0 18px;min-height:44px;cursor:pointer;transition:box-shadow .15s}
+.catbtn small{font:600 13px var(--sans);color:var(--mute)}.catbtn::after{content:'▾';font-size:13px;margin-left:2px}
+.catbtn:hover,.catbtn[aria-expanded="true"]{box-shadow:4px 4px 0 var(--orange)}
+.cat.on .catbtn{background:var(--ink);color:var(--paper)}.cat.on .catbtn small{color:var(--yellow)}
+.menu{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:180px;background:var(--slab);border:1px solid var(--ink);border-radius:14px;padding:6px;box-shadow:5px 5px 0 var(--ink)}
+.cat.open .menu{display:block}.menu button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:10px 12px;font:600 15px var(--sans);color:var(--ink);cursor:pointer;min-height:42px}
+.menu button:hover{background:var(--chip)}.menu button[aria-checked="true"]{background:var(--sage);font-weight:700}.menu button[aria-checked="true"]::after{content:' ✓'}.menu button[hidden]{display:none}
+@media(max-width:900px){.cats{gap:6px;margin:0 0 8px;flex-wrap:nowrap}.catbtn{font-size:14px;padding:0 12px 0 14px;min-height:40px;gap:6px}.catbtn small{font-size:12px}.cat:last-child .menu{left:auto;right:0}}
+@media(max-width:420px){.catbtn{padding:0 10px 0 12px;font-size:13px}.catbtn small{display:none}.cat.on .catbtn small{display:inline}.cats .cat:not(.on) .catbtn::after{margin-left:0}}
 </style>
 </head>
 <body>
@@ -161,7 +177,11 @@ h2.sec{grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px sol
 <nav aria-label="Wacky McLovin"><a class="lnk" href="https://www.wackymclovin.com/pages/about-us?utm_source=grading-picks&amp;utm_medium=referral&amp;utm_campaign=picks-site">About</a><a class="lnk" href="https://www.wackymclovin.com/collections/all?utm_source=grading-picks&amp;utm_medium=referral&amp;utm_campaign=picks-site">Shop all</a><a class="cta" href="https://www.wackymclovin.com/collections/tcg-shop?utm_source=grading-picks&amp;utm_medium=referral&amp;utm_campaign=picks-site">TCG Shop</a></nav></div>
 <header>
 <p class="eyebrow"><span>✺</span>Card grading picks · updated weekly</p>
-<div class="game" role="group" aria-label="Card game"><button data-game="pk" aria-pressed="true">Pokémon</button><button data-game="pkjp" aria-pressed="false">Pokémon JP</button><button data-game="pkcn" aria-pressed="false">Pokémon CN</button><button data-game="op" aria-pressed="false">One Piece</button><button data-game="opjp" aria-pressed="false">One Piece JP</button><button data-game="fb" aria-pressed="false">Football</button><button data-game="bb" aria-pressed="false">Baseball</button></div>
+<nav class="cats" aria-label="Card category">
+<div class="cat" data-cat="pk"><button type="button" class="catbtn" aria-expanded="false" aria-haspopup="true">Pokémon<small>English</small></button><div class="menu" role="menu"><button type="button" role="menuitemradio" data-game="pk">English</button><button type="button" role="menuitemradio" data-game="pkjp">Japanese</button><button type="button" role="menuitemradio" data-game="pkcn">Chinese</button></div></div>
+<div class="cat" data-cat="op"><button type="button" class="catbtn" aria-expanded="false" aria-haspopup="true">One Piece<small>English</small></button><div class="menu" role="menu"><button type="button" role="menuitemradio" data-game="op">English</button><button type="button" role="menuitemradio" data-game="opjp">Japanese</button></div></div>
+<div class="cat" data-cat="sp"><button type="button" class="catbtn" aria-expanded="false" aria-haspopup="true">Sports<small>Football</small></button><div class="menu" role="menu"><button type="button" role="menuitemradio" data-game="fb">Football</button><button type="button" role="menuitemradio" data-game="bb">Baseball</button><button type="button" role="menuitemradio" data-game="sc" hidden>Soccer</button><button type="button" role="menuitemradio" data-game="bk" hidden>Basketball</button></div></div>
+</nav>
 <h1 id="h1">Pokémon cards <em>worth grading</em> this week</h1>
 <p class="sub" id="sub">Loading the latest prices…</p>
 <p class="subm" id="subm"></p>
@@ -469,11 +489,6 @@ function slab(c){
   const [cls,lab]=verdict(c);
   const x=k.x?(k.xe?'≈':'')+k.x.toFixed(1)+'×':'—';
   const img=c.img?`<button type="button" class="zoom" data-zoom="${esc(c.img)}" data-cap="${esc(c.name+' · '+String(c.set||''))}" aria-label="Show a larger picture of ${esc(c.name)}"><img src="${IMG(c.img,240)}" alt="${esc(c.name)}" loading="lazy" width="104" height="145"></button>`:'<div class="ph"></div>';
-  let extra='';
-  if(st.g==='cgc'){
-    const o=k.odds?`${Math.round(k.odds.pr*100)}% / ${Math.round(k.odds.gm*100)}% / ${Math.round((1-k.odds.pr-k.odds.gm)*100)}%`:'—';
-    extra=`<dt>Odds P10 / 10 / less</dt><dd>${o}</dd><dt>Expected value</dt><dd>${k.ev!=null?usd(k.ev)+' ('+k.evx.toFixed(1)+'×)':'—'}</dd>`;
-  }else if(st.g==='bgs'&&k.blx){extra=`<dt>Black Label</dt><dd>${k.blx.toFixed(1)}× if it hits</dd>`}
   const isNew=k.isNew;
   const mainG={cgc:k.safe?c.c10:c.pr,psa:c.p10,bgs:k.safe?c.b95:c.bgs,tag:c.tag,sgc:c.sgc}[st.g];
   const sp=mainG&&mainG.m!=null&&mainG.s&&mainG.s.length>=3?Math.max(...mainG.s.map(z=>z[1]))/Math.min(...mainG.s.map(z=>z[1])):1;
@@ -483,17 +498,25 @@ function slab(c){
   const oth=GL().filter(g=>g!==st.g&&GL().includes(g)).map(g=>{const o=K[g];return `${g.toUpperCase()} <b>${o.x?o.x.toFixed(1)+'×':'—'}</b>${o.q?' ✓':''}`}).join(' · ');
   const TM=tierMap(c);
   const cur=ROWS[st.g],rest=Object.keys(GRADES).filter(g=>!cur.includes(g)&&(SPORT()||g!=='sgc'));
+  // Compact card (Dec 21): the key numbers stay visible; sales, pop, other grades and tiers fold into one "Details" drawer to cut scrolling.
+  const pv=g=>{const z=c[g];if(!z)return '—';if(z.m!=null)return usd(z.m);const e=est(z);return e!=null?`<span class="est">≈${usd(e)}</span>`:'<span class="flag">no sales</span>'};
+  const day=(s=>{const [y,mo,da]=String(s).split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+(+da)})(c.u||D.updated);
+  const src=SPORT()?`<a href="https://www.sportscardspro.com${esc(c.href)}" target="_blank" rel="noopener">SportsCardsPro ↗</a>`:`<a href="https://www.pricecharting.com${esc(c.href)}" target="_blank" rel="noopener">PriceCharting ↗</a>`;
+  const odds=st.g==='cgc'&&k.odds?`<p class="also">CGC grade odds: Pristine 10 ${Math.round(k.odds.pr*100)}% · 10 ${Math.round(k.odds.gm*100)}% · lower ${Math.round((1-k.odds.pr-k.odds.gm)*100)}% (${k.odds.t.toLocaleString()} graded).</p>`:'';
+  const ev=st.g==='cgc'&&k.ev!=null?`<dt>Expected value</dt><dd>${usd(k.ev)} <small>${k.evx.toFixed(1)}×</small></dd>`:(st.g==='bgs'&&k.blx?`<dt>Black Label</dt><dd>${k.blx.toFixed(1)}×</dd>`:'');
   return `<article class="slab"><div class="lab ${cls}"><span>${lab}</span><span class="x">${x}</span></div>
   <div class="top">${img}<div><p class="nm">${esc(c.name.replace(/\s*#.*$/,''))} ${c.code?'':`<span style="white-space:nowrap">#${esc(num(c.name))}</span>`}</p>
   <p class="st">${esc(c.set)}</p>
-  <dl class="kv"><dt>Raw</dt><dd>${usd(c.raw)}</dd><dt>All-in cost</dt><dd>${usd(k.cost)}</dd><dt>${fk()} bar</dt><dd>${usd(k.bar)}</dd>${extra}</dl>
-  <div class="tags">${tags}</div></div><p class="also">${TM.fast?`${k.safe||k.pris?'':'Estimated: '}Pays ${fk()} at ${TM.n} open ${st.g.toUpperCase()} tier${TM.n===1?'':'s'} if it grades clean; fastest is <b>${esc(TM.fast.name)}</b> (${esc(TM.fast.days)} business days).`:(st.g==='psa'&&PSA_NO[c.id]?'PSA won\'t grade this card.':`No open ${st.g.toUpperCase()} tier pays ${fk()} at a clean grade.`)} Other graders: ${oth}</p>${c._k.psa.gem?gemSales(c):''}${popLine(c)}</div>
+  <dl class="kv">${cur.map(g=>`<dt>${GRADES[g]}</dt><dd class="pv">${pv(g)}</dd>`).join('')}<dt>Raw · all-in</dt><dd>${usd(c.raw)} · ${usd(k.cost)}</dd><dt>${fk()} bar</dt><dd>${usd(k.bar)}</dd>${ev}</dl>
+  <div class="tags">${tags}</div></div></div>
+  <p class="oth">Other graders: ${oth}</p>
+  <details class="more-c"${st.f==='gem'?' open':''}><summary>Sales, pop &amp; every tier</summary>
+  <p class="also">${TM.fast?`${k.safe||k.pris?'':'Estimated: '}Pays ${fk()} at ${TM.n} open ${st.g.toUpperCase()} tier${TM.n===1?'':'s'} if it grades clean; fastest is <b>${esc(TM.fast.name)}</b> (${esc(TM.fast.days)} business days).`:(st.g==='psa'&&PSA_NO[c.id]?'PSA won\'t grade this card.':`No open ${st.g.toUpperCase()} tier pays ${fk()} at a clean grade.`)}</p>${odds}${c._k.psa.gem?gemSales(c):''}${popLine(c)}
   <table><thead><tr><th>Grade</th><th>Median of 3</th><th>Last 3 sales</th></tr></thead><tbody>
-  ${cur.map(g=>row(g,c,true)).join('')}</tbody></table>
-  <details class="more-g"><summary>Other grades: ${rest.map(g=>GRADES[g]).join(' · ')}</summary><table><tbody>${rest.map(g=>row(g,c,false)).join('')}</tbody></table></details>
+  ${cur.map(g=>row(g,c,true)).join('')}${rest.map(g=>row(g,c,false)).join('')}</tbody></table>
   ${TM.html}
-  ${buyLinks(c)}
-  <div class="foot"><span>Prices as of ${esc((s=>{const [y,mo,da]=String(s).split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mo-1]+' '+(+da)})(c.u||D.updated))}</span>${SPORT()?`<a href="https://www.sportscardspro.com${esc(c.href)}" target="_blank" rel="noopener">SportsCardsPro ↗</a>`:`<a href="https://www.pricecharting.com${esc(c.href)}" target="_blank" rel="noopener">PriceCharting ↗</a>`}</div></article>`;
+  <p class="asof">Prices as of ${esc(day)} · ${src}</p></details>
+  ${buyLinks(c)}</article>`;
 }
 function pass(c){
   const k=c._k[st.g];
@@ -615,12 +638,16 @@ const GAMES={pk:{file:'data.json',h1:'Pokémon cards <em>worth grading</em> this
 let lt=0;
 function load(){
   const G=GAMES[st.game],my=++lt;
-  document.querySelectorAll('.game button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.game===st.game));
+  document.querySelectorAll('.menu [data-game]').forEach(b=>b.setAttribute('aria-checked',b.dataset.game===st.game));
+  document.querySelectorAll('.cat').forEach(c=>{const on=!!c.querySelector(`[data-game="${st.game}"]`);c.classList.toggle('on',on);if(on)c.querySelector('.catbtn small').textContent=c.querySelector(`[data-game="${st.game}"]`).textContent});
   $('#h1').innerHTML=G.h1;$('#q').placeholder=G.ph;document.title=({pk:'Pokémon',pkjp:'Japanese Pokémon',pkcn:'Chinese Pokémon',op:'One Piece',opjp:'Japanese One Piece',fb:'Football',bb:'Baseball'}[st.game])+' grading picks';
   $('#sub').textContent='Loading the latest prices…';$('#grid').innerHTML='';$('#count').textContent='';
   fetch(G.file,{cache:'no-cache'}).then(r=>r.json()).then(async d=>{if(d.parts){$('#sub').textContent='Loading '+d.parts.length+' price files…';const P=await Promise.all(d.parts.map(p=>fetch(p+'?v='+encodeURIComponent(d.updated),{cache:'no-cache'}).then(r=>r.json())));d.cards=P.flat()}if(!TCG){try{TCG=await fetch('tcg.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){TCG={}}}if(!GEMS){try{GEMS=await fetch('gems.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){GEMS={gems:{}}}}if(d.game==='op'&&!RAROP){try{RAROP=await fetch('rar-op.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){RAROP={}}}if(my!==lt)return;D=d;cards=d.cards;cards.forEach(c=>{const o=String(c.name).match(/\b([A-Z]{2,3}\d{2}-\d{3})\b/);if(o)c.code=o[1].toLowerCase();c._r=rarity(c);c._v=version(c);c._k=calc(c)});if(st.set&&!D.sets.includes(st.set))st.set='';init()}).catch(e=>{console.error(e);if(my===lt)$('#sub').textContent='Could not load the price data. Reload the page to try again.'});
 }
-document.querySelectorAll('.game button').forEach(b=>b.addEventListener('click',()=>{if(st.game===b.dataset.game)return;st.game=b.dataset.game;st.g=st.gg[st.game]||(/^pk/.test(st.game)?'cgc':'psa');st.set='';shown=60;load()}));
+const closeCats=()=>document.querySelectorAll('.cat.open').forEach(c=>{c.classList.remove('open');c.querySelector('.catbtn').setAttribute('aria-expanded','false')});
+document.querySelectorAll('.catbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const c=b.parentElement,o=!c.classList.contains('open');closeCats();c.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}));
+document.addEventListener('click',e=>{if(!e.target.closest('.cat'))closeCats()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCats()});
+document.querySelectorAll('.menu [data-game]').forEach(b=>b.addEventListener('click',()=>{closeCats();if(st.game===b.dataset.game)return;st.game=b.dataset.game;st.g=st.gg[st.game]||(/^pk/.test(st.game)?'cgc':'psa');st.set='';shown=60;load()}));
 load();
 }
 </script>
