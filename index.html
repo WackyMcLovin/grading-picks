@@ -172,6 +172,7 @@ details.more-c>.also,details.more-c>.popl,details.more-c>.gsales{margin:0 12px 6
 @media(max-width:900px){.cats{gap:6px;margin:0 0 8px;flex-wrap:nowrap}.catbtn{font-size:14px;padding:0 12px 0 14px;min-height:40px;gap:6px}.catbtn small{font-size:12px}.cat:last-child .menu{left:auto;right:0}}
 @media(max-width:420px){.catbtn{padding:0 10px 0 12px;font-size:13px}.catbtn small{display:none}.cat.on .catbtn small{display:inline}.cats .cat:not(.on) .catbtn::after{margin-left:0}}
 .gemhow{margin-top:6px}.gemhow summary{cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}.gemhow[open]{font-size:14px}
+#chips .x{font-size:11px;opacity:.75;margin-left:2px}
 </style>
 </head>
 <body>
@@ -549,7 +550,7 @@ function header(){
   $('#stats').innerHTML=S.filter(x=>(!SPORT()&&!D.lang)||!/won't grade|new this week/.test(x)).map(s=>`<span>${esc(s)}</span>`).join('');
   const NOCH=SPORT()||D.lang?['no','new']:[];
   if(!CHIPS[st.g].some(([f])=>f===st.f)||NOCH.includes(st.f))st.f='two';
-  $('#chips').innerHTML=CHIPS[st.g].filter(([f])=>!NOCH.includes(f)).map(([f,l])=>`<button data-f="${f}" aria-pressed="${f===st.f}">${esc(l.replace('K',fk()))}</button>`).join('');
+  $('#chips').innerHTML=CHIPS[st.g].filter(([f])=>!NOCH.includes(f)).map(([f,l])=>`<button data-f="${f}" aria-pressed="${f===st.f}"${f===st.f?' title="Tap again to clear"':''}>${esc(l.replace('K',fk()))}${f===st.f?'<span class="x" aria-hidden="true"> ✕</span>':''}</button>`).join('');
   $('#kv').textContent=fk();$('#k').value=st.k;document.querySelectorAll('[data-kp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kp===+st.k));
   document.querySelectorAll('.grader button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.g===st.g);b.hidden=!GL().includes(b.dataset.g)});
 }
@@ -607,7 +608,7 @@ function render(){
   $('#grid').innerHTML=L.length?pre+L.slice(0,shown).map(c=>sec(c)+slab(c)).join(''):(st.f==='gem'?pre:emptyMsg());
   document.querySelectorAll('[data-gm]').forEach(e=>e.value=st[e.dataset.gm]);
   $('#more').hidden=L.length<=shown;$('#more').textContent=`Show more (${L.length-shown} left)`;
-  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.f));
+  document.querySelectorAll('#chips button').forEach(b=>{const on=b.dataset.f===st.f;b.setAttribute('aria-pressed',on);b.title=on?'Tap again to clear':'';let x=b.querySelector('.x');if(on&&!x)b.insertAdjacentHTML('beforeend','<span class="x" aria-hidden="true"> ✕</span>');else if(!on&&x)x.remove()});
 }
 function init(){
   $('#set').innerHTML='<option value="">All sets</option>'+D.sets.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
@@ -621,7 +622,12 @@ $('#ry').addEventListener('change',e=>{st.ry=e.target.value;shown=60;render()});
 $('#vr').addEventListener('change',e=>{st.vr=e.target.value;shown=60;render()});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.gm;if(!k)return;st[k]=+e.target.value;cards.forEach(c=>c._k=calc(c));header();render()});
 $('#raw').addEventListener('change',e=>{st.raw=e.target.value;shown=60;render()});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.f=b.dataset.f;shown=60;if(st.f==='gem'&&st.g!=='psa'){st.g='psa';st.gg[st.game]='psa';header()}render()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;shown=60;
+  if(st.f===b.dataset.f){ // tap the selected chip again to unselect it: back to the main list (or everything, if that was the main list)
+    const was=st.f;st.f=was==='two'?'all':'two';
+    if(was==='gem'&&st.gprev&&st.gprev!==st.g&&GL().includes(st.gprev)){st.g=st.gprev;st.gg[st.game]=st.g;header()}
+    render();return}
+  st.f=b.dataset.f;if(st.f==='gem'&&st.g!=='psa'){st.gprev=st.g;st.g='psa';st.gg[st.game]='psa';header()}else if(st.f==='gem')st.gprev=null;render()});
 $('#tier').addEventListener('change',e=>{st.t[st.g]=e.target.value;cards.forEach(c=>c._k=calc(c));header();render()});
 document.querySelectorAll('.grader button').forEach(b=>b.addEventListener('click',()=>{st.g=b.dataset.g;st.gg[st.game]=st.g;shown=60;header();render()}));
 $('#more').addEventListener('click',()=>{shown+=60;render()});
