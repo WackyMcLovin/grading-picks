@@ -1,0 +1,19 @@
+name: Cloud price read test
+on:
+  push:
+    branches: ['claude/cloud-price-test-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tools/cloud_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cloud-test-result
+          path: cloud_test_result.json
